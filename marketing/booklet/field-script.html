@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Fitotech — Скрипт полевого визита</title>
+<style>
+  @page { size: 210mm 297mm; margin: 0; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; color: #0b1220; }
+  .page { width: 210mm; height: 297mm; padding: 13mm 14mm 11mm; page-break-after: always; position: relative; display: flex; flex-direction: column; }
+  .page:last-child { page-break-after: auto; }
+
+  .head { display: flex; justify-content: space-between; align-items: baseline; border-bottom: 0.6mm solid #0b1220; padding-bottom: 3mm; margin-bottom: 5mm; }
+  .head .logo { font-size: 12pt; font-weight: 800; letter-spacing: 1px; }
+  .head .logo span { color: #059669; }
+  .head .doc { font-size: 8pt; color: #64748b; text-transform: uppercase; letter-spacing: 1.5px; }
+
+  h1 { font-size: 16pt; font-weight: 800; margin-bottom: 4mm; letter-spacing: -0.3px; }
+  h2 { font-size: 10.5pt; font-weight: 800; text-transform: uppercase; letter-spacing: 1px; color: #059669; margin: 4.5mm 0 2mm; }
+  p, li { font-size: 9pt; line-height: 1.45; color: #1e293b; }
+  ul { padding-left: 5mm; }
+  li { margin-bottom: 1mm; }
+
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 5mm; }
+
+  .phrase { background: #f0fdf4; border-left: 1mm solid #059669; border-radius: 0 2mm 2mm 0; padding: 2.6mm 3.5mm; margin: 1.5mm 0 2.5mm; }
+  .phrase .fr { font-size: 9.5pt; font-weight: 700; color: #065f46; line-height: 1.4; }
+  .phrase .ru { font-size: 7.8pt; color: #64748b; margin-top: 1mm; line-height: 1.35; }
+
+  .obj { margin-bottom: 2.8mm; }
+  .obj .q { font-size: 9pt; font-weight: 800; color: #b91c1c; }
+  .obj .a { font-size: 8.6pt; color: #1e293b; line-height: 1.4; margin-top: 0.6mm; }
+  .obj .a em { color: #065f46; font-style: normal; font-weight: 700; }
+
+  .box { background: #f8fafc; border: 0.3mm solid #e2e8f0; border-radius: 3mm; padding: 4mm 4.5mm; margin-bottom: 3mm; }
+  .box.dark { background: #0b1220; border: none; color: #fff; }
+  .box.dark p, .box.dark li { color: #e2e8f0; }
+  .box.dark h2 { color: #34d399; margin-top: 0; }
+
+  .check { list-style: none; padding-left: 0; }
+  .check li { padding-left: 6mm; position: relative; margin-bottom: 1.4mm; }
+  .check li::before { content: ''; position: absolute; left: 0; top: 0.8mm; width: 3.4mm; height: 3.4mm; border: 0.45mm solid #059669; border-radius: 0.8mm; }
+
+  .kpi { display: grid; grid-template-columns: repeat(4, 1fr); gap: 3mm; margin: 2mm 0 3mm; }
+  .kpi .cell { background: #f0fdf4; border-radius: 2.5mm; padding: 3mm; text-align: center; }
+  .kpi .v { font-size: 13pt; font-weight: 800; color: #059669; }
+  .kpi .l { font-size: 7pt; color: #475569; margin-top: 0.6mm; line-height: 1.3; }
+
+  .foot { margin-top: auto; border-top: 0.3mm solid #e2e8f0; padding-top: 2.5mm; font-size: 7.5pt; color: #94a3b8; display: flex; justify-content: space-between; }
+</style>
+</head>
+<body>
+
+<!-- ============ PAGE 1 ============ -->
+<div class="page">
+  <div class="head">
+    <div class="logo">FITO<span>TECH</span></div>
+    <div class="doc">Скрипт полевого визита · рестораны Люксембурга · внутренний документ</div>
+  </div>
+
+  <h1>Визит в ресторан: от двери до пилота</h1>
+
+  <div class="grid2">
+    <div>
+      <h2>Когда и к кому</h2>
+      <ul>
+        <li><strong>Окно: 14:30–17:00</strong>, вторник–пятница. Утром — закупки, после 18:00 — сервис. Понедельник у многих выходной.</li>
+        <li>Говорим только с <strong>шефом или владельцем</strong>. Администратору зала не питчим.</li>
+        <li>Шефа нет на месте → узнаём имя и когда бывает, оставляем буклет с рукописной пометкой «Pour le chef — pilote gratuit 2 semaines», уходим. Это тоже успешный визит.</li>
+      </ul>
+
+      <h2>С собой (проверить перед выездом)</h2>
+      <ul class="check">
+        <li>Живой картридж со зрелой зеленью — <strong>главный инструмент</strong></li>
+        <li>Буклеты (мин. 10 шт.)</li>
+        <li>Телефон с приложением + фото колонны из 5 модулей</li>
+        <li>Демо-модуль M60 в багажнике + 2 картриджа</li>
+        <li>Ножницы — дать шефу срезать и попробовать самому</li>
+      </ul>
+
+      <h2>Цифры, которые нужно знать наизусть</h2>
+      <div class="kpi">
+        <div class="cell"><div class="v">1,6 кг</div><div class="l">с модуля в месяц</div></div>
+        <div class="cell"><div class="v">7–10 дн</div><div class="l">цикл роста</div></div>
+        <div class="cell"><div class="v">€899</div><div class="l">покупка · €10 картридж</div></div>
+        <div class="cell"><div class="v">€179</div><div class="l">подписка всё вкл. / мес</div></div>
+      </div>
+      <p style="font-size:8pt; color:#64748b;">Колонна до 5 модулей = 8 кг/мес на 60×40 см. Окупаемость покупки честно: ≈ 2,5–3 года. Цена у всех одинаковая — торга нет, и это плюс: никто не купил дешевле.</p>
+    </div>
+
+    <div>
+      <h2>Вход (первые 10 секунд)</h2>
+      <div class="phrase">
+        <div class="fr">« Bonjour ! Deux minutes pour le chef ? Nous sommes une société luxembourgeoise — on fait pousser des micropousses directement dans votre restaurant. »</div>
+        <div class="ru">«Здравствуйте! Две минуты для шефа? Мы люксембургская компания — выращиваем микрозелень прямо в ресторане.»</div>
+      </div>
+
+      <h2>Питч (30 секунд, пока интерес жив)</h2>
+      <p><strong>1. Вопрос про боль</strong> — не рассказ о себе:</p>
+      <div class="phrase">
+        <div class="fr">« Vous achetez vos micropousses chez un fournisseur ? Combien survit jusqu'à la fin de la semaine ? »</div>
+        <div class="ru">«Вы покупаете микрозелень у поставщика? Сколько доживает до конца недели?»</div>
+      </div>
+      <p><strong>2. Решение одной фразой</strong> + картридж в руки:</p>
+      <div class="phrase">
+        <div class="fr">« Notre module se place en salle ou au bar — vos clients la voient pousser, vous coupez une minute avant l'envoi. Les cartouches arrivent par la poste, sèches, comme des capsules de café. »</div>
+        <div class="ru">«Модуль ставится в зале или на баре — гости видят, как растёт их гарнир, а вы срезаете за минуту до подачи. Картриджи приходят почтой, сухие, как кофе-капсулы.»</div>
+      </div>
+      <p><strong>3. Оффер</strong> — всегда пилот, не продажа:</p>
+      <div class="phrase">
+        <div class="fr">« On vous l'installe deux semaines en salle, gratuitement, cartouches comprises. Vous goûtez, vous décidez. On n'a que 4 créneaux pilote par mois pour tout le Luxembourg. »</div>
+        <div class="ru">«Поставим на две недели в зал, бесплатно, с картриджами. Попробуете — решите. У нас всего 4 пилот-слота в месяц на весь Люксембург.»</div>
+      </div>
+
+      <div class="box dark">
+        <h2>Цель визита</h2>
+        <p><strong>Не продать модуль, а договориться о пилоте</strong> (или взять контакт шефа и дату повторного захода). Пилот бесплатный, но не безусловный: <strong>только в зал</strong> + встреча-решение в конце 2-й недели, назначенная до установки. Продаёт модуль с живой зеленью в зале — его видят гости, шеф и вся бригада, не мы.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="foot"><span>Fitotech S.à r.l. · fitotech.lu/m60</span><span>стр. 1 / 2</span></div>
+</div>
+
+<!-- ============ PAGE 2 ============ -->
+<div class="page">
+  <div class="head">
+    <div class="logo">FITO<span>TECH</span></div>
+    <div class="doc">Возражения · после визита</div>
+  </div>
+
+  <h1>Возражения: коротко и честно</h1>
+
+  <div class="grid2">
+    <div>
+      <div class="obj">
+        <div class="q">« C'est trop cher. » / «Дорого.»</div>
+        <div class="a"><em>Не спорим, раскладываем:</em> «€179 — это примерно то, что кухня уже тратит на микрозелень, только здесь ничего не вянет в холодильнике и срез — при госте. Возьмите пилот — посчитаете на своих цифрах, калькулятор на сайте открытый.»</div>
+      </div>
+      <div class="obj">
+        <div class="q">« Pas le temps de m'en occuper. » / «Некогда этим заниматься.»</div>
+        <div class="a">«Вставить картридж — 30 секунд раз в неделю. Свет и полив автоматические, приложение само напомнит про срезку. Меньше хлопот, чем принять поставку.»</div>
+      </div>
+      <div class="obj">
+        <div class="q">« J'ai déjà un fournisseur. » / «У меня уже есть поставщик.»</div>
+        <div class="a"><em>Не воюем с поставщиком:</em> «Оставьте его — модуль закрывает то, что вянет быстрее всего, и даёт строчку "cultivé en cuisine" в меню. Это дополнение, не замена.»</div>
+      </div>
+      <div class="obj">
+        <div class="q">« Ça va tomber en panne. » / «Сломается — что делать?»</div>
+        <div class="a">«Гарантия 24 месяца, на подписке замена железа входит в тариф. Партия не взошла — картридж заменим бесплатно.»</div>
+      </div>
+      <div class="obj">
+        <div class="q">« Envoyez-moi une brochure. » / «Пришлите брошюру» (вежливый отказ)</div>
+        <div class="a"><em>Соглашаемся + микрошаг:</em> «Оставлю сейчас, тут QR с калькулятором. Загляну в четверг на пару минут — если понравится, сразу договоримся о пилоте. Вам удобнее до обеда или после?»</div>
+      </div>
+      <div class="obj">
+        <div class="q">« C'est un gadget. » / «Это игрушка.»</div>
+        <div class="a"><em>Картридж в руки + честность:</em> «Попробуйте. Один модуль — 1,6 кг в месяц, станция гарнира. А если мало — модули собираются в колонну до 5 штук на той же площади 60×40 см: это уже 8 кг/мес, полноценная закупка ресторана. Начинаете с одного — надстраиваете, когда убедитесь.»</div>
+      </div>
+    </div>
+
+    <div>
+      <div class="box">
+        <h2>Чего не делать</h2>
+        <ul>
+          <li>Не обещать «окупится за полгода» — <strong>наши цифры честные</strong>: 2,5–3 года, продаём свежесть и провенанс, не экономию.</li>
+          <li>Не давать скидок и не намекать на них — цена фиксированная у всех.</li>
+          <li>Не питчить во время сервиса и не задерживать шефа дольше 5 минут без его инициативы.</li>
+          <li>Не ругать поставщиков и конкурентов.</li>
+          <li><strong>Пилот бесплатный, но не безусловный</strong>: без согласия на зал и встречу-решение — пилота нет. Слоты ограничены — не извиняться за это.</li>
+        </ul>
+      </div>
+
+      <div class="box">
+        <h2>Если «да» на пилот — фиксируем на месте</h2>
+        <ul>
+          <li><strong>Встреча-решение</strong> в конце 2-й недели — сразу в календарь шефа, до установки</li>
+          <li>Дата и время установки (в ближайшие 2–3 дня, пока горячо)</li>
+          <li>Место: <strong>в зале или на баре, на виду у гостей</strong> — 60×40 см + розетка (кухня — запасной вариант)</li>
+          <li>Телефон шефа → WhatsApp, сразу отправить подтверждение</li>
+          <li>Через неделю пилота — короткий визит: как растёт, что нравится</li>
+          <li>Конец 2-й недели — разговор о покупке/подписке <strong>лично</strong>, не по телефону</li>
+        </ul>
+      </div>
+
+      <div class="box dark">
+        <h2>После каждого визита — в CRM в тот же день</h2>
+        <ul>
+          <li>Название ресторана, адрес, имя шефа/владельца</li>
+          <li>Итог: демо назначено / вернуться (когда) / отказ (почему)</li>
+          <li>Что сказал шеф — дословно, любые зацепки (сорта, объёмы, боли)</li>
+          <li>Фоллоу-ап: через 3–4 дня, не через месяц</li>
+        </ul>
+      </div>
+
+      <div class="box">
+        <h2>Норма дня</h2>
+        <p>10–12 заходов → 4–6 разговоров с шефом → <strong>1–2 пилота</strong>. Это хороший день. «Нет» — это материал: записанная причина отказа ценнее вежливого «зайдите позже».</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="foot"><span>Вопросы по скрипту: i@fitotech.lu · +352 691 192 129</span><span>стр. 2 / 3</span></div>
+</div>
+
+<!-- ============ PAGE 3 ============ -->
+<div class="page">
+  <div class="head">
+    <div class="logo">FITO<span>TECH</span></div>
+    <div class="doc">Вопросы шефов · быстрые ответы</div>
+  </div>
+
+  <h1>Вопросы шефов: быстрые ответы</h1>
+
+  <div class="grid2">
+    <div>
+      <h2>Кухня и санитария</h2>
+      <div class="obj">
+        <div class="q">«Это грязь/земля на моей кухне?»</div>
+        <div class="a">«Нет. Никакой земли — гидропоника, полив через систему Вентури. Картридж — закрытый элемент: вставили, вырастили, выбросили целиком. На кухне ничего не рассыпается.»</div>
+      </div>
+      <div class="obj">
+        <div class="q">«А как с HACCP / санконтролем?»</div>
+        <div class="a">«Модуль — закрытая система без почвы и пестицидов, зелень никуда не транспортируется — это снимает целый пласт рисков. Каждая партия прослеживается по номеру картриджа в приложении: лот семян, дата, цикл.»</div>
+      </div>
+      <div class="obj">
+        <div class="q">«Гигиена: как его мыть?»</div>
+        <div class="a">«Раз в месяц — протереть лоток и бак, 10 минут. Приложение напомнит. При замене между циклами картриджная система не оставляет органики внутри.»</div>
+      </div>
+      <div class="obj">
+        <div class="q">«Это bio/органик?»</div>
+        <div class="a"><em>Честно:</em> «Сертификата bio нет. Но вы сами видите весь процесс: семена, вода, свет — без пестицидов и обработок. Это прозрачнее любого лейбла — и об этом можно писать в меню: cultivé en cuisine, sans pesticides.»</div>
+      </div>
+
+      <h2>Техника</h2>
+      <div class="obj">
+        <div class="q">«Что ему нужно? Вода, розетка?»</div>
+        <div class="a">«Обычная розетка, меньше 18 Вт — как LED-лампочка. Вода — заливной бак: доливаете из-под крана при смене картриджа, раз в неделю. Водопровод подключать не нужно.»</div>
+      </div>
+      <div class="obj">
+        <div class="q">«Он шумит? Греется?»</div>
+        <div class="a">«Работает тихо — на рабочей кухне вы его не услышите. Тепла как от лампы — меньше 18 Вт.»</div>
+      </div>
+      <div class="obj">
+        <div class="q">«Нужен интернет? А если Wi-Fi упал?»</div>
+        <div class="a">«Wi-Fi нужен для приложения и уведомлений. Если сеть пропала — модуль продолжает цикл автономно, ничего не погибнет.»</div>
+      </div>
+    </div>
+
+    <div>
+      <h2>Выращивание</h2>
+      <div class="obj">
+        <div class="q">«Какие сорта? Могу выбрать?»</div>
+        <div class="a">«12+ сортов: редис красный и зелёный, горох, подсолнух, брокколи, кольраби, горчица, базилик, кориандр, кресс, бораго. В заказе комбинируете как хотите, картриджи взаимозаменяемые.»</div>
+      </div>
+      <div class="obj">
+        <div class="q">«Могу свои семена засыпать?»</div>
+        <div class="a">«Нет — и это осознанно: в картридже калиброванные протестированные семена под фиксированный цикл. Так мы гарантируем всхожесть и заменяем неудачную партию бесплатно.»</div>
+      </div>
+      <div class="obj">
+        <div class="q">«Сколько ждать первый урожай?»</div>
+        <div class="a">«7–10 дней после установки картриджа. Два слота — сдвигаете циклы, чтобы срезка была каждую неделю. На пилот привозим картридж, которому уже несколько дней — увидите урожай быстрее.»</div>
+      </div>
+      <div class="obj">
+        <div class="q">«Что делать в отпуск / на закрытии?»</div>
+        <div class="a">«Просто не ставьте новый картридж. Сухие картриджи лежат в шкафу месяцами, модуль в простое ничего не потребляет. Вернулись — вставили, через неделю урожай.»</div>
+      </div>
+
+      <h2>Деньги и договор</h2>
+      <div class="obj">
+        <div class="q">«Счёт с TVA будет? Это расход или актив?»</div>
+        <div class="a">«Да, обычный счёт люксембургской компании с TVA. Подписка — операционный расход (как аренда кофемашины). Покупка — оборудование. Детали — с вашим бухгалтером.»</div>
+      </div>
+      <div class="obj">
+        <div class="q">«Какой срок договора на подписке?»</div>
+        <div class="a">«Без связывающего срока — отменяете в любой месяц, модуль возвращается. Поэтому и пилот не страшен: риска нет ни на одном этапе.»</div>
+      </div>
+      <div class="obj">
+        <div class="q">«Кто чинит, если что?»</div>
+        <div class="a">«Мы. Гарантия 24 месяца на обеих моделях, на подписке замена железа входит в тариф. По Люксембургу приезжаем сами — а не присылаем инструкцию.»</div>
+      </div>
+
+      <div class="box dark" style="margin-top:3mm;">
+        <h2>Не знаешь ответа?</h2>
+        <p>Не выдумывай. «Хороший вопрос — уточню у команды и напишу вам сегодня же.» Записать вопрос в CRM — из них мы обновляем этот скрипт.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="foot"><span>Вопросы по скрипту: i@fitotech.lu · +352 691 192 129</span><span>стр. 3 / 3</span></div>
+</div>
+
+</body>
+</html>

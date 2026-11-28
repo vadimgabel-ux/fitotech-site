@@ -1,0 +1,578 @@
+// ─────────────────────────────────────────────────────────────────────────────
+// Карточка-обмен контактами — публичная часть Cloud9 Hub (c9.hespera.art/card).
+//
+// Человек на выставке сканирует QR и попадает на страницу: сверху кнопка
+// «сохранить контакт» (отдаёт .vcf), ниже форма «оставьте свои». Отправка
+// кладёт контакт в таблицу contacts, создаёт задачу в Hub на +N дней и шлёт
+// push команде. Письмо-подтверждение уходит ТОЛЬКО через HESPERA_SMTP_* —
+// см. ниже, это не экономия, а разделение брендов.
+//
+// Маршруты монтируются ДО express.static и до SPA-фолбэка app.get('*'),
+// иначе /card отдал бы index.html приложения.
+// ─────────────────────────────────────────────────────────────────────────────
+'use strict';
+
+const fs = require('fs');
+const path = require('path');
+
+const CONFIG_FILE = path.join(__dirname, 'card-people.json');
+
+// ── Конфиг: перечитывается по mtime, чтобы правка людей и текстов обходилась
+// без рестарта сервиса (на выставке это может понадобиться с телефона).
+let cfgCache = { mtime: 0, data: null };
+function config() {
+  try {
+    const st = fs.statSync(CONFIG_FILE);
+    if (st.mtimeMs !== cfgCache.mtime) {
+      cfgCache = { mtime: st.mtimeMs, data: JSON.parse(fs.readFileSync(CONFIG_FILE, 'utf8')) };
+    }
+  } catch (e) {
+    if (!cfgCache.data) throw new Error('card-people.json не читается: ' + e.message);
+    console.error('[CARD] конфиг не перечитан, работаю на старом:', e.message);
+  }
+  return cfgCache.data;
+}
+
+const ROLES = ['seeds', 'parts', 'grower', 'distributor', 'other'];
+
+const T = {
+  en: {
+    save: 'Save our contact',
+    saveBoth: 'Save both contacts',
+    swapTitle: 'Leave yours',
+    swapLead: (give) => `Tell us who you are and we'll send you ${give}.`,
+    who: 'You are',
+    role: {
+      seeds: 'Seeds', parts: 'Components', grower: 'Grower / buyer',
+      distributor: 'Distributor', other: 'Something else',
+    },
+    name: 'Your name', company: 'Company', email: 'Email', phone: 'Phone',
+    note: 'Anything we should remember',
+    addNote: '+ Add a note',
+    send: 'Send',
+    sending: 'Sending…',
+    notice: 'We email you once with the materials. Nothing else without your OK.',
+    okTitle: 'Got it — thank you.',
+    okBody: 'The materials are on their way to your inbox. We’ll follow up within a few days.',
+    errName: 'Please add your name',
+    errWay: 'Add an email or a phone — otherwise we can’t reach you',
+    errMail: 'That email looks off',
+    errSend: 'Did not go through. Try again, or write to us directly.',
+    langOther: 'Česky',
+  },
+  cs: {
+    save: 'Uložit náš kontakt',
+    saveBoth: 'Uložit oba kontakty',
+    swapTitle: 'Nechte nám svůj',
+    swapLead: (give) => `Napište, kdo jste, a pošleme vám ${give}.`,
+    who: 'Jste',
+    role: {
+      seeds: 'Osiva', parts: 'Komponenty', grower: 'Pěstitel / kupující',
+      distributor: 'Distributor', other: 'Něco jiného',
+    },
+    name: 'Vaše jméno', company: 'Firma', email: 'E-mail', phone: 'Telefon',
+    note: 'Co si máme zapamatovat',
+    addNote: '+ Přidat poznámku',
+    send: 'Odeslat',
+    sending: 'Posílám…',
+    notice: 'Pošleme vám jeden e-mail s materiály. Nic dalšího bez vašeho svolení.',
+    okTitle: 'Máme to — děkujeme.',
+    okBody: 'Materiály jsou na cestě do vaší pošty. Ozveme se během několika dní.',
+    errName: 'Doplňte prosím jméno',
+    errWay: 'Doplňte e-mail nebo telefon, jinak se vám neozveme',
+    errMail: 'Ten e-mail nevypadá správně',
+    errSend: 'Neprošlo to. Zkuste to znovu, nebo nám napište přímo.',
+    langOther: 'English',
+  },
+};
+
+function pickLang(req) {
+  const q = String(req.query.lang || '').toLowerCase();
+  if (q === 'cs' || q === 'en') return q;
+  const al = String(req.headers['accept-language'] || '').toLowerCase();
+  return /\bcs\b|\bsk\b/.test(al) ? 'cs' : 'en';
+}
+
+const esc = (s) => String(s == null ? '' : s)
+  .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+  .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+
+// ── vCard ────────────────────────────────────────────────────────────────────
+// Экранирование по RFC 6350 и переводы строк CRLF: iOS молча не импортирует
+// карточку с одиночным \n.
+const vesc = (s) => String(s == null ? '' : s)
+  .replace(/\\/g, '\\\\').replace(/\n/g, '\\n').replace(/,/g, '\\,').replace(/;/g, '\\;');
+
+function vcardFor(p, lang) {
+  const parts = String(p.name || '').trim().split(/\s+/);
+  const last = parts.length > 1 ? parts.pop() : '';
+  const first = parts.join(' ');
+  const title = p['title_' + lang] || p.title_en || '';
+  const L = ['BEGIN:VCARD', 'VERSION:3.0'];
+  L.push(`N:${vesc(last)};${vesc(first)};;;`);
+  L.push(`FN:${vesc(p.name)}`);
+  if (p.org) L.push(`ORG:${vesc(p.org)}`);
+  if (title) L.push(`TITLE:${vesc(title)}`);
+  if (p.phone) L.push(`TEL;TYPE=CELL,VOICE:${vesc(p.phone)}`);
+  if (p.email) L.push(`EMAIL;TYPE=INTERNET,WORK:${vesc(p.email)}`);
+  if (p.site) L.push(`URL:${vesc(p.site)}`);
+  if (p.linkedin) L.push(`X-SOCIALPROFILE;TYPE=linkedin:${vesc(p.linkedin)}`);
+  L.push('END:VCARD');
+  return L.join('\r\n') + '\r\n';
+}
+
+// ── Страница ─────────────────────────────────────────────────────────────────
+function renderPage({ people, lang, slug, cfg }) {
+  const t = T[lang];
+  const brand = cfg.brand || {};
+  const one = people.length === 1 ? people[0] : null;
+  const vcfHref = one ? `/card/${encodeURIComponent(one.slug)}/contact.vcf` : '/card/contacts.vcf';
+  const give = ((cfg.giveaway || {}).other || {})[lang] || 'our materials';
+  const tagline = brand['tagline_' + lang] || brand.tagline_en || '';
+
+  // Ни одна роль не выбрана заранее: предвыбранная «Seeds» собирала бы себе
+  // всех, кто просто пролистал чипсы, и сегмент в задачах стал бы враньём.
+  const chips = ROLES.map((r) => `
+      <label class="chip">
+        <input type="radio" name="role" value="${r}">
+        <span>${esc(t.role[r])}</span>
+      </label>`).join('');
+
+  const who = people.map((p) => {
+    const title = p['title_' + lang] || p.title_en || '';
+    const lines = [title, p.org].filter(Boolean).join(' · ');
+    const ways = [
+      p.phone ? `<a href="tel:${esc(p.phone.replace(/\s/g, ''))}">${esc(p.phone)}</a>` : '',
+      p.email ? `<a href="mailto:${esc(p.email)}">${esc(p.email)}</a>` : '',
+    ].filter(Boolean).join('<span class="dot">·</span>');
+    return `
+      <div class="person">
+        <div class="pname">${esc(p.name)}</div>
+        ${lines ? `<div class="prole">${esc(lines)}</div>` : ''}
+        ${ways ? `<div class="pways">${ways}</div>` : ''}
+      </div>`;
+  }).join('');
+
+  const giveMap = JSON.stringify(
+    Object.fromEntries(ROLES.map((r) => [r, ((cfg.giveaway || {})[r] || {})[lang] || give])),
+  );
+  const other = lang === 'en' ? 'cs' : 'en';
+  const langHref = (slug ? `/card/${encodeURIComponent(slug)}` : '/card') + `?lang=${other}`;
+
+  return `<!DOCTYPE html>
+<html lang="${lang}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>${esc(brand.name || 'Contact')}${one ? ' — ' + esc(one.name) : ''}</title>
+<style>
+  :root {
+    --paper: #f6f4ee; --card: #fbfbf9; --ink: #1d1d1f; --muted: #6e6e73;
+    --green: #3f6b38; --green-dark: #32562d; --line: #e4e4e2; --soft: #eef2e6;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 28px 16px 48px; background: var(--paper); color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    -webkit-text-size-adjust: 100%;
+  }
+  .wrap { max-width: 420px; margin: 0 auto; }
+  .lang { text-align: right; margin-bottom: 10px; }
+  .lang a { color: var(--muted); font-size: 13px; text-decoration: none; border-bottom: 1px solid var(--line); }
+  .card {
+    background: var(--card); border: 1px solid var(--line); border-radius: 18px;
+    padding: 26px 22px; box-shadow: 0 1px 2px rgba(0,0,0,.04), 0 8px 24px rgba(0,0,0,.04);
+  }
+  .logo { display: block; width: 132px; max-width: 60%; margin: 0 auto 6px; }
+  .tagline { text-align: center; color: var(--muted); font-size: 13px; font-style: italic; margin: 0 0 22px; }
+  .person + .person { margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--line); }
+  .pname { font-size: 19px; font-weight: 600; letter-spacing: -.01em; }
+  .prole { color: var(--muted); font-size: 14px; margin-top: 2px; }
+  .pways { font-size: 14px; margin-top: 6px; }
+  .pways a { color: var(--green); text-decoration: none; }
+  .dot { color: var(--line); margin: 0 7px; }
+  .btn {
+    display: block; width: 100%; margin: 22px 0 0; padding: 15px 18px; border: 0; border-radius: 12px;
+    background: var(--green); color: #fff; font-size: 16px; font-weight: 600; text-align: center;
+    text-decoration: none; cursor: pointer; -webkit-appearance: none;
+  }
+  .btn:active { background: var(--green-dark); }
+  .btn[disabled] { opacity: .6; }
+  .swap { margin-top: 26px; }
+  h2 { font-size: 17px; margin: 0 0 6px; letter-spacing: -.01em; }
+  .lead { color: var(--muted); font-size: 14px; line-height: 1.45; margin: 0 0 16px; }
+  .label { display: block; font-size: 12px; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); margin: 14px 0 6px; }
+  input[type=text], input[type=email], input[type=tel], textarea {
+    width: 100%; padding: 12px 13px; border: 1px solid var(--line); border-radius: 10px;
+    background: #fff; color: var(--ink); font-size: 16px; font-family: inherit;
+  }
+  textarea { min-height: 64px; resize: vertical; }
+  input:focus, textarea:focus { outline: 2px solid var(--soft); border-color: var(--green); }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+  .chip input:focus-visible + span { outline: 2px solid var(--green); outline-offset: 2px; }
+  .chip span {
+    display: inline-block; padding: 8px 13px; border: 1px solid var(--line); border-radius: 999px;
+    background: #fff; font-size: 14px; cursor: pointer;
+  }
+  .chip input:checked + span { background: var(--soft); border-color: var(--green); color: var(--green-dark); font-weight: 600; }
+  .more { display: inline-block; margin: 16px 0 0; padding: 0; border: 0; background: none;
+          color: var(--green); font-size: 14px; font-family: inherit; cursor: pointer; }
+  .notice { color: var(--muted); font-size: 12px; line-height: 1.45; margin: 14px 0 0; }
+  .err { color: #c0392b; font-size: 14px; margin: 12px 0 0; min-height: 1px; }
+  .done { text-align: center; padding: 10px 0 4px; }
+  .done h2 { font-size: 20px; margin-bottom: 8px; }
+  .done p { color: var(--muted); font-size: 14px; line-height: 1.5; margin: 0; }
+  .tick { width: 46px; height: 46px; margin: 0 auto 14px; border-radius: 50%; background: var(--soft);
+          display: flex; align-items: center; justify-content: center; color: var(--green); font-size: 24px; }
+  .foot { text-align: center; margin-top: 18px; }
+  .foot a { color: var(--muted); font-size: 13px; text-decoration: none; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="lang"><a href="${esc(langHref)}">${esc(t.langOther)}</a></div>
+
+  <div class="card">
+    <img class="logo" src="/card/hespera-logo.svg" alt="${esc(brand.name || '')}">
+    ${tagline ? `<p class="tagline">${esc(tagline)}</p>` : ''}
+
+    ${who}
+
+    <a class="btn" href="${esc(vcfHref)}" download>${esc(one ? t.save : t.saveBoth)}</a>
+
+    <div class="swap" id="swap">
+      <h2>${esc(t.swapTitle)}</h2>
+      <p class="lead" id="lead">${esc(t.swapLead(give))}</p>
+
+      <form id="f" novalidate>
+        <span class="label">${esc(t.who)}</span>
+        <div class="chips">${chips}</div>
+
+        <label class="label" for="n">${esc(t.name)}</label>
+        <input id="n" name="name" type="text" autocomplete="name" autocapitalize="words" required>
+
+        <label class="label" for="c">${esc(t.company)}</label>
+        <input id="c" name="company" type="text" autocomplete="organization">
+
+        <label class="label" for="e">${esc(t.email)}</label>
+        <input id="e" name="email" type="email" autocomplete="email" autocapitalize="off" spellcheck="false">
+
+        <label class="label" for="p">${esc(t.phone)}</label>
+        <input id="p" name="phone" type="tel" autocomplete="tel">
+
+        <button class="more" id="more" type="button">${esc(t.addNote)}</button>
+        <div id="noteBox" hidden>
+          <label class="label" for="m">${esc(t.note)}</label>
+          <textarea id="m" name="note" maxlength="500"></textarea>
+        </div>
+
+        <p class="err" id="err"></p>
+        <button class="btn" id="go" type="submit">${esc(t.send)}</button>
+        <p class="notice">${esc(t.notice)}</p>
+      </form>
+    </div>
+  </div>
+
+  <div class="foot"><a href="${esc(brand.site || '#')}">${esc((brand.site || '').replace(/^https?:\/\//, ''))}</a></div>
+</div>
+
+<script>
+(function () {
+  var GIVE = ${giveMap};
+  var LANG = ${JSON.stringify(lang)};
+  var OWNER = ${JSON.stringify(slug || '')};
+  var TXT = ${JSON.stringify({
+    sending: t.sending, send: t.send, errName: t.errName, errWay: t.errWay,
+    errMail: t.errMail, errSend: t.errSend, okTitle: t.okTitle, okBody: t.okBody,
+  })};
+  var f = document.getElementById('f');
+  var err = document.getElementById('err');
+  var go = document.getElementById('go');
+  var lead = document.getElementById('lead');
+  var leadTpl = lead.textContent;
+  var more = document.getElementById('more');
+  more.addEventListener('click', function () {
+    document.getElementById('noteBox').hidden = false;
+    more.hidden = true;
+    document.getElementById('m').focus();
+  });
+
+  // Приманка меняется под выбранную роль: «пошлём вам <то, что ему нужно>».
+  function role() {
+    var r = f.querySelector('input[name=role]:checked');
+    return r ? r.value : 'other';
+  }
+  var base = leadTpl;
+  f.addEventListener('change', function (e) {
+    if (e.target.name !== 'role') return;
+    var g = GIVE[role()];
+    if (!g) return;
+    var cur = GIVE.other;
+    lead.textContent = base.indexOf(cur) > -1 ? base.replace(cur, g) : base;
+  });
+
+  f.addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    err.textContent = '';
+    var d = {
+      name: f.name.value.trim(), company: f.company.value.trim(),
+      email: f.email.value.trim(), phone: f.phone.value.trim(),
+      note: f.note.value.trim(), role: role(), lang: LANG, owner: OWNER,
+    };
+    if (d.name.length < 2) { err.textContent = TXT.errName; f.name.focus(); return; }
+    if (!d.email && !d.phone) { err.textContent = TXT.errWay; f.email.focus(); return; }
+    if (d.email && !/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(d.email)) { err.textContent = TXT.errMail; f.email.focus(); return; }
+
+    go.disabled = true; go.textContent = TXT.sending;
+    fetch('/api/card/exchange', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(d),
+    }).then(function (r) { return r.ok ? r.json() : Promise.reject(r); }).then(function () {
+      var box = document.getElementById('swap');
+      box.className = 'swap done';
+      box.innerHTML = '<div class="tick">&#10003;</div><h2></h2><p></p>';
+      box.querySelector('h2').textContent = TXT.okTitle;
+      box.querySelector('p').textContent = TXT.okBody;
+    }).catch(function () {
+      go.disabled = false; go.textContent = TXT.send;
+      err.textContent = TXT.errSend;
+    });
+  });
+})();
+</script>
+</body>
+</html>`;
+}
+
+// ── Монтирование ─────────────────────────────────────────────────────────────
+function mountCard(router, ctx) {
+  const { db, auth, rateLimit, nodemailer, sendPushAll, luxNow, addDays, BASE } = ctx;
+
+  db.exec(`
+    CREATE TABLE IF NOT EXISTS contacts (
+      id         INTEGER PRIMARY KEY AUTOINCREMENT,
+      name       TEXT NOT NULL,
+      company    TEXT,
+      email      TEXT,
+      phone      TEXT,
+      role       TEXT NOT NULL DEFAULT 'other',
+      note       TEXT,
+      lang       TEXT,
+      owner      TEXT,
+      event_tag  TEXT,
+      notice     TEXT,
+      ip         TEXT,
+      mailed     INTEGER NOT NULL DEFAULT 0,
+      task_id    INTEGER REFERENCES tasks(id) ON DELETE SET NULL,
+      created_at TEXT NOT NULL DEFAULT (datetime('now'))
+    );
+    CREATE INDEX IF NOT EXISTS idx_contacts_created ON contacts(created_at);
+  `);
+
+  // Письмо гостю уходит только с почты Hespera. Фитотеховский SMTP здесь
+  // намеренно не используется: письмо с i@fitotech.lu связало бы бренды
+  // в переписке с человеком, который знает только Hespera.
+  const mailer = process.env.HESPERA_SMTP_USER ? nodemailer.createTransport({
+    host: process.env.HESPERA_SMTP_HOST || 'smtp.gmail.com',
+    port: parseInt(process.env.HESPERA_SMTP_PORT || '587', 10),
+    secure: false,
+    auth: { user: process.env.HESPERA_SMTP_USER, pass: process.env.HESPERA_SMTP_PASS },
+  }) : null;
+  if (!mailer) console.warn('[CARD] HESPERA_SMTP_* не заданы — контакты пишутся, письмо гостю не уходит');
+  const FROM = process.env.HESPERA_SMTP_FROM || 'Hespera <hello@hespera.art>';
+
+  const people = () => (config().people || []).filter((p) => p && p.slug && p.name);
+  const person = (slug) => people().find((p) => p.slug === slug);
+
+  // user_id из конфига проверяем по базе: опечатка в card-people.json иначе
+  // валит вставку задачи по FOREIGN KEY, и контакт остаётся без напоминания.
+  const uidOf = (p) => {
+    if (!p || !p.user_id) return null;
+    const u = db.prepare('SELECT id FROM users WHERE id = ?').get(p.user_id);
+    if (!u) console.warn(`[CARD] user_id ${p.user_id} (${p.slug}) в базе нет — задача будет без исполнителя`);
+    return u ? u.id : null;
+  };
+
+  // ── Публичная страница
+  router.get(['/card', '/c'], (req, res) => {
+    const cfg = config();
+    const list = people();
+    if (!list.length) return res.status(503).type('text').send('card-people.json пуст');
+    res.type('html').send(renderPage({ people: list, lang: pickLang(req), slug: '', cfg }));
+  });
+
+  // .vcf — ДО '/card/:slug', иначе страница перехватит имя файла как slug.
+  router.get('/card/contacts.vcf', (req, res) => {
+    const lang = pickLang(req);
+    const body = people().map((p) => vcardFor(p, lang)).join('');
+    res.set('Content-Type', 'text/vcard; charset=utf-8');
+    res.set('Content-Disposition', 'attachment; filename="hespera.vcf"');
+    res.send(body);
+  });
+
+  router.get('/card/:slug/contact.vcf', (req, res, next) => {
+    const p = person(req.params.slug);
+    if (!p) return next();
+    res.set('Content-Type', 'text/vcard; charset=utf-8');
+    res.set('Content-Disposition', `attachment; filename="${p.slug}.vcf"`);
+    res.send(vcardFor(p, pickLang(req)));
+  });
+
+  // Неизвестный slug уходит в next(): так /card/hespera-logo.svg достаётся
+  // express.static, который смонтирован ниже.
+  router.get('/card/:slug', (req, res, next) => {
+    const p = person(req.params.slug);
+    if (!p) return next();
+    res.type('html').send(renderPage({ people: [p], lang: pickLang(req), slug: p.slug, cfg: config() }));
+  });
+
+  // ── Приём контакта
+  const exchangeLimiter = rateLimit({
+    windowMs: 60 * 60 * 1000, max: 40, standardHeaders: true, legacyHeaders: false,
+  });
+
+  router.post('/api/card/exchange', exchangeLimiter, (req, res) => {
+    const cfg = config();
+    const b = req.body || {};
+    const s = (v, n) => String(v == null ? '' : v).trim().slice(0, n);
+
+    const name = s(b.name, 80);
+    const email = s(b.email, 120);
+    const phone = s(b.phone, 40);
+    if (name.length < 2) return res.status(400).json({ error: 'name' });
+    if (!email && !phone) return res.status(400).json({ error: 'contact' });
+    if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return res.status(400).json({ error: 'email' });
+
+    const lang = b.lang === 'cs' ? 'cs' : 'en';
+    const role = ROLES.includes(b.role) ? b.role : 'other';
+    const company = s(b.company, 100);
+    const note = s(b.note, 500);
+    const owner = person(s(b.owner, 40)) || null;
+    const ev = cfg.event || {};
+    const evLabel = ev['label_' + lang] || ev.label_en || 'Expo';
+    const t = T[lang];
+
+    const info = db.prepare(`
+      INSERT INTO contacts (name, company, email, phone, role, note, lang, owner, event_tag, notice, ip)
+      VALUES (?,?,?,?,?,?,?,?,?,?,?)
+    `).run(name, company || null, email || null, phone || null, role, note || null, lang,
+           owner ? owner.slug : null, ev.tag || null, t.notice, req.ip || null);
+    const contactId = Number(info.lastInsertRowid);
+
+    // Задача в Hub — в группе выставки, чтобы контакты не растворились в общем списке.
+    let taskId = null;
+    const uid = uidOf(owner);
+    try {
+      const groupName = ev['label_en'] || 'Expo';
+      let g = db.prepare('SELECT id FROM groups WHERE name = ?').get(groupName);
+      if (!g) {
+        const gi = db.prepare('INSERT INTO groups (name, created_by) VALUES (?,?)').run(groupName, uid);
+        g = { id: Number(gi.lastInsertRowid) };
+      }
+      const due = addDays(luxNow().date, parseInt(ev.followup_days || 3, 10));
+      const nextOrder = (db.prepare('SELECT COALESCE(MAX(sort_order), 0) m FROM tasks').get().m) + 1;
+      const title = `${evLabel}: ${name}${company ? ' — ' + company : ''}`;
+      const ti = db.prepare(`
+        INSERT INTO tasks (title, due_date, priority, assignee_id, group_id, sort_order, created_by, source, source_key)
+        VALUES (?,?,?,?,?,?,?,?,?)
+      `).run(title, due, role === 'grower' ? 1 : 0, uid, g.id, nextOrder, uid, 'card', `card:${contactId}`);
+      taskId = Number(ti.lastInsertRowid);
+
+      const body = [
+        `${T.en.role[role]}${owner ? ' · ' + owner.name : ''}`,
+        email ? `✉︎ ${email}` : '',
+        phone ? `☎ ${phone}` : '',
+        company ? `🏢 ${company}` : '',
+        note ? `\n${note}` : '',
+      ].filter(Boolean).join('\n');
+      db.prepare('INSERT INTO comments (task_id, user_id, body) VALUES (?,?,?)').run(taskId, uid, body);
+      db.prepare('UPDATE contacts SET task_id = ? WHERE id = ?').run(taskId, contactId);
+    } catch (e) {
+      console.error('[CARD] задача не создана:', e.message);
+    }
+
+    // Отвечаем сразу: письмо и push не должны держать человека у телефона.
+    res.json({ ok: true });
+
+    try {
+      sendPushAll({
+        title: `${evLabel}: ${name}`,
+        body: `${T.en.role[role]}${company ? ' · ' + company : ''}${owner ? ' · ' + owner.name : ''}`,
+        url: `${BASE}/#tasks`,
+        tag: `card-${contactId}`,
+      });
+    } catch (e) { console.error('[CARD] push:', e.message); }
+
+    if (!mailer) return;
+    const giveCfg = (cfg.giveaway || {})[role] || {};
+    const give = giveCfg[lang] || '';
+    const giveUrl = giveCfg.url || '';
+    const brand = cfg.brand || {};
+    const sig = owner
+      ? [owner.name, owner['title_' + lang] || owner.title_en, owner.phone, owner.email].filter(Boolean).join('\n')
+      : brand.name || '';
+    // Обещать материалы и не приложить их — хуже, чем не обещать: пока в
+    // giveaway.url пусто, письмо про них молчит и несёт только контакты.
+    const promise = give && giveUrl
+      ? (lang === 'cs' ? `\n\n${give}: ${giveUrl}` : `\n\n${give}: ${giveUrl}`)
+      : '';
+    const greet = lang === 'cs'
+      ? `Dobrý den, ${name},\n\nděkujeme za vaše kontakty — tady jsou naše.${promise}\n\n${brand.site || ''}\n\n`
+      : `Hello ${name},\n\nthanks for your details — here are ours.${promise}\n\n${brand.site || ''}\n\n`;
+    const attachments = people().map((p) => ({
+      filename: `${p.slug}.vcf`,
+      content: vcardFor(p, lang),
+      contentType: 'text/vcard; charset=utf-8',
+    }));
+
+    (async () => {
+      try {
+        if (email) {
+          await mailer.sendMail({
+            from: FROM, to: email,
+            subject: lang === 'cs' ? `${brand.name} — naše kontakty` : `${brand.name} — our details`,
+            text: greet + sig,
+            attachments,
+          });
+          db.prepare('UPDATE contacts SET mailed = 1 WHERE id = ?').run(contactId);
+        }
+        if (brand.team_email) {
+          await mailer.sendMail({
+            from: FROM, to: brand.team_email,
+            subject: `[${ev.tag || 'card'}] ${name}${company ? ' — ' + company : ''}`,
+            text: [
+              `Роль: ${T.en.role[role]}`, `Имя: ${name}`, company ? `Компания: ${company}` : '',
+              email ? `Email: ${email}` : '', phone ? `Телефон: ${phone}` : '',
+              note ? `Заметка: ${note}` : '', owner ? `Чей QR: ${owner.name}` : '',
+              taskId ? `Задача в Hub: #${taskId}` : 'Задача НЕ создана — см. логи',
+            ].filter(Boolean).join('\n'),
+          });
+        }
+      } catch (e) {
+        console.error('[CARD] письмо не ушло:', e.message);
+      }
+    })();
+  });
+
+  // ── Для своих: список и выгрузка
+  router.get('/api/contacts', auth, (req, res) => {
+    res.json(db.prepare(`
+      SELECT c.*, t.status AS task_status
+        FROM contacts c LEFT JOIN tasks t ON t.id = c.task_id
+       ORDER BY c.created_at DESC LIMIT 1000
+    `).all());
+  });
+
+  router.get('/api/contacts.csv', auth, (req, res) => {
+    const rows = db.prepare('SELECT * FROM contacts ORDER BY created_at').all();
+    const cols = ['created_at', 'name', 'company', 'email', 'phone', 'role', 'note', 'owner', 'event_tag', 'lang'];
+    const q = (v) => '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"';
+    const csv = [cols.join(','), ...rows.map((r) => cols.map((c) => q(r[c])).join(','))].join('\r\n');
+    res.set('Content-Type', 'text/csv; charset=utf-8');
+    res.set('Content-Disposition', 'attachment; filename="contacts.csv"');
+    res.send('\uFEFF' + csv); // BOM — иначе Excel ломает кириллицу и диакритику
+  });
+}
+
+module.exports = { mountCard, vcardFor, config };

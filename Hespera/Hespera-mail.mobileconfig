@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>PayloadContent</key>
+  <array>
+    <dict>
+      <key>PayloadType</key><string>com.apple.mail.managed</string>
+      <key>PayloadVersion</key><integer>1</integer>
+      <key>PayloadIdentifier</key><string>art.hespera.mail.hello</string>
+      <key>PayloadUUID</key><string>C86E874D-4831-48E6-9FA1-EEB5D80C945F</string>
+      <key>PayloadDisplayName</key><string>Hespera — hello@hespera.art</string>
+
+      <key>EmailAccountDescription</key><string>Hespera</string>
+      <key>EmailAccountName</key><string>Hespera</string>
+      <key>EmailAccountType</key><string>EmailTypeIMAP</string>
+      <key>EmailAddress</key><string>hello@hespera.art</string>
+
+      <key>IncomingMailServerHostName</key><string>imap.migadu.com</string>
+      <key>IncomingMailServerPortNumber</key><integer>993</integer>
+      <key>IncomingMailServerUseSSL</key><true/>
+      <key>IncomingMailServerUsername</key><string>hello@hespera.art</string>
+      <key>IncomingMailServerAuthentication</key><string>EmailAuthPassword</string>
+
+      <key>OutgoingMailServerHostName</key><string>smtp.migadu.com</string>
+      <key>OutgoingMailServerPortNumber</key><integer>465</integer>
+      <key>OutgoingMailServerUseSSL</key><true/>
+      <key>OutgoingMailServerUsername</key><string>hello@hespera.art</string>
+      <key>OutgoingMailServerAuthentication</key><string>EmailAuthPassword</string>
+      <key>OutgoingPasswordSameAsIncomingPassword</key><true/>
+    </dict>
+  </array>
+  <key>PayloadDisplayName</key><string>Hespera Mail</string>
+  <key>PayloadDescription</key><string>Почта Hespera — hello@hespera.art</string>
+  <key>PayloadOrganization</key><string>Hespera</string>
+  <key>PayloadIdentifier</key><string>art.hespera.mail</string>
+  <key>PayloadType</key><string>Configuration</string>
+  <key>PayloadUUID</key><string>51742DA0-C7D7-4DC3-9786-BFD1F1999539</string>
+  <key>PayloadVersion</key><integer>1</integer>
+  <key>PayloadRemovalDisallowed</key><false/>
+</dict>
+</plist>

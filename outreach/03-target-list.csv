@@ -1,0 +1,34 @@
+segment,venue_name,city,country,website,public_contact_email,phone,sustainability_signal,why_fit,language
+hotel,Sofitel Luxembourg Le Grand Ducal,Luxembourg City,Luxembourg,https://sofitel.accor.com/en/hotels/5555.html,,,"Green Key certified","5-star with rooftop MU restaurant + sustainability program",fr
+hotel,Sofitel Luxembourg Europe,Luxembourg City,Luxembourg,https://sofitel.accor.com/en/hotels/1314.html,,,"Green Key + EcoLabel Luxembourg","5-star eco-certified with in-house dining",fr
+hotel,Hotel Le Place d'Armes,Luxembourg City,Luxembourg,https://hotel-leplacedarmes.com/en,reservations@hotel-leplacedarmes.com,+352 27 47 37,"Relais & Chateaux refined cuisine","5-star boutique with Michelin La Cristallerie restaurant",fr
+hotel,Hotel Le Royal Luxembourg,Luxembourg City,Luxembourg,https://www.leroyalluxembourg.com,,,"luxury dining program","5-star with multiple restaurants in city center",fr
+hotel,Hotel Parc Beaux-Arts,Luxembourg City,Luxembourg,https://parc-beaux-arts.hotelaluxembourg.com/en/,,,"brasserie with regional specialities","boutique 4-star with Le Friquet's brasserie",fr
+hotel,DoubleTree by Hilton Luxembourg,Luxembourg City,Luxembourg,https://www.hilton.com/en/hotels/luxdtdi-doubletree-luxembourg/,,,"eco-certified","4-star with on-site restaurant and sustainability focus",fr
+hotel,MONDORF Parc Hotel & Spa (Domaine Thermal),Mondorf-les-Bains,Luxembourg,https://www.mondorf.lu/en,,,"seasonal produce at De Jangeli; dietetic menus","4-star superior spa resort with 3 restaurants incl. seasonal/dietetic cuisine",fr
+hotel,Cocoon Hotel La Rive,Bourscheid,Luxembourg,https://cocoonhotels.eu/en/hotel-la-rive-luxembourg/,,,"regional/seasonal a-la-carte menu","4-star with Theis gourmet restaurant emphasizing regional dishes",fr
+hotel,Cocoon Hotel Belair,Bourscheid,Luxembourg,https://cocoonhotels.eu/en/,,,"regional dishes","4-star riverside hotel with a-la-carte restaurant",fr
+hotel,Hotel-Residence Am Klouschter,Mondorf-les-Bains,Luxembourg,https://www.amklouschter.lu,,,,"4-star near thermal spa with on-site dining",fr
+hotel,Stanhope Hotel Brussels,Brussels,Belgium,https://www.stanhope.be,,,"Green Key certified","5-star boutique with fine-dining Brighton restaurant",fr
+hotel,The Hotel Brussels,Brussels,Belgium,https://www.thehotel-brussels.be,,,"Green Key certified; 100% green electricity","landmark hotel with strong sustainability messaging + dining",fr
+hotel,9Hotel Sablon,Brussels,Belgium,https://www.9-hotel-sablon-brussels.be/en/,,,"Green Key certified","boutique hotel in Sablon with sustainability label",fr
+hotel,Silken Berlaymont Brussels,Brussels,Belgium,https://www.hotelberlaymont.be,,,"Green Key certified","4-star with restaurant near EU quarter",fr
+hotel,Hotel La Grande Cloche,Brussels,Belgium,https://www.hotelgrandecloche.com,,,"eco-friendly boutique","charming eco-renovated boutique hotel",fr
+hotel,Van der Valk Hotel Selys Liege,Liege,Belgium,https://www.hotelselys.be/en/,,,"Green Key certified","Green Key hotel with restaurant in Wallonia",fr
+hotel,Chateau de Namur,Namur,Belgium,https://www.chateaudenamur.com,,,"Green Key certified","hilltop chateau hotel with gastronomic restaurant + hotel school",fr
+hotel,Manoir de Lebioles,Spa,Belgium,https://manoirdelebioles.com/en/,,,"gastronomic restaurant; nature setting","5-star Ardennes manor with spa + Chef Loic Jambon restaurant",fr
+hotel,La Butte aux Bois,Lanaken,Belgium,https://www.labutteauxbois.be,,+32 89 73 97 70,"nature-inspired dining; SLH","5-star country estate with 2-Michelin-star restaurant + Shiseido spa",en
+wellness,MONDORF Domaine Thermal (spa),Mondorf-les-Bains,Luxembourg,https://www.mondorf.lu/en,,,"wellness focus; dietetic/seasonal menus","one of Europe's largest wellness centers with multiple restaurants",fr
+wellness,Shiseido Spa at La Butte aux Bois,Lanaken,Belgium,https://www.labutteauxbois.be,,+32 89 73 97 70,"premium wellness; estate sourcing","full-service destination spa attached to luxury hotel",en
+fine_dining,Ma Langue Sourit,Moutfort,Luxembourg,https://www.malanguesourit.lu,,,"refined ingredient-led cuisine","2-Michelin-star benchmark for Luxembourg gastronomy",fr
+fine_dining,Restaurant Louis Linster,Frisange,Luxembourg,https://www.louislinster.lu,,,"local terroir focus","2-Michelin-star creative produce-driven cuisine",fr
+fine_dining,Fields by Rene Mathieu,Findel,Luxembourg,https://www.fieldsbyrenemathieu.com,,,"Michelin Green Star; 100% plant-based; foraging + local producers","world-renowned plant-based Green Star kitchen; ideal microgreens user",fr
+fine_dining,Mosconi,Luxembourg City,Luxembourg,https://www.mosconi.lu,,,"fine Italian seasonal","1-Michelin-star Italian fine dining",fr
+fine_dining,La Villa de Camille et Julien,Luxembourg City,Luxembourg,https://www.lavilla.lu,,,"seasonal cuisine","1-Michelin-star creative restaurant",fr
+fine_dining,Restaurant Fani,Roeser,Luxembourg,https://www.fani.lu,,,"refined seasonal","1-Michelin-star gastronomy",fr
+fine_dining,Guillou Campagne,Schouweiler,Luxembourg,https://www.guilloucampagne.lu,,,"countryside seasonal cuisine","1-Michelin-star terroir-driven",fr
+fine_dining,Brasserie Cote Cour (Chateau de Bourglinster),Bourglinster,Luxembourg,https://www.bourglinster.lu,,,"castle dining; Rene Mathieu team","Rene Mathieu-managed brasserie in historic castle",fr
+fine_dining,Bon Bon,Brussels,Belgium,https://www.bon-bon.be,,,"locally sourced products","3-Michelin-star modern Belgian; top fine-dining prospect",fr
+fine_dining,La Paix,Anderlecht (Brussels),Belgium,https://www.lapaix.be,,,"neoteric local menu","2-Michelin-star culinary landmark since 1892",fr
+fine_dining,L'air du Temps,Liernu (Eghezee),Belgium,https://www.airdutemps.be,,,"Michelin Green Star; mainly local produce","2-star + Green Star farmstead; Chef Sang Hoon Degeimbre; strong M60 fit",fr
+fine_dining,San Daniele,Ganshoren (Brussels),Belgium,https://www.san-daniele.be,,+32 2 426 79 23,"quality-sourced Italian","Michelin-listed family fine dining",fr

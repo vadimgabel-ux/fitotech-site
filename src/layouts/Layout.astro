@@ -1,0 +1,63 @@
+---
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import CartRuntime from '../components/CartRuntime.astro';
+import Footer from '../components/Footer.astro';
+import Analytics from '../components/Analytics.astro';
+import ConsentBanner from '../components/ConsentBanner.astro';
+import { languages, type Lang } from '../i18n/translations';
+
+interface Props {
+  title: string;
+  description?: string;
+  lang?: Lang;
+  noindex?: boolean;
+  /** Passed straight to the header — see Header.astro. */
+  headerCta?: 'modal' | 'shop' | 'none';
+}
+
+const {
+  title,
+  description = 'Ultra-fresh greens from Luxembourg — Fitotech Hydroponics',
+  lang = 'en',
+  noindex = false,
+  headerCta = 'modal',
+} = Astro.props;
+
+// Canonical + hreflang. Normalise away any trailing slash so these URLs match
+// the sitemap and the ad final URLs exactly, then rebuild one URL per locale.
+const SITE = 'https://fitotech.lu';
+const trimmed = Astro.url.pathname.replace(/\/+$/, '') || '/';
+const basePath = trimmed.replace(/^\/(de|fr|nl)(?=\/|$)/, '') || '/';
+const urlFor = (l: string) => `${SITE}${l === 'en' ? '' : `/${l}`}${basePath}`;
+const canonical = urlFor(lang);
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex, nofollow" />}
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/favicon.svg" />
+    <meta name="theme-color" content="#4fb848" />
+    <link rel="canonical" href={canonical} />
+    {Object.keys(languages).map((l) => (
+      <link rel="alternate" hreflang={l} href={urlFor(l)} />
+    ))}
+    <link rel="alternate" hreflang="x-default" href={urlFor('en')} />
+    <title>{title}</title>
+    <Analytics />
+    <CartRuntime />
+  </head>
+  <body class="bg-white overflow-x-hidden">
+    <Header lang={lang} cta={headerCta} />
+    <main>
+      <slot />
+    </main>
+    <Footer lang={lang} />
+    <ConsentBanner lang={lang} />
+  </body>
+</html>

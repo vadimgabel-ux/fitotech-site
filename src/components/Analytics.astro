@@ -1,0 +1,94 @@
+---
+/**
+ * Google tag (GA4 + Google Ads) with EEA Consent Mode v2.
+ *
+ * IDs come from build-time env vars (see .env.example):
+ *   PUBLIC_GA4_ID          G-XXXXXXXXXX
+ *   PUBLIC_GOOGLE_ADS_ID   AW-XXXXXXXXXX
+ *   PUBLIC_ADS_LABELS      JSON map of conversion-action labels, e.g.
+ *                          {"generate_lead":"AbC-D_efGh","demo_request":"XyZ-1_234"}
+ *
+ * Nothing renders unless at least one ID is configured, so local dev and
+ * previews stay clean.
+ */
+const GA4_ID = import.meta.env.PUBLIC_GA4_ID ?? '';
+const ADS_ID = import.meta.env.PUBLIC_GOOGLE_ADS_ID ?? '';
+const ADS_LABELS = import.meta.env.PUBLIC_ADS_LABELS ?? '{}';
+const enabled = Boolean(GA4_ID || ADS_ID);
+---
+
+{enabled && (
+  <>
+    <!-- Consent Mode v2 defaults — must run BEFORE gtag.js loads -->
+    <script is:inline define:vars={{ GA4_ID, ADS_ID, ADS_LABELS }}>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { window.dataLayer.push(arguments); }
+      window.gtag = gtag;
+
+      var STORAGE_KEY = 'fito_consent_v1';
+      var saved = null;
+      try { saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null'); } catch (e) {}
+
+      // EEA default: everything denied until the visitor chooses.
+      gtag('consent', 'default', {
+        ad_storage: 'denied',
+        ad_user_data: 'denied',
+        ad_personalization: 'denied',
+        analytics_storage: 'denied',
+        functionality_storage: 'granted',
+        security_storage: 'granted',
+        wait_for_update: 500,
+      });
+
+      // Keeps modelled conversions and gclid attribution working pre-consent.
+      gtag('set', 'ads_data_redaction', true);
+      gtag('set', 'url_passthrough', true);
+
+      if (saved && saved.granted === true) {
+        gtag('consent', 'update', {
+          ad_storage: 'granted',
+          ad_user_data: 'granted',
+          ad_personalization: 'granted',
+          analytics_storage: 'granted',
+        });
+      }
+
+      gtag('js', new Date());
+      if (GA4_ID) gtag('config', GA4_ID, { send_page_view: true });
+      if (ADS_ID) gtag('config', ADS_ID);
+
+      // --- Tracking helper used across the site -------------------------
+      // fitoTrack('demo_request', { product: 'M60 — Free 2-week demo' })
+      // Fires the named GA4 event, the primary `generate_lead` event, and —
+      // when a matching label exists — the Google Ads conversion.
+      var LABELS = {};
+      try { LABELS = JSON.parse(ADS_LABELS) || {}; } catch (e) {}
+
+      window.fitoTrack = function (name, params) {
+        var p = params || {};
+        try {
+          gtag('event', name, p);
+          if (p.is_lead !== false) {
+            gtag('event', 'generate_lead', Object.assign({ lead_type: name }, p));
+          }
+          var label = LABELS[name] || LABELS.generate_lead;
+          if (ADS_ID && label) {
+            gtag('event', 'conversion', {
+              send_to: ADS_ID + '/' + label,
+              value: p.value || 0,
+              currency: p.currency || 'EUR',
+            });
+          }
+        } catch (e) {
+          if (console && console.warn) console.warn('[fitoTrack]', e);
+        }
+      };
+    </script>
+
+    <script
+      is:inline
+      async
+      src={`https://www.googletagmanager.com/gtag/js?id=${GA4_ID || ADS_ID}`}
+    ></script>
+  </>
+)}

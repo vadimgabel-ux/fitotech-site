@@ -1,0 +1,46 @@
+---
+import { t, type Lang } from '../i18n/translations';
+
+interface Props {
+  lang: Lang;
+  /** Background the strip sits on — changes the section surface, never the logos. */
+  tone?: 'light' | 'gray' | 'dark';
+  /** Optional copy override; defaults to the shared partners line. */
+  text?: string;
+  class?: string;
+}
+
+const { lang, tone = 'light', text, class: className = '' } = Astro.props;
+const tr = t(lang);
+const copy = text ?? tr.partners.text;
+
+const surface = {
+  light: 'bg-white border-y border-gray-100',
+  gray: 'bg-gray-50 border-y border-gray-100',
+  dark: 'bg-gray-950 border-y border-white/10',
+}[tone];
+
+const labelTone = tone === 'dark' ? 'text-brand-400' : 'text-brand-600';
+const textTone = tone === 'dark' ? 'text-gray-300' : 'text-gray-500';
+const ruleTone = tone === 'dark' ? 'lg:border-white/10' : 'lg:border-gray-100';
+---
+
+<section class:list={[surface, className]}>
+  <div class="max-w-7xl mx-auto px-6 lg:px-12 py-12">
+    <div class="grid lg:grid-cols-[auto,1fr] gap-8 lg:gap-14 items-center">
+      <div class="shrink-0">
+        <div class:list={['text-[11px] uppercase tracking-[0.2em] font-bold mb-5', labelTone]}>{tr.partners.label}</div>
+        <div class="flex flex-wrap items-center gap-4">
+          <!-- Logos sit on white chips so brand colours stay correct on any surface -->
+          <div class="inline-flex items-center justify-center bg-white rounded-2xl border border-gray-200/70 px-6 py-4 shadow-sm">
+            <img src="/images/partners/cactus.svg" alt="Cactus" loading="lazy" class="h-8 md:h-9 w-auto object-contain" />
+          </div>
+          <div class="inline-flex items-center justify-center bg-white rounded-2xl border border-gray-200/70 px-6 py-3 shadow-sm">
+            <img src="/images/partners/grosbusch.png" alt="Grosbusch — Fruits &amp; Vegetables" loading="lazy" class="h-11 md:h-12 w-auto object-contain" />
+          </div>
+        </div>
+      </div>
+      <p class:list={['leading-relaxed lg:border-l lg:pl-14', textTone, ruleTone]}>{copy}</p>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>FT-100 — Dossier d'investissement</title>
+<style>
+  @page { size: 210mm 297mm; margin: 0; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; color: #0b1220; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+
+  .page { width: 210mm; height: 297mm; position: relative; overflow: hidden; page-break-after: always; display: flex; flex-direction: column; }
+  .page:last-child { page-break-after: auto; }
+  .pad { padding: 16mm 16mm 12mm; flex: 1; display: flex; flex-direction: column; }
+
+  .dark { background: #0b1220; color: #fff; }
+  .eyebrow { font-size: 8pt; letter-spacing: 2.4px; text-transform: uppercase; font-weight: 700; color: #059669; }
+  .dark .eyebrow { color: #34d399; }
+  h1 { font-size: 34pt; line-height: 1.02; font-weight: 800; letter-spacing: -1px; }
+  h2 { font-size: 20pt; line-height: 1.12; font-weight: 800; letter-spacing: -0.5px; margin: 2mm 0 5mm; }
+  h3 { font-size: 11pt; font-weight: 800; margin-bottom: 2mm; }
+  p, li, td, th { font-size: 9pt; line-height: 1.5; color: #334155; }
+  .dark p, .dark li, .dark td { color: #cbd5e1; }
+  .lead { font-size: 10.5pt; line-height: 1.55; color: #475569; }
+  .grad { background: linear-gradient(90deg, #059669, #34d399); -webkit-background-clip: text; background-clip: text; color: transparent; }
+
+  /* header/footer */
+  .runhead { display: flex; justify-content: space-between; align-items: baseline; border-bottom: 0.4mm solid #e2e8f0; padding-bottom: 3mm; margin-bottom: 7mm; }
+  .runhead .logo { font-size: 11pt; font-weight: 800; letter-spacing: 0.5px; }
+  .runhead .logo span { color: #059669; }
+  .runhead .sec { font-size: 7.5pt; text-transform: uppercase; letter-spacing: 1.6px; color: #94a3b8; }
+  .foot { margin-top: auto; padding-top: 5mm; border-top: 0.3mm solid #e2e8f0; display: flex; justify-content: space-between; font-size: 7pt; color: #94a3b8; }
+
+  /* cover — light */
+  .cover { background: #fff; }
+  .cover-art { position: absolute; inset: 0; }
+  .cover-art img { position: absolute; right: -20mm; bottom: 46mm; width: 200mm; }
+  .cover-glow { position: absolute; width: 170mm; height: 170mm; border-radius: 50%; background: rgba(5,150,105,0.10); filter: blur(38mm); bottom: 44mm; right: -34mm; }
+  .cover-rule { position: absolute; left: 0; top: 0; width: 100%; height: 4mm; background: linear-gradient(90deg, #059669, #34d399); }
+  .cover-body { position: relative; z-index: 2; height: 100%; padding: 22mm 16mm 14mm; display: flex; flex-direction: column; }
+  .cover-body h1 { font-size: 40pt; color: #0b1220; }
+  .cover-body h1 .accent { color: #059669; display: block; }
+  .cover-sub { font-size: 12pt; color: #475569; margin-top: 6mm; max-width: 105mm; line-height: 1.5; }
+  .cover-stats { margin-top: auto; display: grid; grid-template-columns: repeat(4, 1fr); gap: 4mm; padding-top: 8mm; border-top: 0.4mm solid #e2e8f0; }
+  .cover-stats .v { font-size: 16pt; font-weight: 800; color: #047857; }
+  .cover-stats .l { font-size: 6.8pt; color: #64748b; margin-top: 1mm; line-height: 1.3; }
+  .madein { display: flex; align-items: center; gap: 3mm; font-size: 8pt; letter-spacing: 1.6px; text-transform: uppercase; color: #475569; margin-top: 8mm; }
+  .flag { width: 7mm; height: 4.6mm; border-radius: 0.6mm; overflow: hidden; flex-shrink: 0; }
+  .flag div { height: 33.34%; }
+
+  /* blocks */
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 6mm; }
+  .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4mm; }
+  .card { background: #f8fafc; border: 0.3mm solid #e2e8f0; border-radius: 3mm; padding: 5mm; }
+  .card.green { background: #ecfdf5; border-color: #a7f3d0; }
+  .card.dark { background: #0b1220; border: none; color: #fff; }
+  .card.dark h3 { color: #fff; }
+
+  table { width: 100%; border-collapse: collapse; }
+  th { text-align: left; font-size: 7.5pt; text-transform: uppercase; letter-spacing: 1px; color: #94a3b8; font-weight: 700; padding: 0 0 2mm; border-bottom: 0.3mm solid #e2e8f0; }
+  td { padding: 2.2mm 0; border-bottom: 0.25mm solid #eef2f7; }
+  td.num { text-align: right; font-weight: 700; color: #0b1220; white-space: nowrap; }
+  tr.total td { border-top: 0.4mm solid #0b1220; border-bottom: none; font-weight: 800; color: #0b1220; padding-top: 3mm; }
+  tr.total td.num { color: #047857; font-size: 11pt; }
+  .dark table td { border-bottom-color: rgba(255,255,255,0.10); }
+  .dark td.num { color: #34d399; }
+
+  .kv { display: flex; justify-content: space-between; gap: 4mm; padding: 1.8mm 0; border-bottom: 0.25mm solid #eef2f7; font-size: 8.5pt; }
+  .kv:last-child { border-bottom: none; }
+  .kv .k { color: #64748b; }
+  .kv .v { font-weight: 700; color: #0b1220; text-align: right; white-space: nowrap; }
+
+  .chips { display: flex; flex-wrap: wrap; gap: 2mm; }
+  .chip { font-size: 7.5pt; padding: 1.6mm 3mm; border-radius: 10mm; background: #ecfdf5; border: 0.25mm solid #a7f3d0; color: #065f46; font-weight: 600; }
+
+  .steps { display: flex; flex-direction: column; gap: 3mm; }
+  .step { display: flex; gap: 4mm; }
+  .step .n { width: 8mm; height: 8mm; flex-shrink: 0; border-radius: 50%; background: #0b1220; color: #34d399; font-weight: 800; font-size: 9pt; display: flex; align-items: center; justify-content: center; }
+  .step .t strong { display: block; font-size: 9.5pt; color: #0b1220; margin-bottom: 0.6mm; }
+
+  .note { font-size: 7.6pt; line-height: 1.5; color: #64748b; background: #f8fafc; border-left: 0.9mm solid #059669; padding: 3mm 4mm; border-radius: 0 2mm 2mm 0; }
+  .dark .note { background: rgba(255,255,255,0.06); color: #cbd5e1; border-left-color: #34d399; }
+
+  ul.ticks { list-style: none; }
+  ul.ticks li { position: relative; padding-left: 6mm; margin-bottom: 1.8mm; font-size: 8.7pt; }
+  ul.ticks li::before { content: '✓'; position: absolute; left: 0; color: #059669; font-weight: 800; }
+  .dark ul.ticks li::before { color: #34d399; }
+</style>
+</head>
+<body>
+
+<!-- ══════════ PAGE 1 · COUVERTURE ══════════ -->
+<div class="page cover">
+  <div class="cover-rule"></div>
+  <div class="cover-art">
+    <div class="cover-glow"></div>
+    <img src="ft100-main.png" alt="FT-100">
+  </div>
+  <div class="cover-body">
+    <div style="display:flex;align-items:center;gap:3mm;">
+      <div style="font-size:14pt;font-weight:800;letter-spacing:0.5px;color:#0b1220;">FITO<span style="color:#059669">TECH</span></div>
+      <div style="font-size:7.5pt;color:#94a3b8;letter-spacing:1.6px;text-transform:uppercase;">FitoSpace AHS</div>
+    </div>
+
+    <div style="margin-top:18mm;">
+      <div class="eyebrow">Dossier d'investissement · 2026</div>
+      <h1 style="margin-top:5mm;">FT-100<span class="accent">Votre propre ferme.</span></h1>
+      <p class="cover-sub">Un module de production hydroponique livrant <strong style="color:#0b1220;">plus de 100 kg de verdure par mois sur 50 m²</strong> — piloté dans le cloud, sans substrat, sans pesticides.</p>
+      <div class="madein">
+        <span class="flag"><div style="background:#ef4a4a"></div><div style="background:#fff"></div><div style="background:#00a2e1"></div></span>
+        Conçu &amp; fabriqué au Luxembourg
+      </div>
+    </div>
+
+    <div class="cover-stats">
+      <div><div class="v">110 kg</div><div class="l">de basilic par mois — ou 270 kg de micro-pousses</div></div>
+      <div><div class="v">50 m²</div><div class="l">emprise totale, production + conditionnement</div></div>
+      <div><div class="v">1 500 kWh</div><div class="l">et 500 L d'eau par mois</div></div>
+      <div><div class="v">6–10 sem.</div><div class="l">de la commande à la première récolte</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ PAGE 2 · LE MODULE ══════════ -->
+<div class="page">
+  <div class="pad">
+    <div class="runhead"><div class="logo">FITO<span>TECH</span></div><div class="sec">01 · Le module</div></div>
+
+    <div class="eyebrow">Qu'est-ce que le FT-100</div>
+    <h2>Une ferme complète,<br><span class="grad">en 14 composants.</span></h2>
+    <p class="lead" style="margin-bottom:7mm;">Le FT-100 est un module végétatif pour la production en intérieur de légumes-feuilles, herbes aromatiques et micro-pousses. Trois racks verticaux, 18 cuves hydroponiques, 3 200 cassettes de plantation et 180 lampes LED plein spectre, le tout piloté par une plateforme cloud unique. Il s'installe dans un sous-sol, un entrepôt ou une réserve — au plus près du consommateur.</p>
+
+    <div class="grid2" style="margin-bottom:7mm;">
+      <div>
+        <h3>Spécifications techniques</h3>
+        <div class="kv"><span class="k">Cuves végétatives</span><span class="v">18</span></div>
+        <div class="kv"><span class="k">Cassettes de plantation</span><span class="v">3 200</span></div>
+        <div class="kv"><span class="k">Plateaux micro-pousses</span><span class="v">360</span></div>
+        <div class="kv"><span class="k">Solution nutritive</span><span class="v">600 L</span></div>
+        <div class="kv"><span class="k">Puissance installée</span><span class="v">3 500 W · 220 V</span></div>
+        <div class="kv"><span class="k">Consommation</span><span class="v">1 500 kWh / mois</span></div>
+        <div class="kv"><span class="k">Eau</span><span class="v">500 L / mois</span></div>
+        <div class="kv"><span class="k">Module (L×l×H)</span><span class="v">2000×3700×2500 mm</span></div>
+        <div class="kv"><span class="k">Système nutritif</span><span class="v">1000×1000×1500 mm</span></div>
+      </div>
+      <div>
+        <h3>Livré avec chaque module</h3>
+        <div class="kv"><span class="k">Racks verticaux</span><span class="v">3</span></div>
+        <div class="kv"><span class="k">Lampes LED plein spectre</span><span class="v">180</span></div>
+        <div class="kv"><span class="k">Pompes de circulation</span><span class="v">18</span></div>
+        <div class="kv"><span class="k">Système pH / EC</span><span class="v">1</span></div>
+        <div class="kv"><span class="k">Cuve nutritive 600 L</span><span class="v">1</span></div>
+        <div class="kv"><span class="k">Bacs de culture</span><span class="v">18</span></div>
+        <div class="kv"><span class="k">Cassettes</span><span class="v">3 200</span></div>
+        <div class="kv"><span class="k">Kit de démarrage</span><span class="v">semences · film · nutrition</span></div>
+        <div class="kv"><span class="k">Plateforme cloud</span><span class="v">accès 24/7</span></div>
+      </div>
+    </div>
+
+    <div class="eyebrow">Ce qui nous distingue</div>
+    <div class="grid3" style="margin-top:3mm;">
+      <div class="card"><h3>Convoyeur d'âges mixtes</h3><p>Nos algorithmes de placement maintiennent l'indice foliaire optimal : <strong>1,5 à 2× plus productif</strong> qu'une culture stationnaire.</p></div>
+      <div class="card"><h3>Sans substrat</h3><p>Culture sur milieu nutritif liquide uniquement — ni tourbe, ni laine de roche. Zéro déchet de substrat, zéro salissure.</p></div>
+      <div class="card"><h3>Piloté dans le cloud</h3><p>pH, EC, température, lumière et cycles supervisés 24/7. Alertes prédictives avant toute baisse de rendement.</p></div>
+    </div>
+
+    <div class="foot"><span>Fitotech S.à r.l. · fitotech.lu</span><span>FT-100 · Dossier d'investissement</span><span>2</span></div>
+  </div>
+</div>
+
+<!-- ══════════ PAGE 3 · PRODUCTION ══════════ -->
+<div class="page">
+  <div class="pad">
+    <div class="runhead"><div class="logo">FITO<span>TECH</span></div><div class="sec">02 · Capacité de production</div></div>
+
+    <div class="eyebrow">Deux modèles, un seul module</div>
+    <h2>Ce que vous pouvez cultiver.</h2>
+    <p class="lead" style="margin-bottom:6mm;">Le même module bascule d'un modèle à l'autre en reconfigurant les plateaux. Les volumes ci-dessous sont ceux que nous mesurons sur nos propres installations.</p>
+
+    <div class="grid2">
+      <div class="card">
+        <div class="eyebrow">Modèle A</div>
+        <h3 style="font-size:14pt;margin:1mm 0 3mm;">Herbes &amp; légumes-feuilles</h3>
+        <div style="font-size:20pt;font-weight:800;color:#047857;">110 kg<span style="font-size:10pt;color:#64748b;font-weight:500;"> / mois de basilic</span></div>
+        <p style="margin:2mm 0 4mm;">soit 5 500 barquettes de 20 g</p>
+        <table>
+          <tr><td>Laitue</td><td class="num">140 kg</td></tr>
+          <tr><td>Aneth · Persil · Roquette</td><td class="num">70 kg</td></tr>
+          <tr><td>Coriandre</td><td class="num">55 kg</td></tr>
+          <tr><td>Thym</td><td class="num">40 kg</td></tr>
+        </table>
+        <div style="margin-top:4mm;">
+          <div class="kv"><span class="k">Exploitation</span><span class="v">80 h / mois</span></div>
+          <div class="kv"><span class="k">Conditionnement</span><span class="v">70 h / mois</span></div>
+        </div>
+      </div>
+
+      <div class="card green">
+        <div class="eyebrow">Modèle B</div>
+        <h3 style="font-size:14pt;margin:1mm 0 3mm;">Micro-pousses</h3>
+        <div style="font-size:20pt;font-weight:800;color:#047857;">270 kg<span style="font-size:10pt;color:#64748b;font-weight:500;"> / mois de radis</span></div>
+        <p style="margin:2mm 0 4mm;">soit 13 500 sachets de 20 g</p>
+        <table>
+          <tr><td>Moutarde · Cresson</td><td class="num">210–220 kg</td></tr>
+          <tr><td>Betterave</td><td class="num">170 kg</td></tr>
+          <tr><td>Tournesol · Mizuna</td><td class="num">160 kg</td></tr>
+          <tr><td>Pousses de pois · Brocoli</td><td class="num">140 kg</td></tr>
+        </table>
+        <div style="margin-top:4mm;">
+          <div class="kv"><span class="k">Exploitation</span><span class="v">46 h / mois</span></div>
+          <div class="kv"><span class="k">Conditionnement</span><span class="v">selon volume écoulé</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div style="margin-top:6mm;">
+      <div class="eyebrow">Assortiment complet disponible</div>
+      <div class="chips" style="margin-top:3mm;">
+        <span class="chip">Basilic vert &amp; violet</span><span class="chip">Laitue</span><span class="chip">Roquette</span><span class="chip">Coriandre</span><span class="chip">Aneth</span><span class="chip">Persil</span><span class="chip">Thym</span><span class="chip">Origan</span><span class="chip">Estragon</span><span class="chip">Menthe</span><span class="chip">Ciboulette</span><span class="chip">Radis</span><span class="chip">Pois</span><span class="chip">Tournesol</span><span class="chip">Moutarde</span><span class="chip">Cresson</span><span class="chip">Betterave</span><span class="chip">Mizuna</span><span class="chip">Chou rouge</span><span class="chip">Brocoli</span><span class="chip">Amarante</span><span class="chip">Oseille</span>
+      </div>
+    </div>
+
+    <div class="note" style="margin-top:6mm;">
+      <strong>Le point clé :</strong> à volume égal, les micro-pousses dégagent près du double de marge par sachet et demandent <strong>deux fois moins d'heures d'exploitation</strong> (46 h contre 80 h par mois, hors conditionnement). C'est ce qui fait basculer la rentabilité au Luxembourg, où la main-d'œuvre est le premier poste de coût — le détail chiffré figure en page suivante.
+    </div>
+
+    <div class="foot"><span>Fitotech S.à r.l. · fitotech.lu</span><span>FT-100 · Dossier d'investissement</span><span>3</span></div>
+  </div>
+</div>
+
+<!-- ══════════ PAGE 4 · ÉCONOMIE ══════════ -->
+<div class="page">
+  <div class="pad">
+    <div class="runhead"><div class="logo">FITO<span>TECH</span></div><div class="sec">03 · Investissement &amp; rendement</div></div>
+
+    <div class="eyebrow">Investissement de départ</div>
+    <h2>Ce que coûte le démarrage.</h2>
+
+    <table style="margin-bottom:5mm;">
+      <thead><tr><th>Poste</th><th style="text-align:right">Montant indicatif</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Module FT-100</strong> — équipement, montage par nos équipes, formation de votre personnel, accompagnement du premier cycle</td><td class="num">35 000 – 45 000 €</td></tr>
+        <tr><td>Aménagement du local — électricité 3,5 kW, arrivée d'eau, ventilation <span style="color:#94a3b8">(selon l'état du local)</span></td><td class="num">3 000 – 10 000 €</td></tr>
+        <tr><td>Fonds de roulement — semences, nutrition, emballages, 3 premiers mois</td><td class="num">3 000 – 5 000 €</td></tr>
+        <tr class="total"><td>Enveloppe totale pour démarrer</td><td class="num">41 000 – 60 000 €</td></tr>
+      </tbody>
+    </table>
+
+    <div class="grid2" style="margin-bottom:5mm;">
+      <div>
+        <div class="eyebrow">Coûts mensuels · par modèle</div>
+        <table style="margin-top:3mm;">
+          <thead><tr><th></th><th style="text-align:right">Herbes</th><th style="text-align:right">Micro-p.</th></tr></thead>
+          <tbody>
+            <tr><td>Électricité (1 500 kWh)</td><td class="num">330 €</td><td class="num">330 €</td></tr>
+            <tr><td>Semences · nutrition</td><td class="num">230 €</td><td class="num">260 €</td></tr>
+            <tr><td>Loyer 50 m² <span style="color:#94a3b8">(indicatif)</span></td><td class="num">625 €</td><td class="num">625 €</td></tr>
+            <tr><td>Exploitation</td><td class="num">80 h</td><td class="num">46 h</td></tr>
+            <tr><td>Conditionnement <span style="color:#94a3b8">(matière + main-d'œuvre)</span></td><td class="num">0,35 €</td><td class="num">0,35 €</td></tr>
+          </tbody>
+        </table>
+        <p style="font-size:7.4pt;margin-top:2.5mm;color:#64748b;">Le conditionnement est un coût variable : 0,35 € par sachet de 20 g (étiquette, barquette et main-d'œuvre de mise en sachet).</p>
+      </div>
+      <div>
+        <div class="eyebrow">Prix de vente · nos prix réels</div>
+        <table style="margin-top:3mm;">
+          <tbody>
+            <tr><td>Sachet 20 g — herbes</td><td class="num">dès 1,20 €</td></tr>
+            <tr><td>Sachet 20 g — micro-pousses</td><td class="num">dès 2,00 €</td></tr>
+            <tr><td>Vrac — herbes</td><td class="num">10–15 €/kg</td></tr>
+          </tbody>
+        </table>
+        <div class="note" style="margin-top:3mm;">
+          <strong>La vente en vrac ne couvre pas les coûts.</strong> À 10–15 €/kg, 110 kg de basilic représentent 1 100 à 1 650 € par mois — moins que les seuls coûts fixes du module. Le conditionnement n'est pas une option : c'est là que se crée la valeur. Toute projection sérieuse se raisonne au sachet, pas au kilo.
+        </div>
+      </div>
+    </div>
+
+    <div class="card dark">
+      <div class="eyebrow">Rendement — en toute transparence</div>
+      <h3 style="font-size:13pt;margin:2mm 0 3mm;">La machine n'est pas la contrainte. Votre canal de vente l'est.</h3>
+      <p style="margin-bottom:4mm;">Nous garantissons la capacité technique du module. Ce que nous ne pouvons pas garantir à votre place, c'est le nombre de sachets que vous écoulerez chaque mois. C'est de là que vient la totalité de l'écart entre les scénarios ci-dessous — <strong style="color:#fff;">marge par sachet : 0,85 € en herbes, 1,65 € en micro-pousses.</strong></p>
+      <table>
+        <thead><tr><th style="color:#64748b">Scénario · sachets vendus par mois</th><th style="text-align:right;color:#64748b">Marge nette / mois</th><th style="text-align:right;color:#64748b">Retour</th></tr></thead>
+        <tbody>
+          <tr><td>Herbes · 5 500 sachets (pleine capacité), personnel salarié</td><td class="num">≈ 1 900 €</td><td class="num">~24 mois</td></tr>
+          <tr><td>Herbes · 5 500 sachets, exploitant-opérateur</td><td class="num">≈ 4 500 €</td><td class="num">~10 mois</td></tr>
+          <tr><td>Micro-pousses · 3 500 sachets (70 kg — 26 % capacité)</td><td class="num">≈ 3 800 €</td><td class="num">~12 mois</td></tr>
+          <tr><td>Micro-pousses · 7 000 sachets (140 kg — 52 % capacité)</td><td class="num">≈ 9 500 €</td><td class="num">~5 mois</td></tr>
+        </tbody>
+      </table>
+      <div class="note" style="margin-top:4mm;">
+        <strong>Seuil de rentabilité :</strong> environ <strong>1 200 sachets/mois</strong> en micro-pousses (24 kg — 9 % de la capacité du module), contre <strong>3 300 sachets/mois</strong> en herbes (66 kg — 60 % de la capacité). L'écart tient à la marge par sachet et aux heures d'exploitation. <strong>Notre hypothèse de travail : un retour sur investissement en 10 à 24 mois.</strong> Les scénarios plus rapides existent, mais ils supposent un canal de vente déjà constitué — nous préférons ne pas les présenter comme une promesse.
+      </div>
+    </div>
+
+    <p style="font-size:7.4pt;color:#94a3b8;margin-top:4mm;line-height:1.5;">Hypothèses : électricité 0,22 €/kWh, main-d'œuvre chargée 20 €/h, loyer 12,50 €/m²/mois, cadence de conditionnement 110 sachets/heure, investissement de référence 45 000 €. Marges nettes hors amortissement, assurance et frais de structure. Vos chiffres réels dépendent de votre local, de vos cultures et de vos clients — nous établissons le modèle avec vous.</p>
+
+    <div class="foot"><span>Fitotech S.à r.l. · fitotech.lu</span><span>FT-100 · Dossier d'investissement</span><span>4</span></div>
+  </div>
+</div>
+
+<!-- ══════════ PAGE 5 · DÉPLOIEMENT ══════════ -->
+<div class="page">
+  <div class="pad">
+    <div class="runhead"><div class="logo">FITO<span>TECH</span></div><div class="sec">04 · Déploiement &amp; accompagnement</div></div>
+
+    <div class="eyebrow">De la commande à la première récolte</div>
+    <h2>6 à 10 semaines.</h2>
+
+    <div class="steps" style="margin-bottom:7mm;">
+      <div class="step"><div class="n">1</div><div class="t"><strong>Consultation</strong><p>Nous cadrons votre local, vos cultures cibles et votre modèle économique. Vous recevez un devis détaillé et une projection de rendement chiffrée sur vos hypothèses.</p></div></div>
+      <div class="step"><div class="n">2</div><div class="t"><strong>Évaluation du site</strong><p>Visite sur place : électricité, eau, ventilation, ergonomie. Plan d'implantation établi à vos dimensions.</p></div></div>
+      <div class="step"><div class="n">3</div><div class="t"><strong>Fabrication</strong><p>Module construit et testé au Luxembourg. Les composants imprimés en 3D nous permettent d'adapter la conception à votre local.</p></div></div>
+      <div class="step"><div class="n">4</div><div class="t"><strong>Installation &amp; formation</strong><p>Montage et mise en service par nos équipes, onboarding sur la plateforme cloud, formation pratique de votre personnel.</p></div></div>
+      <div class="step"><div class="n">5</div><div class="t"><strong>Première récolte</strong><p>14 à 28 jours après la mise en service. Nous restons à vos côtés pendant les trois premiers cycles de production.</p></div></div>
+      <div class="step"><div class="n">6</div><div class="t"><strong>Support continu</strong><p>Supervision cloud 24/7, maintenance planifiée, mises à jour firmware, conseil agronomique.</p></div></div>
+    </div>
+
+    <div class="grid2">
+      <div class="card green">
+        <h3>Ce que nous fournissons</h3>
+        <ul class="ticks" style="margin-top:2mm;">
+          <li>Le module complet (14 composants)</li>
+          <li>Montage et mise en service</li>
+          <li>Formation de votre personnel</li>
+          <li>Accompagnement du premier cycle</li>
+          <li>Kit de démarrage : semences, film, nutrition</li>
+          <li>Accès plateforme cloud 24/7</li>
+          <li>Conseil agronomique continu</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Ce que vous prévoyez</h3>
+        <ul class="ticks" style="margin-top:2mm;">
+          <li>50 m² au sol, hauteur ≥ 2,7 m</li>
+          <li>Alimentation 220 V · 3,5 kW</li>
+          <li>Arrivée d'eau et évacuation</li>
+          <li>Ventilation et température ~20 °C</li>
+          <li>Un espace propre pour le conditionnement</li>
+          <li>Votre canal de vente</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="note" style="margin-top:6mm;">
+      <strong>Financement public :</strong> le Luxembourg dispose de dispositifs d'aide à l'investissement et à l'innovation pour le secteur agroalimentaire (Luxinnovation, ministère de l'Agriculture, programmes Fit 4). L'éligibilité s'apprécie au cas par cas selon votre structure et votre projet — nous vous orientons vers les bons interlocuteurs, sans nous substituer à eux.
+    </div>
+
+    <div style="margin-top:6mm;">
+      <div class="eyebrow">Passer à l'échelle</div>
+      <p style="margin-top:2mm;">Les modules s'additionnent linéairement : deux modules sur 100 m², cinq sur 250 m², pilotés depuis le même tableau de bord. Beaucoup de nos clients démarrent avec un module pour valider leur canal de vente, puis dupliquent une fois la demande prouvée. C'est la trajectoire que nous recommandons.</p>
+    </div>
+
+    <div class="foot"><span>Fitotech S.à r.l. · fitotech.lu</span><span>FT-100 · Dossier d'investissement</span><span>5</span></div>
+  </div>
+</div>
+
+<!-- ══════════ PAGE 6 · POUR QUI + CONTACT ══════════ -->
+<div class="page dark">
+  <div class="pad">
+    <div class="runhead" style="border-bottom-color:rgba(255,255,255,0.15);"><div class="logo" style="color:#fff;">FITO<span>TECH</span></div><div class="sec">05 · Prochaines étapes</div></div>
+
+    <div class="eyebrow">Conçu pour</div>
+    <h2 style="color:#fff;">Qui exploite un FT-100.</h2>
+
+    <div class="grid3" style="margin-bottom:8mm;">
+      <div class="card dark" style="background:rgba(255,255,255,0.06);"><h3>Producteurs &amp; maraîchers</h3><p>Une production stable toute l'année, indépendante de la météo et des saisons.</p></div>
+      <div class="card dark" style="background:rgba(255,255,255,0.06);"><h3>Distributeurs &amp; épiceries</h3><p>Production en arrière-boutique. La mention « cultivé ici » justifie un prix premium.</p></div>
+      <div class="card dark" style="background:rgba(255,255,255,0.06);"><h3>Groupes de restauration</h3><p>Production centralisée pour plusieurs établissements, coûts maîtrisés.</p></div>
+      <div class="card dark" style="background:rgba(255,255,255,0.06);"><h3>Hôtels &amp; institutions</h3><p>Produits frais fiables et récit de durabilité vérifiable pour le reporting CSRD.</p></div>
+      <div class="card dark" style="background:rgba(255,255,255,0.06);"><h3>Exploitants immobiliers</h3><p>Monétisez sous-sols, combles et entrepôts inutilisés.</p></div>
+      <div class="card dark" style="background:rgba(255,255,255,0.06);"><h3>Entrepreneurs agritech</h3><p>Une ferme clé en main. Aucun coût de R&amp;D, production en quelques semaines.</p></div>
+    </div>
+
+    <div style="background:linear-gradient(135deg,rgba(5,150,105,0.25),rgba(52,211,153,0.12));border:0.3mm solid rgba(52,211,153,0.35);border-radius:4mm;padding:8mm;">
+      <h3 style="font-size:15pt;color:#fff;margin-bottom:3mm;">Parlons de votre projet.</h3>
+      <p style="margin-bottom:5mm;">Un échange de 20 minutes suffit pour établir votre scénario chiffré : local, cultures, volumes visés, canal de vente. Nous revenons ensuite vers vous avec un devis détaillé et une projection de rendement bâtie sur <em>vos</em> hypothèses — pas sur les nôtres.</p>
+      <div style="display:flex;gap:8mm;align-items:center;">
+        <img src="qr-ft100.png" style="width:26mm;height:26mm;background:#fff;border-radius:2mm;padding:1.5mm;" alt="fitotech.lu/fr/ft100">
+        <div>
+          <div style="font-size:11pt;font-weight:800;color:#fff;">fitotech.lu/fr/ft100</div>
+          <div style="font-size:9pt;color:#cbd5e1;margin-top:1.5mm;line-height:1.6;">
+            <strong style="color:#fff;">+352 691 192 129</strong> · i@fitotech.lu<br>
+            24, rue Principale · L-7465 Nommern · Luxembourg
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <p style="font-size:7.4pt;color:#64748b;margin-top:6mm;line-height:1.5;">Les volumes de production indiqués sont mesurés sur nos installations. Les projections financières sont des estimations fondées sur les hypothèses explicitées en page 4 et ne constituent pas une garantie de résultat. Confidentiel — nous signons un NDA sur demande.</p>
+
+    <div class="foot" style="border-top-color:rgba(255,255,255,0.15);"><span style="color:#64748b;">Fitotech S.à r.l. · Luxembourg</span><span style="color:#64748b;">FT-100 · Dossier d'investissement</span><span style="color:#64748b;">6</span></div>
+  </div>
+</div>
+
+</body>
+</html>

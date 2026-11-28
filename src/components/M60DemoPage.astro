@@ -1,0 +1,218 @@
+---
+import Layout from '../layouts/Layout.astro';
+import type { Lang } from '../i18n/translations';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+
+const content = {
+  en: {
+    meta: { title: 'Talk to Fitotech — M60', description: 'Request a callback, a custom offer, or a free 2-week in-kitchen demo of the Fitotech M60.' },
+    heading: 'Let’s find the best fit for your kitchen',
+    sub: 'On-site microgreens, harvested minutes before plating. Pick what suits you — we reply within 24 hours, no commitment.',
+    types: [
+      { product: 'M60 — Callback request', label: 'Call me back', icon: 'phone' },
+      { product: 'M60 — Custom offer request', label: 'Send a custom offer', icon: 'doc' },
+      { product: 'M60 — Free 2-week demo', label: 'Free 2-week demo', icon: 'leaf' },
+    ],
+    ph: { name: 'Your name', venue: 'Hotel / restaurant', email: 'Email', phone: 'Phone (for a callback)', message: 'Anything we should know? (optional)' },
+    submit: 'Send request',
+    success: { title: 'Thank you — request received.', text: 'We’ll get back to you within 24 hours.' },
+    note: 'No commitment. Your details go straight to our team.',
+  },
+  de: {
+    meta: { title: 'Kontakt zu Fitotech — M60', description: 'Rückruf, individuelles Angebot oder kostenloser 2-Wochen-Test des Fitotech M60 anfragen.' },
+    heading: 'Finden wir die beste Lösung für Ihre Küche',
+    sub: 'Microgreens vor Ort, geerntet wenige Minuten vor dem Anrichten. Wählen Sie, was passt — wir antworten innerhalb von 24 Stunden, unverbindlich.',
+    types: [
+      { product: 'M60 — Callback request', label: 'Rückruf anfordern', icon: 'phone' },
+      { product: 'M60 — Custom offer request', label: 'Individuelles Angebot', icon: 'doc' },
+      { product: 'M60 — Free 2-week demo', label: 'Kostenloser 2-Wochen-Test', icon: 'leaf' },
+    ],
+    ph: { name: 'Ihr Name', venue: 'Hotel / Restaurant', email: 'E-Mail', phone: 'Telefon (für Rückruf)', message: 'Etwas, das wir wissen sollten? (optional)' },
+    submit: 'Anfrage senden',
+    success: { title: 'Danke — Anfrage erhalten.', text: 'Wir melden uns innerhalb von 24 Stunden.' },
+    note: 'Unverbindlich. Ihre Angaben gehen direkt an unser Team.',
+  },
+  fr: {
+    meta: { title: 'Contacter Fitotech — M60', description: 'Demandez un rappel, une offre personnalisée ou un essai gratuit de 2 semaines du Fitotech M60.' },
+    heading: 'Trouvons la meilleure solution pour votre cuisine',
+    sub: 'Des micropousses sur site, récoltées quelques minutes avant le dressage. Choisissez ce qui vous convient — réponse sous 24 heures, sans engagement.',
+    types: [
+      { product: 'M60 — Callback request', label: 'Être rappelé', icon: 'phone' },
+      { product: 'M60 — Custom offer request', label: 'Offre personnalisée', icon: 'doc' },
+      { product: 'M60 — Free 2-week demo', label: 'Essai gratuit 2 semaines', icon: 'leaf' },
+    ],
+    ph: { name: 'Votre nom', venue: 'Hôtel / restaurant', email: 'E-mail', phone: 'Téléphone (pour un rappel)', message: 'Quelque chose à nous signaler ? (facultatif)' },
+    submit: 'Envoyer la demande',
+    success: { title: 'Merci — demande reçue.', text: 'Nous revenons vers vous sous 24 heures.' },
+    note: 'Sans engagement. Vos coordonnées vont directement à notre équipe.',
+  },
+  nl: {
+    meta: { title: 'Contact met Fitotech — M60', description: 'Vraag een terugbelverzoek, een offerte op maat of een gratis test van 2 weken met de Fitotech M60 aan.' },
+    heading: 'Laten we de beste oplossing voor uw keuken vinden',
+    sub: 'Microgroenten op locatie, geoogst enkele minuten voor het uitserveren. Kies wat bij u past — wij antwoorden binnen 24 uur, volledig vrijblijvend.',
+    types: [
+      { product: 'M60 — Callback request', label: 'Bel mij terug', icon: 'phone' },
+      { product: 'M60 — Custom offer request', label: 'Offerte op maat', icon: 'doc' },
+      { product: 'M60 — Free 2-week demo', label: 'Gratis test van 2 weken', icon: 'leaf' },
+    ],
+    ph: { name: 'Uw naam', venue: 'Hotel / restaurant', email: 'E-mailadres', phone: 'Telefoon (om terug te bellen)', message: 'Iets dat wij moeten weten? (optioneel)' },
+    submit: 'Aanvraag versturen',
+    success: { title: 'Bedankt — aanvraag ontvangen.', text: 'Wij nemen binnen 24 uur contact met u op.' },
+    note: 'Vrijblijvend. Uw gegevens gaan rechtstreeks naar ons team.',
+  },
+};
+
+const c = content[lang];
+---
+
+<Layout title={c.meta.title} lang={lang} description={c.meta.description} noindex={true}>
+  <section class="min-h-screen pt-32 pb-20 bg-gradient-to-b from-brand-50 to-white flex items-center">
+    <div class="max-w-2xl mx-auto px-6 w-full">
+      <div class="text-center mb-10">
+        <span class="text-brand-600 text-sm font-semibold uppercase tracking-wider">Fitotech M60</span>
+        <h1 class="font-display text-4xl md:text-5xl font-bold mt-3 mb-4 leading-tight">{c.heading}</h1>
+        <p class="text-lg text-gray-600">{c.sub}</p>
+      </div>
+
+      <div class="p-6 md:p-10 rounded-3xl bg-white border border-gray-100 shadow-xl shadow-gray-200/50">
+        <form id="demo-form" class="space-y-5" novalidate>
+          <!-- Request type -->
+          <div class="grid sm:grid-cols-3 gap-3" id="demo-types">
+            {c.types.map((t: any, i: number) => (
+              <button
+                type="button"
+                data-product={t.product}
+                class:list={[
+                  'demo-type group flex flex-col items-center gap-2 px-3 py-4 rounded-2xl border text-center transition-all',
+                  i === 0 ? 'border-brand-500 bg-brand-50 ring-2 ring-brand-500/20' : 'border-gray-200 hover:border-brand-300',
+                ]}
+                aria-pressed={i === 0 ? 'true' : 'false'}
+              >
+                <span class="w-9 h-9 rounded-full bg-brand-100 flex items-center justify-center text-brand-600">
+                  {t.icon === 'phone' && (<svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" /></svg>)}
+                  {t.icon === 'doc' && (<svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" /></svg>)}
+                  {t.icon === 'leaf' && (<svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 21c0-9 7-16 16-16 0 9-7 16-16 16zM9 15c2-2 4-3 7-4" /></svg>)}
+                </span>
+                <span class="text-sm font-semibold text-gray-800">{t.label}</span>
+              </button>
+            ))}
+          </div>
+
+          <input type="hidden" name="product" id="demo-product" value={c.types[0].product} />
+          <input type="hidden" name="page" value="M60 request page" />
+          <input type="hidden" name="lang" value={lang} />
+          <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" class="absolute -left-[9999px] -top-[9999px] opacity-0" aria-hidden="true" />
+
+          <div class="grid sm:grid-cols-2 gap-4">
+            <input type="text" name="name" required placeholder={c.ph.name} class="w-full px-5 py-4 rounded-2xl bg-gray-50 border border-gray-200 focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20 outline-none transition-all" />
+            <input type="text" name="venue" placeholder={c.ph.venue} class="w-full px-5 py-4 rounded-2xl bg-gray-50 border border-gray-200 focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20 outline-none transition-all" />
+          </div>
+          <div class="grid sm:grid-cols-2 gap-4">
+            <input type="email" name="email" required placeholder={c.ph.email} class="w-full px-5 py-4 rounded-2xl bg-gray-50 border border-gray-200 focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20 outline-none transition-all" />
+            <input type="tel" name="phone" placeholder={c.ph.phone} class="w-full px-5 py-4 rounded-2xl bg-gray-50 border border-gray-200 focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20 outline-none transition-all" />
+          </div>
+          <textarea name="message" rows="3" placeholder={c.ph.message} class="w-full px-5 py-4 rounded-2xl bg-gray-50 border border-gray-200 focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20 outline-none transition-all resize-none"></textarea>
+
+          <button id="demo-submit" type="submit" class="w-full py-4 bg-gradient-to-r from-brand-600 to-emerald-500 text-white font-semibold rounded-2xl shadow-lg shadow-brand-500/25 hover:shadow-brand-500/40 hover:scale-[1.02] transition-all text-lg disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:scale-100 flex items-center justify-center gap-2">
+            <span id="demo-submit-label">{c.submit}</span>
+            <svg id="demo-submit-spinner" class="hidden animate-spin w-5 h-5" viewBox="0 0 24 24" fill="none">
+              <circle cx="12" cy="12" r="10" stroke="white" stroke-opacity="0.3" stroke-width="3"/>
+              <path d="M12 2a10 10 0 0 1 10 10" stroke="white" stroke-width="3" stroke-linecap="round"/>
+            </svg>
+          </button>
+          <p id="demo-error" class="hidden text-center text-sm text-red-600"></p>
+          <p class="text-center text-xs text-gray-400">{c.note}</p>
+        </form>
+
+        <div id="demo-success" class="hidden text-center py-12">
+          <div class="w-16 h-16 rounded-full bg-brand-100 flex items-center justify-center mx-auto mb-4">
+            <svg class="w-8 h-8 text-brand-600" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" /></svg>
+          </div>
+          <p class="text-lg font-semibold text-gray-800 mb-2">{c.success.title}</p>
+          <p class="text-sm text-gray-500">{c.success.text}</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    // Request-type selector
+    const typeBtns = Array.from(document.querySelectorAll<HTMLButtonElement>('.demo-type'));
+    const productInput = document.getElementById('demo-product') as HTMLInputElement | null;
+    typeBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        typeBtns.forEach((b) => {
+          b.classList.remove('border-brand-500', 'bg-brand-50', 'ring-2', 'ring-brand-500/20');
+          b.classList.add('border-gray-200');
+          b.setAttribute('aria-pressed', 'false');
+        });
+        btn.classList.add('border-brand-500', 'bg-brand-50', 'ring-2', 'ring-brand-500/20');
+        btn.classList.remove('border-gray-200');
+        btn.setAttribute('aria-pressed', 'true');
+        if (productInput) productInput.value = btn.getAttribute('data-product') || '';
+      });
+    });
+
+    // Submit
+    const form = document.getElementById('demo-form') as HTMLFormElement | null;
+    const success = document.getElementById('demo-success');
+    const submitBtn = document.getElementById('demo-submit') as HTMLButtonElement | null;
+    const label = document.getElementById('demo-submit-label');
+    const spinner = document.getElementById('demo-submit-spinner');
+    const errorEl = document.getElementById('demo-error');
+
+    if (form && success && submitBtn) {
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        if (errorEl) { errorEl.classList.add('hidden'); errorEl.textContent = ''; }
+        submitBtn.disabled = true;
+        if (label) label.style.opacity = '0.6';
+        if (spinner) spinner.classList.remove('hidden');
+
+        const data = Object.fromEntries(new FormData(form).entries());
+        try {
+          const res = await fetch('/api/order', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(data),
+          });
+          const json = await res.json().catch(() => ({}));
+          if (!res.ok) {
+            if (errorEl) { errorEl.textContent = json.error || 'Something went wrong. Please try again.'; errorEl.classList.remove('hidden'); }
+            submitBtn.disabled = false;
+            if (label) label.style.opacity = '1';
+            if (spinner) spinner.classList.add('hidden');
+            return;
+          }
+          form.classList.add('hidden');
+          success.classList.remove('hidden');
+
+          // Google Ads / GA4 conversion
+          const LEAD = {
+            'M60 — Free 2-week demo':     { event: 'demo_request',     value: 100 },
+            'M60 — Custom offer request': { event: 'offer_request',    value: 60 },
+            'M60 — Callback request':     { event: 'callback_request', value: 50 },
+          };
+          const picked = LEAD[String(data.product || '')] || { event: 'demo_request', value: 100 };
+          window.fitoTrack?.(picked.event, {
+            value: picked.value,
+            currency: 'EUR',
+            product: String(data.product || ''),
+            page: 'm60-demo',
+            language: String(data.lang || 'en'),
+          });
+        } catch {
+          if (errorEl) { errorEl.textContent = 'Network error. Please try again.'; errorEl.classList.remove('hidden'); }
+          submitBtn.disabled = false;
+          if (label) label.style.opacity = '1';
+          if (spinner) spinner.classList.add('hidden');
+        }
+      });
+    }
+  </script>
+</Layout>

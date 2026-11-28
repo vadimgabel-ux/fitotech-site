@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>FT-7 — Досье</title>
+<style>
+  @page { size: 210mm 297mm; margin: 0; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; color: #0b1220; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+
+  .page { width: 210mm; height: 297mm; position: relative; overflow: hidden; page-break-after: always; display: flex; flex-direction: column; background: #fff; }
+  .page:last-child { page-break-after: auto; }
+  .pad { padding: 15mm 16mm 11mm; flex: 1; display: flex; flex-direction: column; }
+
+  .dark { background: #0b1220; color: #fff; }
+  .eyebrow { font-size: 8pt; letter-spacing: 2.4px; text-transform: uppercase; font-weight: 700; color: #059669; }
+  .dark .eyebrow { color: #34d399; }
+  h1 { font-size: 34pt; line-height: 1.02; font-weight: 800; letter-spacing: -1px; }
+  h2 { font-size: 20pt; line-height: 1.12; font-weight: 800; letter-spacing: -0.5px; margin: 2mm 0 5mm; }
+  h3 { font-size: 11pt; font-weight: 800; margin-bottom: 2mm; }
+  p, li, td, th { font-size: 9pt; line-height: 1.5; color: #334155; }
+  .dark p, .dark li, .dark td { color: #cbd5e1; }
+  .lead { font-size: 10.5pt; line-height: 1.55; color: #475569; }
+
+  .runhead { display: flex; justify-content: space-between; align-items: baseline; border-bottom: 0.4mm solid #e2e8f0; padding-bottom: 3mm; margin-bottom: 6mm; }
+  .runhead .logo { font-size: 11pt; font-weight: 800; letter-spacing: 0.5px; }
+  .runhead .logo span { color: #059669; }
+  .runhead .sec { font-size: 7.5pt; text-transform: uppercase; letter-spacing: 1.6px; color: #94a3b8; }
+  .foot { margin-top: auto; padding-top: 4mm; border-top: 0.3mm solid #e2e8f0; display: flex; justify-content: space-between; font-size: 7pt; color: #94a3b8; }
+
+  /* cover */
+  .cover-photo { height: 140mm; width: 100%; overflow: hidden; position: relative; }
+  .cover-photo img { width: 100%; height: 100%; object-fit: cover; }
+  .cover-rule { height: 4mm; background: linear-gradient(90deg, #059669, #34d399); }
+  .cover-body { flex: 1; padding: 11mm 16mm 12mm; display: flex; flex-direction: column; }
+  .cover-body h1 { font-size: 38pt; }
+  .cover-body h1 .accent { color: #059669; display: block; }
+  .cover-sub { font-size: 11.5pt; color: #475569; margin-top: 5mm; max-width: 140mm; line-height: 1.5; }
+  .cover-stats { margin-top: auto; display: grid; grid-template-columns: repeat(4, 1fr); gap: 4mm; padding-top: 6mm; border-top: 0.4mm solid #e2e8f0; }
+  .cover-stats .v { font-size: 15pt; font-weight: 800; color: #047857; }
+  .cover-stats .l { font-size: 6.8pt; color: #64748b; margin-top: 1mm; line-height: 1.3; }
+  .madein { display: flex; align-items: center; gap: 3mm; font-size: 8pt; letter-spacing: 1.6px; text-transform: uppercase; color: #475569; margin-top: 5mm; }
+  .flag { width: 7mm; height: 4.6mm; border-radius: 0.6mm; overflow: hidden; flex-shrink: 0; }
+  .flag div { height: 33.34%; }
+
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 6mm; }
+  .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4mm; }
+  .card { background: #f8fafc; border: 0.3mm solid #e2e8f0; border-radius: 3mm; padding: 5mm; }
+  .card.green { background: #ecfdf5; border-color: #a7f3d0; }
+  .card.dark { background: #0b1220; border: none; color: #fff; }
+  .card.dark h3 { color: #fff; }
+
+  /* schematics */
+  .sch-row { display: grid; grid-template-columns: 1fr 1.25fr 0.85fr; gap: 4mm; }
+  .sch-cell { background: #EDEDED; border-radius: 3mm; padding: 3mm; display: flex; align-items: center; justify-content: center; height: 90mm; }
+  .sch-cell img { display: block; max-width: 100%; max-height: 100%; }
+  .sch-cap { font-size: 7pt; text-transform: uppercase; letter-spacing: 1.4px; color: #64748b; margin-top: 2mm; text-align: center; }
+
+  .photo { border-radius: 3mm; overflow: hidden; }
+  .photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
+
+  table { width: 100%; border-collapse: collapse; }
+  th { text-align: left; font-size: 7.5pt; text-transform: uppercase; letter-spacing: 1px; color: #94a3b8; font-weight: 700; padding: 0 0 2mm; border-bottom: 0.3mm solid #e2e8f0; }
+  td { padding: 2.1mm 0; border-bottom: 0.25mm solid #eef2f7; }
+  td.num { text-align: right; font-weight: 700; color: #0b1220; white-space: nowrap; }
+  tr.total td { border-top: 0.4mm solid #0b1220; border-bottom: none; font-weight: 800; color: #0b1220; padding-top: 3mm; }
+  tr.total td.num { color: #047857; font-size: 11pt; }
+  tr.sub td { font-weight: 700; color: #0b1220; background: #f8fafc; }
+  .dark table td { border-bottom-color: rgba(255,255,255,0.10); }
+  .dark td.num { color: #34d399; }
+
+  .kv { display: flex; justify-content: space-between; gap: 4mm; padding: 1.7mm 0; border-bottom: 0.25mm solid #eef2f7; font-size: 8.5pt; }
+  .kv:last-child { border-bottom: none; }
+  .kv .k { color: #64748b; }
+  .kv .v { font-weight: 700; color: #0b1220; text-align: right; white-space: nowrap; }
+
+  .chips { display: flex; flex-wrap: wrap; gap: 2mm; }
+  .chip { font-size: 7.5pt; padding: 1.5mm 3mm; border-radius: 10mm; background: #ecfdf5; border: 0.25mm solid #a7f3d0; color: #065f46; font-weight: 600; }
+
+  .steps { display: flex; flex-direction: column; gap: 2.8mm; }
+  .step { display: flex; gap: 4mm; }
+  .step .n { width: 8mm; height: 8mm; flex-shrink: 0; border-radius: 50%; background: #0b1220; color: #34d399; font-weight: 800; font-size: 9pt; display: flex; align-items: center; justify-content: center; }
+  .step .t strong { display: block; font-size: 9.5pt; color: #0b1220; margin-bottom: 0.5mm; }
+
+  .note { font-size: 7.6pt; line-height: 1.5; color: #64748b; background: #f8fafc; border-left: 0.9mm solid #059669; padding: 3mm 4mm; border-radius: 0 2mm 2mm 0; }
+  .dark .note { background: rgba(255,255,255,0.06); color: #cbd5e1; border-left-color: #34d399; }
+
+  ul.ticks { list-style: none; }
+  ul.ticks li { position: relative; padding-left: 6mm; margin-bottom: 1.7mm; font-size: 8.7pt; }
+  ul.ticks li::before { content: '✓'; position: absolute; left: 0; color: #059669; font-weight: 800; }
+
+  .bigstat { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4mm; }
+  .bigstat .b { background: #ecfdf5; border: 0.25mm solid #a7f3d0; border-radius: 3mm; padding: 4mm; text-align: center; }
+  .bigstat .b .v { font-size: 17pt; font-weight: 800; color: #047857; line-height: 1; }
+  .bigstat .b .l { font-size: 7.2pt; color: #475569; margin-top: 2mm; line-height: 1.35; }
+</style>
+</head>
+<body>
+
+<!-- ══════════ 1 · ОБЛОЖКА ══════════ -->
+<div class="page">
+  <div class="cover-photo"><img src="ph-herbs.jpg" alt="Свежая зелень Fitotech"></div>
+  <div class="cover-rule"></div>
+  <div class="cover-body">
+    <div style="display:flex;align-items:center;gap:3mm;margin-bottom:7mm;">
+      <div style="font-size:14pt;font-weight:800;letter-spacing:0.5px;">FITO<span style="color:#059669">TECH</span></div>
+      <div style="font-size:7.5pt;color:#94a3b8;letter-spacing:1.6px;text-transform:uppercase;">FitoSpace AHS</div>
+    </div>
+
+    <div class="eyebrow">Досье · 2026</div>
+    <h1 style="margin-top:4mm;">FT-7<span class="accent">Витрина, которая растёт.</span></h1>
+    <p class="cover-sub">Компактный гидропонный модуль: <strong style="color:#0b1220;">7 кг базилика и 4 кг микрозелени в месяц с 0,7 м²</strong> — без грунта, без пестицидов, срезка в день продажи.</p>
+
+    <div class="madein">
+      <span class="flag"><div style="background:#ef4a4a"></div><div style="background:#fff"></div><div style="background:#00a2e1"></div></span>
+      Разработано и собрано в Люксембурге
+    </div>
+
+    <div class="cover-stats">
+      <div><div class="v">550 упак.</div><div class="l">товарных упаковок в месяц</div></div>
+      <div><div class="v">0,7 м²</div><div class="l">занимаемая площадь пола</div></div>
+      <div><div class="v">400 Вт</div><div class="l">установленная мощность, 220 В</div></div>
+      <div><div class="v">9 %</div><div class="l">мощности — точка безубыточности</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ 2 · МОДУЛЬ ══════════ -->
+<div class="page">
+  <div class="pad">
+    <div class="runhead"><div class="logo">FITO<span>TECH</span></div><div class="sec">01 · Модуль</div></div>
+
+    <div class="eyebrow">Что такое FT-7</div>
+    <h2>Стеллаж, который<br>заменяет поставщика.</h2>
+    <p class="lead" style="margin-bottom:5mm;">FT-7 — вегетационный модуль для выращивания базилика и микрозелени в помещении. Пять уровней выращивания, шесть гидропонных ванн, 230 посадочных кассет и 15 светодиодных ламп полного спектра с собственным баком раствора и автоматикой. Занимает 0,7 м² пола и подключается в обычную розетку 220 В.</p>
+
+    <div class="sch-row">
+      <div>
+        <div class="sch-cell"><img src="sch-iso.png" alt="FT-7 — изометрия"></div>
+        <div class="sch-cap">Изометрия</div>
+      </div>
+      <div>
+        <div class="sch-cell"><img src="sch-front.png" alt="Вид спереди"></div>
+        <div class="sch-cap">Вид спереди · 1200 мм</div>
+      </div>
+      <div>
+        <div class="sch-cell"><img src="sch-side.png" alt="Вид сбоку"></div>
+        <div class="sch-cap">Вид сбоку · 600 мм</div>
+      </div>
+    </div>
+
+    <div class="grid2" style="margin-top:6mm;">
+      <div>
+        <h3>Технические характеристики</h3>
+        <div class="kv"><span class="k">Уровней выращивания</span><span class="v">5</span></div>
+        <div class="kv"><span class="k">Гидропонных ванн</span><span class="v">6 · 550×1200 мм</span></div>
+        <div class="kv"><span class="k">Посадочных кассет</span><span class="v">230</span></div>
+        <div class="kv"><span class="k">Лотков микрозелени</span><span class="v">5</span></div>
+        <div class="kv"><span class="k">Установленная мощность</span><span class="v">400 Вт · 220 В</span></div>
+        <div class="kv"><span class="k">Потребление</span><span class="v">≈ 170 кВт·ч / мес</span></div>
+        <div class="kv"><span class="k">Расход воды</span><span class="v">≈ 50 л / мес</span></div>
+        <div class="kv"><span class="k">Габариты (Ш×Г×В)</span><span class="v">1200×600×2000 мм</span></div>
+      </div>
+      <div>
+        <h3>Входит в поставку</h3>
+        <div class="kv"><span class="k">Лампы полного спектра, 20 Вт</span><span class="v">15</span></div>
+        <div class="kv"><span class="k">Вентиляторы обдува</span><span class="v">5</span></div>
+        <div class="kv"><span class="k">Циркуляционный насос</span><span class="v">1</span></div>
+        <div class="kv"><span class="k">Бак питательного раствора</span><span class="v">1</span></div>
+        <div class="kv"><span class="k">Блок автоматики</span><span class="v">1</span></div>
+        <div class="kv"><span class="k">Шланги и фитинги</span><span class="v">комплект</span></div>
+        <div class="kv"><span class="k">Стартовый набор</span><span class="v">семена · раствор</span></div>
+        <div class="kv"><span class="k">Монтаж и обучение</span><span class="v">включены</span></div>
+      </div>
+    </div>
+
+    <div class="note" style="margin-top:5mm;">
+      Модуль работает от бытовой сети и не требует подготовки помещения: нужны розетка, доступ к воде и температура около 20 °C. Ставится в подсобке, на складе или в торговом зале.
+    </div>
+
+    <div class="foot"><span>Fitotech S.à r.l. · fitotech.lu</span><span>FT-7 · Досье</span><span>2</span></div>
+  </div>
+</div>
+
+<!-- ══════════ 3 · ПРОИЗВОДСТВО ══════════ -->
+<div class="page">
+  <div class="pad">
+    <div class="runhead"><div class="logo">FITO<span>TECH</span></div><div class="sec">02 · Производство</div></div>
+
+    <div class="eyebrow">Две культуры одновременно</div>
+    <h2>Что вы получаете каждый месяц.</h2>
+    <p class="lead" style="margin-bottom:5mm;">Базилик занимает четыре нижних уровня, микрозелень — верхний. Обе культуры идут параллельно и дают ровный поток товара без сезонных провалов.</p>
+
+    <div class="grid2" style="margin-bottom:5mm;">
+      <div>
+        <div class="photo" style="height:42mm;"><img src="ph-herbs.jpg" alt="Базилик"></div>
+        <div class="card" style="margin-top:3mm;">
+          <div class="eyebrow">4 нижних уровня</div>
+          <h3 style="font-size:13pt;margin:1mm 0 2mm;">Базилик</h3>
+          <div style="font-size:19pt;font-weight:800;color:#047857;">7 кг<span style="font-size:9.5pt;color:#64748b;font-weight:500;"> / месяц</span></div>
+          <p style="margin:1.5mm 0 3mm;">350 упаковок по 20 г</p>
+          <div class="kv"><span class="k">Посадочных кассет</span><span class="v">230</span></div>
+          <div class="kv"><span class="k">Цикл</span><span class="v">непрерывный</span></div>
+          <div class="kv"><span class="k">Розничная цена</span><span class="v">1,89 €</span></div>
+        </div>
+      </div>
+
+      <div>
+        <div class="photo" style="height:42mm;"><img src="ph-microgreens.jpg" alt="Микрозелень"></div>
+        <div class="card green" style="margin-top:3mm;">
+          <div class="eyebrow">Верхний уровень</div>
+          <h3 style="font-size:13pt;margin:1mm 0 2mm;">Микрозелень</h3>
+          <div style="font-size:19pt;font-weight:800;color:#047857;">4 кг<span style="font-size:9.5pt;color:#64748b;font-weight:500;"> / месяц</span></div>
+          <p style="margin:1.5mm 0 3mm;">200 упаковок по 20 г</p>
+          <div class="kv"><span class="k">Лотков на полке</span><span class="v">4</span></div>
+          <div class="kv"><span class="k">Урожай редиса</span><span class="v">раз в 7 дней</span></div>
+          <div class="kv"><span class="k">Розничная цена</span><span class="v">2,99 €</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="eyebrow">Как устроен цикл базилика</div>
+    <div class="steps" style="margin-top:3mm;margin-bottom:5mm;">
+      <div class="step"><div class="n">1</div><div class="t"><strong>Посев в кассеты</strong><p>Семена высеваются в посадочные кассеты, кассеты ставятся на нижний уровень.</p></div></div>
+      <div class="step"><div class="n">2</div><div class="t"><strong>Первые две недели — плотно</strong><p>После проростка кассеты стоят вплотную друг к другу: на малой площади разгоняется максимум растений.</p></div></div>
+      <div class="step"><div class="n">3</div><div class="t"><strong>Разнос на три верхних уровня</strong><p>Подросшие кассеты распределяются по трём уровням уже с отступами — каждое растение получает свет и объём.</p></div></div>
+      <div class="step"><div class="n">4</div><div class="t"><strong>Срезка по мере продаж</strong><p>Срезается ровно столько, сколько уходит в этот день. Непроданного товара, который надо списывать, нет.</p></div></div>
+    </div>
+
+    <div class="eyebrow">Микрозелень — что можно ставить на верхний уровень</div>
+    <div class="chips" style="margin-top:2.5mm;">
+      <span class="chip">Редис</span><span class="chip">Горох</span><span class="chip">Подсолнечник</span><span class="chip">Горчица</span><span class="chip">Кресс</span><span class="chip">Свёкла</span><span class="chip">Мизуна</span><span class="chip">Краснокочанная капуста</span><span class="chip">Брокколи</span><span class="chip">Амарант</span><span class="chip">Щавель</span>
+    </div>
+
+    <div class="note" style="margin-top:5mm;">
+      <strong>Почему такое соотношение.</strong> В пересчёте на килограмм базилик и микрозелень дают в рознице примерно одинаковую выручку, но микрозелень требует вчетверо меньше рабочих часов. Верхний уровень под микрозелень — самая доходная полка в модуле.
+    </div>
+
+    <div class="foot"><span>Fitotech S.à r.l. · fitotech.lu</span><span>FT-7 · Досье</span><span>3</span></div>
+  </div>
+</div>
+
+<!-- ══════════ 4 · ЭКОНОМИКА ══════════ -->
+<div class="page">
+  <div class="pad">
+    <div class="runhead"><div class="logo">FITO<span>TECH</span></div><div class="sec">03 · Экономика</div></div>
+
+    <div class="eyebrow">Розничная продажа на собственной точке</div>
+    <h2>Сколько это приносит.</h2>
+
+    <div class="grid2" style="margin-bottom:5mm;">
+      <div>
+        <div class="eyebrow">Выручка при полной реализации</div>
+        <table style="margin-top:3mm;">
+          <thead><tr><th>Позиция</th><th style="text-align:right">В месяц</th></tr></thead>
+          <tbody>
+            <tr><td>Базилик — 350 упак. × 20 г × 1,89 €</td><td class="num">662 €</td></tr>
+            <tr><td>Микрозелень — 200 упак. × 20 г × 2,99 €</td><td class="num">598 €</td></tr>
+            <tr class="total"><td>Выручка</td><td class="num">1 260 €</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div>
+        <div class="eyebrow">Расходы</div>
+        <table style="margin-top:3mm;">
+          <tbody>
+            <tr><td>Электричество — 170 кВт·ч × 0,22 €</td><td class="num">−37 €</td></tr>
+            <tr><td>Семена, раствор, сервис и поддержка</td><td class="num">−59 €</td></tr>
+            <tr><td>Фасовка — 550 упак. × 0,35 €</td><td class="num">−193 €</td></tr>
+            <tr><td>Труд по выращиванию — 7 ч × 20 €</td><td class="num">−140 €</td></tr>
+            <tr class="total"><td>Чистыми в месяц</td><td class="num">831 €</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="eyebrow">Сценарии по реализации</div>
+    <table style="margin-top:3mm;margin-bottom:5mm;">
+      <thead><tr><th>Продано от мощности</th><th style="text-align:right">Выручка</th><th style="text-align:right">Чистыми</th><th style="text-align:right">Окупаемость</th></tr></thead>
+      <tbody>
+        <tr><td>100 % — 550 упаковок</td><td class="num">1 260 €</td><td class="num">831 €</td><td class="num">3,5 мес</td></tr>
+        <tr><td>70 % — 385 упаковок</td><td class="num">882 €</td><td class="num">511 €</td><td class="num">5,7 мес</td></tr>
+        <tr><td>50 % — 275 упаковок</td><td class="num">630 €</td><td class="num">298 €</td><td class="num">9,7 мес</td></tr>
+      </tbody>
+    </table>
+
+    <div class="bigstat" style="margin-bottom:4mm;">
+      <div class="b"><div class="v">9 %</div><div class="l">мощности достаточно, чтобы выйти в ноль, если модуль ведёт ваш персонал</div></div>
+      <div class="b"><div class="v">22 %</div><div class="l">мощности — точка безубыточности с полностью оплаченным трудом</div></div>
+      <div class="b"><div class="v">1,94 €</div><div class="l">приносит каждая проданная упаковка сверх переменных затрат</div></div>
+    </div>
+
+    <div class="note">
+      <strong>Что мы гарантируем и что нет.</strong> Мы отвечаем за производительность модуля — 7 кг базилика и 4 кг микрозелени в месяц. Мы не отвечаем за то, сколько упаковок вы продадите: это ваш канал и ваша цена, и весь разброс в таблице выше — именно эта переменная.
+    </div>
+
+    <div class="card dark" style="margin-top:4mm;">
+      <div style="display:grid;grid-template-columns:1.2fr 1fr;gap:7mm;">
+        <div>
+          <div class="eyebrow">Цена</div>
+          <h3 style="font-size:14pt;margin:2mm 0 3mm;">2 900 € за модуль.</h3>
+          <table>
+            <tbody>
+              <tr><td>Прайс-лист, за модуль</td><td class="num" style="color:#94a3b8;">5 900 €</td></tr>
+              <tr><td><strong style="color:#fff;">Пилотная цена</strong> — при заказе двух модулей</td><td class="num">2 900 €</td></tr>
+              <tr><td>Два модуля</td><td class="num">5 800 €</td></tr>
+              <tr><td>Сервис, семена и раствор</td><td class="num">59 € / мес</td></tr>
+            </tbody>
+          </table>
+          <p style="margin-top:3mm;font-size:8.2pt;">Оплата: 50 % при заказе, 40 % при поставке, 10 % при пуске.</p>
+        </div>
+        <div>
+          <div class="eyebrow">В цену входит</div>
+          <ul class="ticks" style="margin-top:2.5mm;">
+            <li>Модуль в сборе</li>
+            <li>Доставка и монтаж</li>
+            <li>Обучение персонала на месте</li>
+            <li>Стартовый набор семян и раствора</li>
+            <li>Сопровождение первых трёх циклов</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <p style="font-size:7.4pt;color:#94a3b8;margin-top:4mm;line-height:1.5;"><strong style="color:#64748b;">Пилотная цена</strong> действует на первые установки FT-7 и предполагает право использовать ваш проект как референс — фото, отзыв и показ модуля в работе; далее действует прайс-лист. Допущения: электричество 0,22 €/кВт·ч, труд 20 €/ч, фасовка 0,35 € за упаковку, розничные цены 1,89 € и 2,99 € за 20 г, аренда не учитывается — помещение в собственности. Прибыль без амортизации, страхования и накладных расходов.</p>
+
+    <div class="foot"><span>Fitotech S.à r.l. · fitotech.lu</span><span>FT-7 · Досье</span><span>4</span></div>
+  </div>
+</div>
+
+<!-- ══════════ 5 · ПОСТАВКА ══════════ -->
+<div class="page">
+  <div class="pad">
+    <div class="runhead"><div class="logo">FITO<span>TECH</span></div><div class="sec">04 · Поставка и поддержка</div></div>
+
+    <div class="eyebrow">От заказа до первой срезки</div>
+    <h2>Две-четыре недели.</h2>
+
+    <div class="grid2" style="margin-bottom:5mm;">
+      <div class="steps">
+        <div class="step"><div class="n">1</div><div class="t"><strong>Осмотр места</strong><p>Смотрим помещение: розетка, вода, вентиляция, температура. Определяем, где встанет модуль и как выстроить путь товара до точки продажи.</p></div></div>
+        <div class="step"><div class="n">2</div><div class="t"><strong>Поставка и монтаж</strong><p>Привозим и собираем модуль, подключаем автоматику, запускаем систему полива и освещения.</p></div></div>
+        <div class="step"><div class="n">3</div><div class="t"><strong>Обучение</strong><p>Показываем полный цикл на месте: посев, разнос кассет, срезка, фасовка, обслуживание бака и раствора.</p></div></div>
+        <div class="step"><div class="n">4</div><div class="t"><strong>Первый посев</strong><p>Первую партию сеем вместе с вами, из стартового набора семян и раствора.</p></div></div>
+        <div class="step"><div class="n">5</div><div class="t"><strong>Первая срезка</strong><p>Микрозелень — через 7 дней. Базилик — через 3–4 недели после посева.</p></div></div>
+        <div class="step"><div class="n">6</div><div class="t"><strong>Сопровождение</strong><p>Ведём вас через первые три цикла: агрономия, настройка раствора, регламент обслуживания.</p></div></div>
+      </div>
+      <div class="photo" style="height:100%;min-height:95mm;"><img src="ph-work.jpg" alt="Работа Fitotech"></div>
+    </div>
+
+    <div class="grid2">
+      <div class="card green">
+        <h3>Что даём мы</h3>
+        <ul class="ticks" style="margin-top:2mm;">
+          <li>Модуль в сборе, готовый к работе</li>
+          <li>Доставку и монтаж</li>
+          <li>Обучение персонала на месте</li>
+          <li>Стартовый набор: семена и раствор</li>
+          <li>Сопровождение первых трёх циклов</li>
+          <li>Регламент обслуживания</li>
+          <li>Агрономическую поддержку</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Что нужно от вас</h3>
+        <ul class="ticks" style="margin-top:2mm;">
+          <li>0,7 м² пола, высота потолка от 2,3 м</li>
+          <li>Розетка 220 В</li>
+          <li>Доступ к воде</li>
+          <li>Помещение около 20 °C</li>
+          <li>Чистое место под фасовку</li>
+          <li>Точка продажи</li>
+        </ul>
+      </div>
+    </div>
+
+    <div style="margin-top:5mm;">
+      <div class="eyebrow">Масштабирование</div>
+      <p style="margin-top:2mm;">Модули складываются линейно: две штуки — 1,4 м² пола и вдвое больший объём. Расходы растут пропорционально, трудозатраты — меньше чем вдвое: одна поездка, одна партия фасовки.</p>
+      <div class="note" style="margin-top:3mm;">
+        <strong>Рекомендуем ставить обе, а запускать последовательно.</strong> Вторую — когда первая выйдет примерно на 70 % реализации. Мощность удваивается сразу, а спрос на точке растёт постепенно: так вы не получите непроданный товар вместо второй выручки. Вторую единицу имеет смысл сконфигурировать под микрозелень — та же выручка при существенно меньших трудозатратах.
+      </div>
+    </div>
+
+    <div class="foot"><span>Fitotech S.à r.l. · fitotech.lu</span><span>FT-7 · Досье</span><span>5</span></div>
+  </div>
+</div>
+
+<!-- ══════════ 6 · ИТОГ + КОНТАКТ ══════════ -->
+<div class="page dark">
+  <div class="pad">
+    <div class="runhead" style="border-bottom-color:rgba(255,255,255,0.15);"><div class="logo" style="color:#fff;">FITO<span>TECH</span></div><div class="sec">05 · Следующий шаг</div></div>
+
+    <div class="eyebrow">Что вы покупаете</div>
+    <h2 style="color:#fff;">Не оборудование —<br>отдельную товарную полку.</h2>
+
+    <div class="grid3" style="margin-bottom:6mm;">
+      <div class="card dark" style="background:rgba(255,255,255,0.06);"><h3>Свежесть, которую видно</h3><p>Срезано в день продажи, а не привезено за неделю. Разница в аромате и сроке жизни заметна покупателю сразу.</p></div>
+      <div class="card dark" style="background:rgba(255,255,255,0.06);"><h3>Ноль списаний</h3><p>Срезается ровно то, что уходит сегодня. Товар до момента продажи остаётся живым растением.</p></div>
+      <div class="card dark" style="background:rgba(255,255,255,0.06);"><h3>Круглый год одинаково</h3><p>Объём не зависит от сезона и погоды. Полка не пустеет в январе и не проваливается зимой по качеству.</p></div>
+      <div class="card dark" style="background:rgba(255,255,255,0.06);"><h3>Товар без аналога на полке</h3><p>Микрозелень и живой базилик — категория, которой у большинства точек рядом просто нет.</p></div>
+      <div class="card dark" style="background:rgba(255,255,255,0.06);"><h3>Понятный ноль</h3><p>9 % мощности достаточно, чтобы покрыть текущие расходы. Остальное — прибыль.</p></div>
+      <div class="card dark" style="background:rgba(255,255,255,0.06);"><h3>Проверка без риска</h3><p>0,7 м² и обычная розетка. Если категория пойдёт — модули добавляются линейно.</p></div>
+    </div>
+
+    <div class="photo" style="height:40mm;margin-bottom:6mm;"><img src="ph-corridor.jpg" alt="Производство Fitotech"></div>
+
+    <div style="background:linear-gradient(135deg,rgba(5,150,105,0.25),rgba(52,211,153,0.12));border:0.3mm solid rgba(52,211,153,0.35);border-radius:4mm;padding:7mm;">
+      <h3 style="font-size:15pt;color:#fff;margin-bottom:3mm;">Остаётся согласовать конфигурацию и сроки.</h3>
+      <p style="margin-bottom:5mm;">Фиксируем набор культур и фасовку, согласуем дату поставки и монтажа, первый посев делаем вместе. Две-четыре недели на поставку и запуск, дальше семь дней до первой срезки микрозелени.</p>
+      <div>
+        <div style="font-size:11pt;font-weight:800;color:#fff;">fitotech.lu</div>
+        <div style="font-size:9pt;color:#cbd5e1;margin-top:1.5mm;line-height:1.6;">
+          <strong style="color:#fff;">+352 691 192 129</strong> · i@fitotech.lu<br>
+          24, rue Principale · L-7465 Nommern · Люксембург
+        </div>
+      </div>
+    </div>
+
+    <p style="font-size:7.4pt;color:#64748b;margin-top:5mm;line-height:1.5;">Объёмы производства измерены на наших собственных установках. Финансовые расчёты — оценка на допущениях, приведённых на странице 4, и не являются гарантией результата. Конфиденциально — подписываем NDA по запросу.</p>
+
+    <div class="foot" style="border-top-color:rgba(255,255,255,0.15);"><span style="color:#64748b;">Fitotech S.à r.l. · Люксембург</span><span style="color:#64748b;">FT-7 · Досье</span><span style="color:#64748b;">6</span></div>
+  </div>
+</div>
+
+</body>
+</html>

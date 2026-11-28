@@ -1,0 +1,212 @@
+---
+import Layout from '../layouts/Layout.astro';
+import type { Lang } from '../i18n/translations';
+import { cartridgesUI } from '../i18n/cartridges-ui';
+import { CARTRIDGES, PRICE_CENTS, MIN_UNITS, MAX_PER_VARIETY, LOCALE } from '../lib/cartridge-catalog';
+import { FREE_FROM_UNITS } from '../lib/shipping';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const c = cartridgesUI(lang);
+const locale = LOCALE[lang];
+const prefix = lang === 'en' ? '' : `/${lang}`;
+
+const money = (cents: number) =>
+  new Intl.NumberFormat(locale, { style: 'currency', currency: 'EUR' }).format(cents / 100);
+
+const price = money(PRICE_CENTS);
+const rows = CARTRIDGES.map((x) => ({ ...x, ...(x.t[lang] ?? x.t.en) }));
+---
+
+<Layout title={`${c.title} — Fitotech`} lang={lang} description={c.meta} headerCta="none">
+
+  <!-- Hero -->
+  <section class="relative pt-32 pb-12 lg:pt-40 lg:pb-16 bg-gradient-to-b from-brand-50/50 via-white to-white">
+    <div class="max-w-5xl mx-auto px-6 lg:px-12">
+      <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gray-900/5 border border-gray-900/10 mb-8">
+        <span class="w-2 h-2 bg-brand-500 rounded-full animate-pulse"></span>
+        <span class="text-gray-700 text-xs font-semibold tracking-wider uppercase">{c.badge}</span>
+      </div>
+
+      <h1 class="font-display font-bold leading-[0.98] tracking-tight mb-7">
+        <span class="block text-4xl md:text-5xl lg:text-6xl text-gray-900">{c.h1}</span>
+        <span class="block text-4xl md:text-5xl lg:text-6xl gradient-text">{c.h1b}</span>
+      </h1>
+
+      <p class="text-lg text-gray-600 leading-relaxed max-w-2xl mb-8">{c.intro}</p>
+
+      <div class="flex flex-wrap items-center gap-x-8 gap-y-3 text-sm">
+        <div class="flex items-baseline gap-2">
+          <span class="font-display text-2xl font-bold text-gray-900">{price}</span>
+          <span class="text-gray-500">{c.perCartridge}</span>
+        </div>
+        <span class="text-gray-400">·</span>
+        <span class="text-gray-600">{c.minimum(MIN_UNITS)}</span>
+        <span class="text-gray-400">·</span>
+        <span class="text-gray-600">{c.postageFrom(FREE_FROM_UNITS.LU)}</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Catalogue -->
+  <section class="pb-20 lg:pb-28">
+    <div class="max-w-5xl mx-auto px-6 lg:px-12">
+      <div class="lg:grid lg:grid-cols-[1fr_300px] lg:gap-10 lg:items-start">
+
+        <div>
+          <div class="hidden md:grid grid-cols-[1fr_90px_110px_130px] gap-4 px-5 pb-3 text-[11px] font-semibold uppercase tracking-wider text-gray-400">
+            <span>{c.colVariety}</span>
+            <span>{c.colReady}</span>
+            <span>{c.colYield}</span>
+            <span class="text-right">{c.colQty}</span>
+          </div>
+
+          <div class="space-y-2">
+            {rows.map((x) => (
+              <div
+                class="grid grid-cols-[1fr_auto] md:grid-cols-[1fr_90px_110px_130px] gap-x-4 gap-y-3 items-center p-5 rounded-2xl bg-white border border-gray-100 hover:border-gray-200 hover:shadow-sm transition-all"
+                data-row={x.sku}
+              >
+                <div class="min-w-0">
+                  <div class="flex items-center gap-2.5">
+                    <span class="w-2.5 h-2.5 rounded-full flex-shrink-0" style={`background:${x.accent}`}></span>
+                    <span class="font-semibold text-gray-900">{x.name}</span>
+                  </div>
+                  <p class="text-sm text-gray-500 mt-1 leading-snug">{x.taste}</p>
+                  <p class="md:hidden text-xs text-gray-400 mt-2">
+                    {x.daysMin}–{x.daysMax} {c.dayShort} · ≈{x.yieldGrams} g
+                  </p>
+                </div>
+
+                <div class="hidden md:block text-sm text-gray-600 tabular-nums">{x.daysMin}–{x.daysMax} {c.dayShort}</div>
+                <div class="hidden md:block text-sm text-gray-600 tabular-nums">≈{x.yieldGrams} g</div>
+
+                <div class="flex items-center justify-end gap-1">
+                  <button type="button" data-step="-1" data-sku={x.sku} data-name={x.name} aria-label="−"
+                    class="w-9 h-9 rounded-xl border border-gray-200 text-gray-500 hover:border-gray-900 hover:text-gray-900 disabled:opacity-30 disabled:hover:border-gray-200 disabled:hover:text-gray-500 transition-colors flex items-center justify-center text-lg leading-none">−</button>
+                  <output data-qty={x.sku} class="w-10 text-center font-display font-bold text-gray-900 tabular-nums">0</output>
+                  <button type="button" data-step="1" data-sku={x.sku} data-name={x.name} aria-label="+"
+                    class="w-9 h-9 rounded-xl border border-gray-200 text-gray-500 hover:border-gray-900 hover:text-gray-900 disabled:opacity-30 disabled:hover:border-gray-200 disabled:hover:text-gray-500 transition-colors flex items-center justify-center text-lg leading-none">+</button>
+                </div>
+              </div>
+            ))}
+          </div>
+
+          <p class="text-xs text-gray-400 mt-5 px-5 leading-relaxed">{c.estimatedNote}</p>
+
+          <p class="text-sm text-gray-500 mt-10 px-5">
+            {c.moduleLabel} <a href={`${prefix}/m30#buy`} class="text-brand-700 font-semibold underline decoration-brand-300 underline-offset-4 hover:text-brand-800 transition-colors">{c.moduleBuyTitle} →</a>
+          </p>
+        </div>
+
+        <!-- Basket summary -->
+        <aside class="mt-10 lg:mt-0 lg:sticky lg:top-28">
+          <div class="p-6 rounded-3xl bg-gray-900 text-white">
+            <p class="text-[11px] font-semibold uppercase tracking-wider text-gray-400 mb-5">{c.yourOrder}</p>
+
+            <div id="basket-lines" class="space-y-2 text-sm text-gray-300 mb-5 empty:hidden"></div>
+            <p id="basket-empty" class="text-sm text-gray-400 mb-5">{c.nothingYet(MIN_UNITS)}</p>
+
+            <div class="pt-5 border-t border-white/10 flex items-baseline justify-between">
+              <span class="text-sm text-gray-400">{c.subtotal}</span>
+              <span class="font-display text-3xl font-bold" id="basket-total">{money(0)}</span>
+            </div>
+            <p class="text-xs text-gray-500 mt-2">{c.inclVat} · {c.postageAtCheckout}</p>
+
+            <p id="free-nudge" class="hidden text-xs text-brand-300 mt-3"></p>
+
+            <a
+              href={`${prefix}/checkout`}
+              id="to-checkout"
+              class="block w-full mt-6 px-6 py-4 rounded-2xl bg-white text-gray-900 font-semibold text-center hover:bg-gray-100 transition-colors"
+            >{c.toCheckout}</a>
+
+            <p class="text-xs text-gray-500 mt-4 leading-relaxed">{c.payNote}</p>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <script define:vars={{ PRICE_CENTS, MIN_UNITS, MAX_PER_VARIETY, locale, freeFromLU: FREE_FROM_UNITS.LU, T: {
+    toCheckout: c.toCheckout,
+    addMore: c.addMore('{n}' as unknown as number),
+    nudge: c.nudge('{n}'),
+  } }}>
+    const cart = window.fitoCart;
+    const fmt = (cents) =>
+      new Intl.NumberFormat(locale, { style: 'currency', currency: 'EUR' }).format(cents / 100);
+
+    const SKUS = [...document.querySelectorAll('[data-row]')].map((el) => el.dataset.row);
+
+    function paint() {
+      const lines = cart.all();
+
+      for (const sku of SKUS) {
+        const n = cart.qty(sku);
+        const out = document.querySelector(`[data-qty="${sku}"]`);
+        if (out) out.textContent = String(n);
+      }
+      for (const b of document.querySelectorAll('[data-step]')) {
+        const n = cart.qty(b.dataset.sku);
+        b.disabled = b.dataset.step === '-1' ? n === 0 : n >= MAX_PER_VARIETY;
+      }
+
+      const box = document.getElementById('basket-lines');
+      box.innerHTML = '';
+      for (const l of lines) {
+        const row = document.createElement('div');
+        row.className = 'flex justify-between gap-3';
+        const left = document.createElement('span');
+        left.textContent = `${l.qty} × ${l.name}`;
+        const right = document.createElement('span');
+        right.className = 'text-gray-500 tabular-nums flex-shrink-0';
+        right.textContent = fmt(l.qty * l.priceCents);
+        row.append(left, right);
+        box.append(row);
+      }
+
+      const count = cart.count();
+      document.getElementById('basket-empty').classList.toggle('hidden', count > 0);
+      document.getElementById('basket-total').textContent = fmt(cart.subtotalCents());
+
+      // Only cartridges count towards free postage; a module does not.
+      const cartridgeUnits = lines
+        .filter((l) => l.sku.startsWith('C15-'))
+        .reduce((s, l) => s + l.qty, 0);
+      const nudge = document.getElementById('free-nudge');
+      if (cartridgeUnits > 0 && cartridgeUnits < freeFromLU) {
+        nudge.textContent = T.nudge.replace('{n}', String(freeFromLU - cartridgeUnits));
+        nudge.classList.remove('hidden');
+      } else {
+        nudge.classList.add('hidden');
+      }
+
+      /*
+       * The four-cartridge minimum exists so a parcel is worth posting; a
+       * module clears that on its own. The checkout enforces the same rule
+       * server-side — this only shapes the button.
+       */
+      const hasModule = lines.some((l) => !l.sku.startsWith('C15-'));
+      const ok = count > 0 && (hasModule || cartridgeUnits >= MIN_UNITS);
+      const btn = document.getElementById('to-checkout');
+      btn.textContent =
+        count === 0 || ok ? T.toCheckout : T.addMore.replace('{n}', String(MIN_UNITS - cartridgeUnits));
+      btn.classList.toggle('pointer-events-none', !ok);
+      btn.classList.toggle('opacity-40', !ok);
+    }
+
+    for (const b of document.querySelectorAll('[data-step]')) {
+      b.addEventListener('click', () => {
+        const sku = b.dataset.sku;
+        const next = Math.min(MAX_PER_VARIETY, Math.max(0, cart.qty(sku) + Number(b.dataset.step)));
+        cart.set(sku, next, { name: b.dataset.name, priceCents: PRICE_CENTS });
+      });
+    }
+
+    cart.onChange(paint);
+    paint();
+  </script>
+</Layout>

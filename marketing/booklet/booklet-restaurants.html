@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Fitotech M60 — Restaurant Booklet (A4 half-fold, FR+EN)</title>
+<style>
+  /* A4 landscape sheets; print duplex, flip on SHORT edge; fold in half → A5 booklet.
+     Sheet 1 (outer): [back cover | front cover]
+     Sheet 2 (inner): [inside FR | inside EN] */
+  @page { size: 297mm 210mm; margin: 0; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; color: #0b1220; }
+
+  .sheet {
+    width: 297mm; height: 210mm;
+    display: flex;
+    page-break-after: always;
+    overflow: hidden;
+    position: relative;
+  }
+  .panel { width: 148.5mm; height: 210mm; position: relative; overflow: hidden; }
+
+  .accent { color: #059669; }
+  .eyebrow { font-size: 8.5pt; letter-spacing: 2.2px; text-transform: uppercase; font-weight: 700; color: #059669; }
+
+  /* ---------- FRONT COVER ---------- */
+  .front { background: #0b1220; color: #fff; display: flex; flex-direction: column; }
+  .front .photo { height: 118mm; overflow: hidden; position: relative; }
+  .front .photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .front .photo::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(11,18,32,0) 55%, #0b1220 100%); }
+  .front .body { flex: 1; padding: 10mm 12mm 12mm; display: flex; flex-direction: column; }
+  .front h1 { font-size: 26pt; line-height: 1.08; font-weight: 800; letter-spacing: -0.5px; }
+  .front h1 .en { display: block; font-size: 13pt; font-weight: 500; color: #94a3b8; margin-top: 3.5mm; letter-spacing: 0; }
+  .front .brandline { display: flex; align-items: center; gap: 4mm; margin-bottom: 6mm; }
+  .front .brandline .logo { font-size: 13pt; font-weight: 800; letter-spacing: 1px; }
+  .front .brandline .logo span { color: #34d399; }
+  .front .madein { margin-top: auto; display: flex; align-items: center; gap: 3mm; font-size: 8.5pt; color: #cbd5e1; letter-spacing: 1.5px; text-transform: uppercase; }
+  .front .madein .flag { width: 7mm; height: 4.6mm; border-radius: 0.8mm; overflow: hidden; display: inline-block; flex-shrink: 0; }
+  .front .madein .flag div { height: 33.33%; }
+
+  /* ---------- BACK COVER ---------- */
+  .back { background: #f8fafc; display: flex; flex-direction: column; padding: 14mm 14mm 12mm; }
+  .back .demo-box { background: #0b1220; color: #fff; border-radius: 5mm; padding: 9mm 9mm; margin-bottom: 9mm; }
+  .back .demo-box h3 { font-size: 14pt; font-weight: 800; margin-bottom: 2.5mm; }
+  .back .demo-box h3 em { color: #34d399; font-style: normal; }
+  .back .demo-box p { font-size: 9pt; line-height: 1.45; color: #cbd5e1; }
+  .back .demo-box p + p { margin-top: 2mm; }
+  .back .qr-row { display: flex; gap: 8mm; align-items: center; margin-bottom: 9mm; }
+  .back .qr-row img { width: 30mm; height: 30mm; }
+  .back .qr-row .caption { font-size: 9.5pt; line-height: 1.5; color: #334155; }
+  .back .qr-row .caption strong { display: block; font-size: 11pt; color: #0b1220; margin-bottom: 1mm; }
+  .back .contacts { margin-top: auto; border-top: 0.4mm solid #e2e8f0; padding-top: 6mm; font-size: 9.5pt; line-height: 1.7; color: #334155; }
+  .back .contacts .line strong { color: #0b1220; }
+  .back .foot { margin-top: 4mm; font-size: 7.5pt; color: #94a3b8; }
+
+  /* ---------- INSIDE PANELS ---------- */
+  .inside { padding: 12mm 12mm 10mm; display: flex; flex-direction: column; background: #fff; }
+  .inside.fr { border-right: 0.3mm solid #e2e8f0; }
+  .inside h2 { font-size: 15pt; font-weight: 800; letter-spacing: -0.3px; margin: 1.5mm 0 5mm; }
+  .steps { display: flex; flex-direction: column; gap: 3.2mm; margin-bottom: 6mm; }
+  .step { display: flex; gap: 4mm; align-items: flex-start; }
+  .step .num { width: 7mm; height: 7mm; border-radius: 50%; background: #d1fae5; color: #047857; font-weight: 800; font-size: 9.5pt; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .step .txt { font-size: 9pt; line-height: 1.45; color: #334155; padding-top: 0.8mm; }
+  .step .txt strong { color: #0b1220; }
+
+  .facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.6mm; margin-bottom: 4mm; }
+  .fact { background: #f8fafc; border: 0.3mm solid #e2e8f0; border-radius: 3mm; padding: 3.6mm 4mm; }
+  .fact .v { font-size: 13pt; font-weight: 800; color: #059669; }
+  .fact .l { font-size: 7.5pt; line-height: 1.35; color: #64748b; margin-top: 0.8mm; }
+
+  .pricing { background: #0b1220; color: #fff; border-radius: 4mm; padding: 6mm 7mm; margin-bottom: 5mm; }
+  .pricing .row { display: flex; justify-content: space-between; align-items: baseline; padding: 2mm 0; }
+  .pricing .row + .row { border-top: 0.3mm solid rgba(255,255,255,0.12); }
+  .pricing .label { font-size: 9pt; color: #cbd5e1; }
+  .pricing .label small { display: block; font-size: 7pt; color: #94a3b8; margin-top: 0.5mm; }
+  .pricing .val { font-size: 13pt; font-weight: 800; color: #34d399; white-space: nowrap; }
+  .pricing .val small { font-size: 8pt; font-weight: 500; color: #94a3b8; }
+
+  .honest { font-size: 7.6pt; line-height: 1.5; color: #64748b; margin-top: auto; }
+
+  /* Column / scale block */
+  .column-block { display: flex; gap: 4.5mm; align-items: center; background: #ecfdf5; border: 0.3mm solid #a7f3d0; border-radius: 3.5mm; padding: 4mm 4.5mm; margin-bottom: 5mm; }
+  .stack { display: flex; flex-direction: column-reverse; gap: 0.9mm; flex-shrink: 0; }
+  .stack .mod { width: 13mm; height: 4.6mm; border-radius: 1mm; background: #0b1220; position: relative; }
+  .stack .mod::after { content: ''; position: absolute; left: 1.2mm; right: 1.2mm; bottom: 0.9mm; height: 1.4mm; border-radius: 0.5mm; background: #34d399; }
+  .stack .mod.ghost { background: #cbd5e1; }
+  .stack .mod.ghost::after { background: #e2e8f0; }
+  .column-block .txt { font-size: 8.4pt; line-height: 1.45; color: #065f46; }
+  .column-block .txt strong { display: block; font-size: 10pt; color: #0b1220; margin-bottom: 0.8mm; }
+</style>
+</head>
+<body>
+
+<!-- ============ SHEET 1 · OUTER : [ BACK | FRONT ] ============ -->
+<div class="sheet">
+
+  <!-- BACK COVER -->
+  <div class="panel back">
+    <div class="demo-box">
+      <h3>Pilote gratuit — 2 semaines · <em>Free 2-week pilot</em></h3>
+      <p><strong>FR</strong> — Nous installons un M60 <strong style="color:#34d399;">dans votre salle</strong>, cartouches comprises. Vos clients le voient pousser, vous récoltez, vous décidez. Si ce n'est pas pour vous, nous reprenons le module. <strong style="color:#34d399;">4 créneaux pilote par mois</strong> pour tout le Luxembourg.</p>
+      <p><strong>EN</strong> — We install an M60 <strong style="color:#34d399;">in your dining room</strong>, cartridges included. Your guests watch it grow, you harvest, you decide. Not for you? We take it back. <strong style="color:#34d399;">4 pilot slots per month</strong> across Luxembourg.</p>
+    </div>
+
+    <div class="qr-row">
+      <img src="qr-m60.png" alt="QR — fitotech.lu/m60">
+      <div class="caption">
+        <strong>fitotech.lu/m60</strong>
+        Calculateur de coûts, variétés, spécifications.<br>
+        Cost calculator, varieties, full specifications.
+      </div>
+    </div>
+
+    <div class="contacts">
+      <div class="line"><strong>+352 691 192 129</strong> · i@fitotech.lu</div>
+      <div class="line">Fitotech S.à r.l. — 24, rue Principale, L-7465 Nommern, Luxembourg</div>
+    </div>
+    <div class="foot">Prix identiques pour tous les clients, toutes régions. · Same prices for every client, every region.</div>
+  </div>
+
+  <!-- FRONT COVER -->
+  <div class="panel front">
+    <div class="photo"><img src="../../public/images/m60-chef.png" alt="Fitotech M60"></div>
+    <div class="body">
+      <div class="brandline"><div class="logo">FITO<span>TECH</span></div></div>
+      <h1>
+        Des micropousses cultivées dans votre restaurant.
+        <span class="en">Microgreens, grown in your restaurant — in front of your guests.</span>
+      </h1>
+      <div class="madein">
+        <span class="flag"><div style="background:#ef4a4a"></div><div style="background:#ffffff"></div><div style="background:#00a2e1"></div></span>
+        Made in Luxembourg
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ SHEET 2 · INNER : [ FR | EN ] ============ -->
+<div class="sheet">
+
+  <!-- INSIDE LEFT — FR -->
+  <div class="panel inside fr">
+    <div class="eyebrow">Comment ça marche</div>
+    <h2>Simple comme une capsule de café.</h2>
+
+    <div class="steps">
+      <div class="step"><div class="num">1</div><div class="txt"><strong>Insérez la cartouche.</strong> Graines sèches pré-dosées, livrées par courrier. Se conservent dans un placard.</div></div>
+      <div class="step"><div class="num">2</div><div class="txt"><strong>L'appli s'occupe du reste.</strong> Lumière, irrigation automatique, alertes récolte — moins de 18 W.</div></div>
+      <div class="step"><div class="num">3</div><div class="txt"><strong>Coupez à la minute.</strong> Récolte en 7–10 jours. Du module à l'assiette en 30 secondes — zéro perte, zéro frigo.</div></div>
+    </div>
+
+    <div class="facts">
+      <div class="fact"><div class="v">1,6 kg</div><div class="l">par module et par mois (radis, 8 cartouches)</div></div>
+      <div class="fact"><div class="v">12+</div><div class="l">variétés — radis, pois, tournesol, basilic…</div></div>
+      <div class="fact"><div class="v">0 km</div><div class="l">de chaîne du froid — cartouches sèches par la poste</div></div>
+    </div>
+
+    <div class="column-block">
+      <div class="stack">
+        <div class="mod"></div><div class="mod"></div><div class="mod ghost"></div><div class="mod ghost"></div><div class="mod ghost"></div>
+      </div>
+      <div class="txt">
+        <strong>Ça grandit avec votre restaurant.</strong>
+        Commencez avec 1 module en salle ou au bar. Empilez jusqu'à 5 en colonne — même emprise de 60×40 cm, jusqu'à <strong style="display:inline;font-size:8.4pt;">8 kg/mois</strong> : de quoi fournir un restaurant de 60–100 couverts.
+      </div>
+    </div>
+
+    <div class="pricing">
+      <div class="row">
+        <div class="label">Achat<small>+ cartouches 10 € pièce, sans minimum</small></div>
+        <div class="val">899 € <small>une fois</small></div>
+      </div>
+      <div class="row">
+        <div class="label">Abonnement tout compris<small>module + 8 cartouches/mois · résiliable à tout moment</small></div>
+        <div class="val">179 € <small>/ mois</small></div>
+      </div>
+    </div>
+
+    <p class="honest">Chiffres honnêtes : l'achat s'amortit en ≈ 2,5–3 ans face à l'achat en gros. Le vrai gain, c'est la fraîcheur récolte-assiette, zéro perte en frigo et une histoire de provenance qu'aucun fournisseur ne peut copier.</p>
+  </div>
+
+  <!-- INSIDE RIGHT — EN -->
+  <div class="panel inside">
+    <div class="eyebrow">How it works</div>
+    <h2>As simple as a coffee capsule.</h2>
+
+    <div class="steps">
+      <div class="step"><div class="num">1</div><div class="txt"><strong>Insert the cartridge.</strong> Pre-dosed dry seeds, delivered by post. Store them in any cupboard.</div></div>
+      <div class="step"><div class="num">2</div><div class="txt"><strong>The app does the rest.</strong> Light, automatic irrigation, harvest alerts — under 18 W.</div></div>
+      <div class="step"><div class="num">3</div><div class="txt"><strong>Cut to order.</strong> Harvest in 7–10 days. Module to plate in 30 seconds — zero waste, zero fridge.</div></div>
+    </div>
+
+    <div class="facts">
+      <div class="fact"><div class="v">1.6 kg</div><div class="l">per module per month (radish, 8 cartridges)</div></div>
+      <div class="fact"><div class="v">12+</div><div class="l">varieties — radish, pea, sunflower, basil…</div></div>
+      <div class="fact"><div class="v">0 km</div><div class="l">cold chain — dry cartridges travel by post</div></div>
+    </div>
+
+    <div class="column-block">
+      <div class="stack">
+        <div class="mod"></div><div class="mod"></div><div class="mod ghost"></div><div class="mod ghost"></div><div class="mod ghost"></div>
+      </div>
+      <div class="txt">
+        <strong>It grows with your restaurant.</strong>
+        Start with 1 module in the dining room or at the bar. Stack up to 5 into a column — same 60×40 cm footprint, up to <strong style="display:inline;font-size:8.4pt;">8 kg/month</strong>: enough to supply a restaurant serving 60–100 covers.
+      </div>
+    </div>
+
+    <div class="pricing">
+      <div class="row">
+        <div class="label">Purchase<small>+ cartridges €10 each, no minimum order</small></div>
+        <div class="val">€899 <small>once</small></div>
+      </div>
+      <div class="row">
+        <div class="label">All-in subscription<small>module + 8 cartridges/month · cancel anytime</small></div>
+        <div class="val">€179 <small>/ month</small></div>
+      </div>
+    </div>
+
+    <p class="honest">Honest numbers: the purchase pays back in ≈ 2.5–3 years vs wholesale buying. The real return is harvest-to-plate freshness, zero fridge waste, and a provenance story no supplier can copy.</p>
+  </div>
+</div>
+
+</body>
+</html>

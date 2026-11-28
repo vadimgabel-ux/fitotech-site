@@ -1,0 +1,459 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { t, type Lang } from '../i18n/translations';
+import { productsByCategory, SHOP_STRINGS } from '../lib/shop-catalog';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const tr = t(lang);
+const s = SHOP_STRINGS[lang];
+const prefix = lang === 'en' ? '' : `/${lang}`;
+
+const hardware = productsByCategory('hardware');
+const mixes = productsByCategory('mix');
+const cartridges = productsByCategory('cartridge');
+
+const fmt0 = (cents: number) =>
+  new Intl.NumberFormat('en-IE', { style: 'currency', currency: 'EUR', minimumFractionDigits: 0 }).format(cents / 100);
+---
+
+<Layout title={`${s.pageTitle} — Fitotech`} lang={lang} description={s.pageSubtitle}>
+
+  <!-- Hero -->
+  <section class="pt-32 pb-14 bg-gradient-to-b from-brand-50 to-white">
+    <div class="max-w-7xl mx-auto px-6 lg:px-12">
+      <div class="max-w-3xl">
+        <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-brand-100/80 border border-brand-200/50 mb-6">
+          <span class="w-2 h-2 bg-brand-500 rounded-full animate-pulse"></span>
+          <span class="text-brand-700 text-xs font-semibold tracking-wider uppercase">{s.vatBadge}</span>
+        </div>
+        <h1 class="font-display text-5xl md:text-6xl font-bold mb-6 leading-tight">
+          <span class="gradient-text">{s.pageTitle}</span>
+        </h1>
+        <p class="text-xl text-gray-600 max-w-2xl leading-relaxed mb-4">{s.pageSubtitle}</p>
+        <p class="text-gray-500 max-w-2xl leading-relaxed">{s.pageIntro}</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Hardware: M60 -->
+  <section class="pb-14 bg-white">
+    <div class="max-w-7xl mx-auto px-6 lg:px-12">
+      <div class="mb-8">
+        <span class="text-brand-600 text-xs font-semibold uppercase tracking-widest">{s.sectionHardware}</span>
+      </div>
+      {hardware.map((p) => {
+        const l = p.translations[lang];
+        return (
+          <article class="grid lg:grid-cols-2 rounded-3xl bg-white border border-gray-100 hover:border-brand-200 hover:shadow-2xl hover:shadow-brand-500/10 transition-all duration-500 overflow-hidden">
+            <div class="relative aspect-[4/3] lg:aspect-auto bg-gradient-to-br from-gray-50 to-white">
+              <img src={p.image} alt={l.name} class="w-full h-full object-cover" />
+              {p.badge && (
+                <div class="absolute top-6 left-6 px-3 py-1.5 rounded-full bg-gradient-to-r from-brand-600 to-emerald-500 text-white text-xs font-bold shadow-lg">
+                  {p.badge}
+                </div>
+              )}
+            </div>
+            <div class="p-8 lg:p-12 flex flex-col">
+              <h2 class="font-display text-3xl md:text-4xl font-bold mb-3">{l.name}</h2>
+              <p class="text-brand-600 font-medium mb-4">{l.tagline}</p>
+              <p class="text-gray-500 leading-relaxed mb-6">{l.description}</p>
+              <ul class="space-y-2 mb-8">
+                {l.includes.map((line) => (
+                  <li class="flex items-start gap-2 text-sm">
+                    <svg class="w-4 h-4 text-brand-500 mt-0.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7" />
+                    </svg>
+                    <span class="text-gray-700">{line}</span>
+                  </li>
+                ))}
+              </ul>
+              <div class="mt-auto flex items-end justify-between gap-4 pt-4 border-t border-gray-100">
+                <div>
+                  <div class="font-display text-4xl font-bold">{fmt0(p.priceCents)}</div>
+                  <div class="text-xs text-gray-400">{s.vatIncluded}</div>
+                </div>
+                <button
+                  type="button"
+                  class="shop-add-btn px-6 py-3 bg-gradient-to-r from-brand-600 to-emerald-500 text-white font-semibold rounded-full shadow-lg shadow-brand-500/25 hover:shadow-brand-500/40 hover:scale-105 transition-all"
+                  data-sku={p.sku}
+                  data-name={l.name}
+                  data-price={p.priceCents}
+                  data-max={p.maxQuantity}
+                >
+                  {s.addToCart}
+                </button>
+              </div>
+            </div>
+          </article>
+        );
+      })}
+    </div>
+  </section>
+
+  <!-- The Fitotech app — sold with every M60 -->
+  <section class="py-16 bg-gray-950 text-white relative overflow-hidden">
+    <div class="absolute top-0 right-1/4 w-[600px] h-[600px] bg-brand-500/10 rounded-full blur-3xl pointer-events-none"></div>
+    <div class="absolute bottom-0 left-1/4 w-[500px] h-[500px] bg-emerald-500/10 rounded-full blur-3xl pointer-events-none"></div>
+
+    <div class="relative max-w-7xl mx-auto px-6 lg:px-12">
+      <div class="grid lg:grid-cols-[minmax(240px,320px)_1fr] gap-12 lg:gap-16 items-center">
+        <!-- Phone mockup -->
+        <div class="flex justify-center order-2 lg:order-1">
+          <div class="relative w-[240px] h-[500px] rounded-[42px] bg-gradient-to-b from-gray-800 to-gray-900 border-4 border-gray-700 shadow-2xl shadow-brand-500/20 p-2 overflow-hidden">
+            <!-- Notch -->
+            <div class="absolute top-2 left-1/2 -translate-x-1/2 w-24 h-6 rounded-b-2xl bg-gray-950 z-10"></div>
+            <!-- Screen -->
+            <div class="w-full h-full rounded-[34px] bg-gradient-to-b from-gray-900 via-gray-900 to-brand-950/50 p-4 pt-10 flex flex-col gap-3 overflow-hidden">
+              <div>
+                <div class="text-[10px] text-gray-500 uppercase tracking-widest">{s.appMockGreeting}</div>
+                <div class="font-display text-white text-lg font-bold mt-0.5">{s.appMockModuleName}</div>
+              </div>
+
+              <!-- Cycle card -->
+              <div class="p-3 rounded-2xl bg-white/5 border border-white/10 backdrop-blur-sm">
+                <div class="text-[9px] text-brand-400 uppercase tracking-wider font-semibold mb-1">{s.appMockCycleLabel}</div>
+                <div class="text-white text-xs font-semibold mb-2">{s.appMockCycleValue}</div>
+                <div class="w-full h-1.5 rounded-full bg-white/10 overflow-hidden">
+                  <div class="h-full bg-gradient-to-r from-brand-500 to-emerald-400 rounded-full" style="width:71%"></div>
+                </div>
+              </div>
+
+              <!-- Harvest card -->
+              <div class="p-3 rounded-2xl bg-white/5 border border-white/10 backdrop-blur-sm flex items-center justify-between">
+                <div>
+                  <div class="text-[9px] text-gray-400 uppercase tracking-wider font-semibold">{s.appMockHarvestLabel}</div>
+                  <div class="text-white text-xs font-semibold mt-0.5">{s.appMockHarvestValue}</div>
+                </div>
+                <div class="w-8 h-8 rounded-full bg-gradient-to-br from-brand-500 to-emerald-400 flex items-center justify-center">
+                  <svg class="w-4 h-4 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7" /></svg>
+                </div>
+              </div>
+
+              <!-- Alert card -->
+              <div class="p-3 rounded-2xl bg-yellow-500/15 border border-yellow-400/30">
+                <div class="flex items-start gap-2">
+                  <svg class="w-4 h-4 text-yellow-300 shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.732 0 2.815-1.874 1.949-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126zM12 15.75h.007v.008H12v-.008z" /></svg>
+                  <div class="flex-1 min-w-0">
+                    <div class="text-yellow-200 text-[11px] font-semibold leading-tight">{s.appMockAlertTitle}</div>
+                    <div class="text-yellow-200/80 text-[10px] leading-tight mt-0.5">{s.appMockAlertBody}</div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Sparkles chip -->
+              <div class="mt-auto inline-flex items-center gap-1.5 self-start px-2.5 py-1 rounded-full bg-brand-500/20 border border-brand-400/30 text-[10px] text-brand-300 font-semibold">
+                <svg class="w-3 h-3" fill="currentColor" viewBox="0 0 24 24"><path d="M9 3l1.5 4.5L15 9l-4.5 1.5L9 15l-1.5-4.5L3 9l4.5-1.5L9 3zM18 12l1 3 3 1-3 1-1 3-1-3-3-1 3-1 1-3z"/></svg>
+                AI: harvest quality on track
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Copy -->
+        <div class="order-1 lg:order-2">
+          <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 border border-white/10 backdrop-blur-sm mb-6">
+            <span class="w-2 h-2 bg-brand-400 rounded-full animate-pulse"></span>
+            <span class="text-brand-300 text-xs font-semibold tracking-wider uppercase">{s.appBadge}</span>
+          </div>
+          <div class="text-brand-400 text-sm font-semibold uppercase tracking-widest mb-2">{s.appSubtitle}</div>
+          <h2 class="font-display text-4xl md:text-5xl font-bold leading-tight mb-4">
+            <span class="gradient-text">{s.appTitle}</span>
+          </h2>
+          <p class="text-lg text-gray-300 max-w-2xl leading-relaxed mb-3">{s.appTagline}</p>
+          <p class="text-gray-400 max-w-2xl leading-relaxed mb-8">{s.appIntro}</p>
+
+          <ul class="grid sm:grid-cols-2 gap-4 mb-8">
+            {s.appFeatures.map((f) => (
+              <li class="flex gap-3 p-4 rounded-2xl bg-white/5 border border-white/10 backdrop-blur-sm hover:border-brand-400/40 transition-colors">
+                <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-brand-500 to-emerald-400 flex items-center justify-center shrink-0">
+                  <svg class="w-4 h-4 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7" /></svg>
+                </div>
+                <div class="min-w-0">
+                  <div class="font-display font-bold text-white text-sm mb-1">{f.title}</div>
+                  <div class="text-gray-400 text-xs leading-relaxed">{f.text}</div>
+                </div>
+              </li>
+            ))}
+          </ul>
+
+          <div class="inline-flex items-center gap-2 text-xs text-brand-300">
+            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M9 3l1.5 4.5L15 9l-4.5 1.5L9 15l-1.5-4.5L3 9l4.5-1.5L9 3z"/></svg>
+            <span class="font-semibold">{s.appFree}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Curated mixes -->
+  <section class="py-14 bg-gradient-to-b from-white to-brand-50/40">
+    <div class="max-w-7xl mx-auto px-6 lg:px-12">
+      <div class="mb-10 max-w-3xl">
+        <span class="text-brand-600 text-xs font-semibold uppercase tracking-widest">{s.sectionMixes}</span>
+        <h2 class="font-display text-3xl md:text-4xl font-bold mt-2">
+          <span class="gradient-text">{s.sectionMixes}</span>
+        </h2>
+        <p class="text-gray-500 mt-3">{s.sectionMixesSubtitle}</p>
+      </div>
+      <div class="grid md:grid-cols-3 gap-6">
+        {mixes.map((p) => {
+          const l = p.translations[lang];
+          return (
+            <article class="group relative rounded-3xl bg-white border border-gray-100 hover:border-brand-200 hover:shadow-2xl hover:shadow-brand-500/10 transition-all duration-500 overflow-hidden flex flex-col">
+              <div class="relative aspect-[4/3] bg-gradient-to-br from-gray-50 to-white overflow-hidden">
+                <img src={p.image} alt={l.name} loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
+                {p.badge && (
+                  <div class="absolute top-4 left-4 px-3 py-1.5 rounded-full text-white text-xs font-bold shadow-lg" style={`background: linear-gradient(135deg, ${p.accent}, ${p.accent}cc)`}>
+                    {p.badge}
+                  </div>
+                )}
+                <div class="absolute top-4 right-4 px-3 py-1 rounded-full bg-white/95 text-gray-900 text-xs font-bold shadow-sm">
+                  {fmt0(p.priceCents)}
+                </div>
+              </div>
+              <div class="p-6 flex flex-col flex-1">
+                <h3 class="font-display text-xl font-bold mb-2">{l.name}</h3>
+                <p class="text-brand-600 font-medium text-sm mb-3">{l.tagline}</p>
+                <p class="text-gray-500 text-sm leading-relaxed mb-5">{l.description}</p>
+                <ul class="space-y-1.5 mb-6 flex-1">
+                  {l.includes.map((line) => (
+                    <li class="flex items-start gap-2 text-xs text-gray-600">
+                      <span class="w-1 h-1 rounded-full mt-1.5 shrink-0" style={`background:${p.accent}`}></span>
+                      <span>{line}</span>
+                    </li>
+                  ))}
+                </ul>
+                <button
+                  type="button"
+                  class="shop-add-btn w-full py-3 rounded-full text-white font-semibold text-sm shadow-md hover:scale-[1.02] transition-all"
+                  style={`background: linear-gradient(135deg, ${p.accent}, ${p.accent}dd)`}
+                  data-sku={p.sku}
+                  data-name={l.name}
+                  data-price={p.priceCents}
+                  data-max={p.maxQuantity}
+                >
+                  {s.addToCart} — {fmt0(p.priceCents)}
+                </button>
+              </div>
+            </article>
+          );
+        })}
+      </div>
+    </div>
+  </section>
+
+  <!-- Build your own — individual cartridges -->
+  <section class="py-14 bg-white">
+    <div class="max-w-7xl mx-auto px-6 lg:px-12">
+      <div class="mb-10 max-w-3xl">
+        <span class="text-brand-600 text-xs font-semibold uppercase tracking-widest">{s.sectionCartridges}</span>
+        <h2 class="font-display text-3xl md:text-4xl font-bold mt-2">
+          <span class="gradient-text">{s.sectionCartridges}</span>
+        </h2>
+        <p class="text-gray-500 mt-3">{s.sectionCartridgesSubtitle}</p>
+      </div>
+      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
+        {cartridges.map((p) => {
+          const l = p.translations[lang];
+          const hasPhoto = Boolean(p.image);
+          return (
+            <article class="group rounded-2xl bg-white border border-gray-100 hover:border-brand-200 hover:shadow-lg hover:shadow-brand-500/10 transition-all overflow-hidden flex flex-col">
+              <div class="relative aspect-[4/3] overflow-hidden">
+                {hasPhoto ? (
+                  <img src={p.image} alt={l.name} loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                ) : (
+                  <div class="w-full h-full flex items-center justify-center" style={`background: linear-gradient(135deg, ${p.accent}, ${p.accent}bb)`}>
+                    <svg class="w-14 h-14 text-white/60" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+                      <path d="M12 3c-1.2 0-3.6 1.8-3.6 5.4 0 2.4 1.2 4.2 2.4 5.4M12 3c1.2 0 3.6 1.8 3.6 5.4 0 2.4-1.2 4.2-2.4 5.4M12 3v18m-6 0c0-3 2.4-6 6-6s6 3 6 6" />
+                    </svg>
+                  </div>
+                )}
+              </div>
+              <div class="p-4 flex flex-col flex-1">
+                <div class="font-display font-bold text-gray-900 mb-1 text-base leading-tight">{l.name}</div>
+                <p class="text-xs text-gray-500 mb-3 leading-snug">{l.tagline}</p>
+                <div class="mt-auto flex items-center justify-between gap-2">
+                  <div class="text-sm">
+                    <span class="font-bold text-gray-900">{fmt0(p.priceCents)}</span>
+                    <span class="text-[10px] text-gray-400 ml-1">{s.perUnit}</span>
+                  </div>
+                  <button
+                    type="button"
+                    class="shop-add-btn px-3 py-1.5 rounded-full text-white font-semibold text-xs shadow hover:scale-105 transition-transform"
+                    style={`background: ${p.accent}`}
+                    data-sku={p.sku}
+                    data-name={l.name}
+                    data-price={p.priceCents}
+                    data-max={p.maxQuantity}
+                    aria-label={`${s.addToCart} — ${l.name}`}
+                  >
+                    +
+                  </button>
+                </div>
+              </div>
+            </article>
+          );
+        })}
+      </div>
+    </div>
+  </section>
+
+  <!-- Cart drawer -->
+  <div id="shop-cart-backdrop" class="fixed inset-0 z-[70] bg-black/40 backdrop-blur-sm hidden"></div>
+  <aside id="shop-cart" class="fixed top-0 right-0 z-[71] h-full w-full max-w-md bg-white shadow-2xl translate-x-full transition-transform duration-300 flex flex-col">
+    <div class="flex items-center justify-between px-6 py-5 border-b border-gray-100">
+      <h3 class="font-display text-xl font-bold">{s.cartTitle}</h3>
+      <button id="shop-cart-close" class="w-8 h-8 flex items-center justify-center rounded-full hover:bg-gray-100 transition-colors" aria-label="Close">
+        <svg class="w-5 h-5 text-gray-500" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" /></svg>
+      </button>
+    </div>
+    <div id="shop-cart-body" class="flex-1 overflow-y-auto px-6 py-6 space-y-4"></div>
+    <div id="shop-cart-footer" class="border-t border-gray-100 p-6 space-y-4 bg-gradient-to-b from-white to-brand-50/30 hidden">
+      <div class="flex items-center justify-between">
+        <span class="text-gray-500">{s.cartSubtotal}</span>
+        <span id="shop-cart-subtotal" class="font-display text-2xl font-bold"></span>
+      </div>
+      <p class="text-xs text-gray-400">{s.vatIncluded}</p>
+      <a id="shop-cart-checkout" href={`${prefix}/shop/checkout`} class="block w-full text-center py-4 bg-gradient-to-r from-brand-600 to-emerald-500 text-white font-semibold rounded-full shadow-lg shadow-brand-500/25 hover:shadow-brand-500/40 transition-all">
+        {s.cartCheckout} →
+      </a>
+    </div>
+  </aside>
+
+  <!-- Floating cart button -->
+  <button id="shop-cart-toggle" class="fixed bottom-6 right-6 z-40 w-16 h-16 rounded-full bg-gradient-to-r from-brand-600 to-emerald-500 text-white shadow-2xl shadow-brand-500/30 flex items-center justify-center hover:scale-110 transition-transform">
+    <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
+    </svg>
+    <span id="shop-cart-badge" class="absolute -top-1 -right-1 min-w-[22px] h-[22px] px-1 rounded-full bg-white text-brand-600 text-xs font-bold flex items-center justify-center border-2 border-brand-600 hidden"></span>
+  </button>
+
+  <script define:vars={{ vatIncluded: s.vatIncluded, cartEmpty: s.cartEmpty, cartRemove: s.cartRemove, quantity: s.quantity, langCode: lang, checkoutHref: `${prefix}/shop/checkout` }}>
+    const CART_KEY = 'fitotech.shopcart.v1';
+    function loadCart() {
+      try { return JSON.parse(localStorage.getItem(CART_KEY) || '[]'); } catch { return []; }
+    }
+    function saveCart(cart) {
+      localStorage.setItem(CART_KEY, JSON.stringify(cart));
+      window.dispatchEvent(new CustomEvent('cart-updated'));
+    }
+    function findLine(cart, sku) { return cart.find(x => x.sku === sku); }
+
+    function addItem(sku, name, priceCents, maxQty) {
+      const cart = loadCart();
+      const line = findLine(cart, sku);
+      if (line) {
+        line.quantity = Math.min(maxQty, line.quantity + 1);
+      } else {
+        cart.push({ sku, name, priceCents, quantity: 1, maxQuantity: maxQty });
+      }
+      saveCart(cart);
+      openCart();
+    }
+
+    function setQty(sku, qty) {
+      const cart = loadCart();
+      const line = findLine(cart, sku);
+      if (!line) return;
+      line.quantity = Math.max(0, Math.min(line.maxQuantity, qty));
+      if (line.quantity === 0) {
+        saveCart(cart.filter(x => x.sku !== sku));
+      } else {
+        saveCart(cart);
+      }
+    }
+
+    function removeItem(sku) {
+      saveCart(loadCart().filter(x => x.sku !== sku));
+    }
+
+    function fmt(cents) {
+      return new Intl.NumberFormat('en-IE', { style: 'currency', currency: 'EUR', minimumFractionDigits: 0 }).format(cents/100);
+    }
+
+    function renderCart() {
+      const cart = loadCart();
+      const body = document.getElementById('shop-cart-body');
+      const footer = document.getElementById('shop-cart-footer');
+      const badge = document.getElementById('shop-cart-badge');
+      const subtotalEl = document.getElementById('shop-cart-subtotal');
+
+      const count = cart.reduce((s,x) => s+x.quantity, 0);
+      if (badge) {
+        if (count > 0) { badge.textContent = String(count); badge.classList.remove('hidden'); }
+        else { badge.classList.add('hidden'); }
+      }
+
+      if (cart.length === 0) {
+        body.innerHTML = '<p class="text-center text-gray-500 mt-12">' + cartEmpty + '</p>';
+        footer.classList.add('hidden');
+        return;
+      }
+
+      let subtotal = 0;
+      body.innerHTML = cart.map(line => {
+        const total = line.priceCents * line.quantity;
+        subtotal += total;
+        return `
+          <div class="flex gap-3 p-4 rounded-2xl border border-gray-100 bg-white">
+            <div class="flex-1 min-w-0">
+              <div class="font-semibold text-gray-900 mb-1 truncate">${line.name}</div>
+              <div class="text-xs text-gray-500 mb-3">${fmt(line.priceCents)} ${vatIncluded ? '· ' + vatIncluded : ''}</div>
+              <div class="flex items-center gap-2">
+                <button class="qty-minus w-8 h-8 rounded-lg bg-gray-100 hover:bg-gray-200 flex items-center justify-center" data-sku="${line.sku}">−</button>
+                <span class="text-sm font-semibold min-w-[24px] text-center">${line.quantity}</span>
+                <button class="qty-plus w-8 h-8 rounded-lg bg-gray-100 hover:bg-gray-200 flex items-center justify-center" data-sku="${line.sku}">+</button>
+                <button class="qty-remove ml-auto text-xs text-red-500 hover:text-red-700" data-sku="${line.sku}">${cartRemove}</button>
+              </div>
+            </div>
+            <div class="font-display font-bold text-gray-900 whitespace-nowrap">${fmt(total)}</div>
+          </div>`;
+      }).join('');
+
+      subtotalEl.textContent = fmt(subtotal);
+      footer.classList.remove('hidden');
+
+      body.querySelectorAll('.qty-minus').forEach(btn => btn.addEventListener('click', () => {
+        const sku = btn.getAttribute('data-sku');
+        const line = findLine(loadCart(), sku);
+        if (line) setQty(sku, line.quantity - 1);
+      }));
+      body.querySelectorAll('.qty-plus').forEach(btn => btn.addEventListener('click', () => {
+        const sku = btn.getAttribute('data-sku');
+        const line = findLine(loadCart(), sku);
+        if (line) setQty(sku, line.quantity + 1);
+      }));
+      body.querySelectorAll('.qty-remove').forEach(btn => btn.addEventListener('click', () => {
+        removeItem(btn.getAttribute('data-sku'));
+      }));
+    }
+
+    function openCart() {
+      document.getElementById('shop-cart-backdrop').classList.remove('hidden');
+      document.getElementById('shop-cart').classList.remove('translate-x-full');
+      document.body.style.overflow = 'hidden';
+      renderCart();
+    }
+    function closeCart() {
+      document.getElementById('shop-cart-backdrop').classList.add('hidden');
+      document.getElementById('shop-cart').classList.add('translate-x-full');
+      document.body.style.overflow = '';
+    }
+
+    document.querySelectorAll('.shop-add-btn').forEach(btn => btn.addEventListener('click', () => {
+      addItem(btn.dataset.sku, btn.dataset.name, Number(btn.dataset.price), Number(btn.dataset.max));
+    }));
+    document.getElementById('shop-cart-toggle').addEventListener('click', openCart);
+    document.getElementById('shop-cart-close').addEventListener('click', closeCart);
+    document.getElementById('shop-cart-backdrop').addEventListener('click', closeCart);
+    window.addEventListener('cart-updated', renderCart);
+
+    // Initial badge
+    renderCart();
+  </script>
+
+</Layout>

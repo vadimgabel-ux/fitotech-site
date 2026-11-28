@@ -1,0 +1,521 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout title="Become a Partner — Fitotech M60" lang="en" noindex={true} description="Partner program for the Fitotech M60 microgreens system. Two models, recurring revenue, territorial exclusivity.">
+
+  <!-- Hero -->
+  <section data-header-dark class="relative min-h-screen flex items-center overflow-hidden">
+    <div class="absolute inset-0">
+      <img src="/images/m60-chef.webp" alt="Fitotech M60" class="w-full h-full object-cover" />
+      <div class="absolute inset-0 bg-gradient-to-r from-gray-950/95 via-gray-950/85 to-gray-950/60"></div>
+    </div>
+
+    <div class="relative max-w-7xl mx-auto px-6 lg:px-12 pt-32 pb-20 w-full">
+      <div class="grid lg:grid-cols-2 gap-16 items-center">
+        <div>
+          <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 border border-white/10 backdrop-blur-sm mb-8">
+            <span class="w-2 h-2 bg-brand-400 rounded-full animate-pulse"></span>
+            <span class="text-brand-300 text-xs font-semibold tracking-wider uppercase">Partner Program · Fitotech M60</span>
+          </div>
+
+          <h1 class="font-display text-6xl md:text-7xl lg:text-8xl font-bold leading-[0.95] tracking-tight mb-8 text-white">
+            Two models.<br/>
+            <span class="gradient-text">One territory.</span>
+          </h1>
+
+          <p class="text-xl md:text-2xl text-gray-300 leading-relaxed font-light mb-10 max-w-2xl">
+            Sell the module outright or place it on subscription. Both models work — choose what fits your client, earn from both. <strong class="text-white font-semibold">Every active module pays you every month.</strong>
+          </p>
+
+          <div class="flex flex-wrap items-center gap-4">
+            <a href="#apply" class="px-8 py-4 bg-gradient-to-r from-brand-600 to-emerald-500 text-white text-lg font-semibold rounded-full shadow-xl shadow-brand-500/30 hover:shadow-brand-500/50 hover:scale-105 transition-all">
+              Apply now →
+            </a>
+            <a href="#economics" class="px-8 py-4 text-white/90 font-medium hover:text-white transition-colors">
+              See the numbers
+            </a>
+          </div>
+        </div>
+
+        <!-- Model summary cards -->
+        <div class="space-y-4">
+          <div class="p-6 rounded-3xl bg-white/5 backdrop-blur-md border border-white/10 hover:border-white/20 transition-all">
+            <div class="text-brand-400 text-xs font-bold uppercase tracking-widest mb-2">Model 01 — Purchase</div>
+            <div class="flex items-baseline gap-3 mb-2">
+              <span class="font-display text-5xl font-bold text-white">€249</span>
+              <span class="text-white/70">+ €3/cartridge</span>
+            </div>
+            <p class="text-gray-300 text-sm">€249 on hardware · then €3 on every cartridge forever</p>
+          </div>
+
+          <div class="p-6 rounded-3xl bg-gradient-to-br from-brand-500/20 to-emerald-500/20 backdrop-blur-md border border-brand-400/30 hover:border-brand-400/50 transition-all">
+            <div class="text-brand-300 text-xs font-bold uppercase tracking-widest mb-2">Model 02 — Subscription</div>
+            <div class="flex items-baseline gap-3 mb-2">
+              <span class="font-display text-5xl font-bold text-white">€54</span>
+              <span class="text-white/70">/ month</span>
+            </div>
+            <p class="text-gray-200 text-sm">Recurring margin per active module</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Why This Works -->
+  <section class="section-padding bg-white">
+    <div class="max-w-7xl mx-auto px-6 lg:px-12">
+      <div class="text-center mb-16 max-w-3xl mx-auto">
+        <span class="text-brand-600 text-sm font-semibold uppercase tracking-widest">Why this works</span>
+        <h2 class="font-display text-4xl md:text-6xl font-bold mt-3 leading-tight">
+          One placement.<br/>
+          <span class="gradient-text">Infinite recurring revenue.</span>
+        </h2>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-8">
+        {[
+          { num: '01', title: 'Purchase — €249 + ongoing', text: 'Client buys the module for €899 — you earn €249 on the hardware. Then the client orders cartridges at €10 each. You supply them at €7 from Fitotech and keep €3 per cartridge, forever. At 8 cartridges/month that is €24/month on top of the hardware margin.' },
+          { num: '02', title: 'Subscription — €54/mo recurring', text: 'Client pays €179/month. You pay Fitotech €125 and keep €54 — every month, without re-selling. Place 20 modules and earn €1,080/month passively.' },
+          { num: '03', title: 'An honest pitch that closes', text: 'You sell freshness, provenance and zero spoilage — not inflated ROI. The client-facing site shows the same transparent numbers you quote (hardware pays back in roughly 12–18 months on a radish menu, about 2.5 years on a mixed one). Chefs trust it, and the sales conversation stays short.' },
+        ].map((item) => (
+          <div class="group p-10 rounded-3xl bg-gray-50 border border-gray-100 hover:border-brand-200 hover:bg-white hover:shadow-xl hover:shadow-brand-500/10 transition-all duration-500">
+            <div class="text-5xl font-display font-bold text-brand-100 group-hover:text-brand-500 transition-colors mb-6">{item.num}</div>
+            <h3 class="font-display text-xl font-bold mb-3">{item.title}</h3>
+            <p class="text-gray-500 leading-relaxed text-sm">{item.text}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Partner Economics -->
+  <section id="economics" class="section-padding bg-gradient-to-br from-gray-50 to-brand-50">
+    <div class="max-w-7xl mx-auto px-6 lg:px-12">
+      <div class="text-center mb-16 max-w-3xl mx-auto">
+        <span class="text-brand-600 text-sm font-semibold uppercase tracking-widest">Partner Economics</span>
+        <h2 class="font-display text-4xl md:text-6xl font-bold mt-3 leading-tight">
+          Your numbers, <span class="gradient-text">both models.</span>
+        </h2>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-8 max-w-5xl mx-auto">
+        <!-- Purchase model -->
+        <div class="p-8 md:p-10 rounded-3xl bg-white border border-gray-200 shadow-xl shadow-gray-200/50">
+          <div class="text-gray-500 text-xs font-bold uppercase tracking-widest mb-2">Model 01</div>
+          <h3 class="font-display text-2xl font-bold mb-8">Purchase</h3>
+
+          {[
+            { label: 'Client pays for module', value: '€ 899', sign: '' },
+            { label: 'You pay Fitotech', value: '€ 650', sign: '−' },
+            { label: 'Hardware margin (once)', value: '€ 249', sign: '', highlight: true },
+            { label: 'Client pays per cartridge', value: '€ 10', sign: '' },
+            { label: 'You pay Fitotech per cartridge', value: '€ 7', sign: '−' },
+            { label: 'Cartridge margin (recurring)', value: '€ 3 / unit', sign: '', highlight: true },
+            { label: 'Typical: 8 cartridges/month', value: '€ 24 / mo', sign: '', highlight: true, big: true },
+          ].map((row) => (
+            <div class:list={[
+              'flex justify-between items-center py-3',
+              row.highlight ? 'border-t border-brand-200 mt-2' : 'border-b border-gray-100 last:border-0',
+            ]}>
+              <span class:list={['text-sm', row.highlight ? 'font-semibold text-gray-900' : 'text-gray-600']}>
+                {row.label}
+              </span>
+              <span class:list={[
+                'font-display font-bold',
+                row.big ? 'text-2xl' : 'text-lg',
+                row.highlight ? 'gradient-text' : 'text-gray-900',
+              ]}>
+                {row.sign}{row.value}
+              </span>
+            </div>
+          ))}
+        </div>
+
+        <!-- Subscription model -->
+        <div class="p-8 md:p-10 rounded-3xl bg-gradient-to-br from-gray-900 to-gray-800 text-white shadow-2xl shadow-brand-500/20">
+          <div class="absolute -top-3 left-10 px-3 py-1 rounded-full bg-gradient-to-r from-brand-500 to-emerald-500 text-white text-xs font-bold relative -mt-12 mb-4 inline-block">RECOMMENDED</div>
+          <div class="text-brand-400 text-xs font-bold uppercase tracking-widest mb-2">Model 02</div>
+          <h3 class="font-display text-2xl font-bold mb-8">Subscription / month</h3>
+
+          {[
+            { label: 'Client pays', value: '€ 179', sign: '' },
+            { label: 'You pay Fitotech (module + cartridges)', value: '€ 125', sign: '−' },
+            { label: 'Your net margin', value: '€ 54 / mo', sign: '', highlight: true, big: true },
+            { label: 'Your upfront investment', value: '€ 0', sign: '', highlight: true },
+          ].map((row) => (
+            <div class:list={[
+              'flex justify-between items-center py-3',
+              row.highlight ? 'border-t border-brand-400/40 mt-2' : 'border-b border-white/10 last:border-0',
+            ]}>
+              <span class:list={['text-sm', row.highlight ? 'font-semibold text-white' : 'text-gray-300']}>
+                {row.label}
+              </span>
+              <span class:list={[
+                'font-display font-bold',
+                row.big ? 'text-3xl' : 'text-lg',
+                row.highlight ? 'text-brand-300' : 'text-white',
+              ]}>
+                {row.sign}{row.value}
+              </span>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Client Offering -->
+  <section class="section-padding bg-white">
+    <div class="max-w-7xl mx-auto px-6 lg:px-12">
+      <div class="text-center mb-16 max-w-3xl mx-auto">
+        <span class="text-brand-600 text-sm font-semibold uppercase tracking-widest">Client Offering</span>
+        <h2 class="font-display text-4xl md:text-6xl font-bold mt-3 leading-tight">
+          Two models, equal value.<br/>
+          <span class="gradient-text">One unified price.</span>
+        </h2>
+        <p class="text-gray-500 mt-6 leading-relaxed">Both models are sold at the same price to all clients across all partners. No undercutting, no price wars.</p>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-8 max-w-5xl mx-auto">
+        <!-- Purchase offer -->
+        <div class="p-10 rounded-3xl bg-gray-50 border border-gray-200 hover:border-brand-200 hover:bg-white transition-all">
+          <div class="text-gray-500 text-xs font-bold uppercase tracking-widest mb-3">Model 01 — Purchase</div>
+          <div class="flex items-baseline gap-3 mb-6">
+            <span class="font-display text-6xl font-bold">€899</span>
+            <span class="text-gray-500">once</span>
+          </div>
+          <p class="text-gray-600 mb-8 leading-relaxed">Client owns the module outright. Cartridges ordered separately on an ongoing basis.</p>
+
+          <ul class="space-y-3 mb-8">
+            {[
+              'M60 module — full client ownership',
+              '2 starter cartridges included',
+              'Cartridges at €10 each, ordered as needed',
+              '24-month hardware warranty',
+              'Typical cartridge spend: ~€80/month (8 units)',
+            ].map((f) => (
+              <li class="flex items-start gap-3 text-sm">
+                <svg class="w-5 h-5 text-brand-500 mt-0.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7" />
+                </svg>
+                <span class="text-gray-700">{f}</span>
+              </li>
+            ))}
+          </ul>
+
+          <div class="pt-6 border-t border-gray-200 space-y-2">
+            <div class="flex justify-between text-sm">
+              <span class="text-gray-500">Your margin — hardware</span>
+              <span class="font-semibold gradient-text">€ 249 per module</span>
+            </div>
+            <div class="flex justify-between text-sm">
+              <span class="text-gray-500">Your margin — cartridges (recurring)</span>
+              <span class="font-semibold gradient-text">€ 3 / cartridge · ~€24 / mo</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Subscription offer -->
+        <div class="relative p-10 rounded-3xl bg-gradient-to-br from-gray-900 to-gray-800 text-white shadow-2xl shadow-brand-500/20">
+          <div class="absolute -top-3 left-10 px-3 py-1 rounded-full bg-gradient-to-r from-brand-500 to-emerald-500 text-white text-xs font-bold">RECOMMENDED</div>
+          <div class="text-brand-400 text-xs font-bold uppercase tracking-widest mb-3">Model 02 — Subscription</div>
+          <div class="flex items-baseline gap-3 mb-6">
+            <span class="font-display text-6xl font-bold">€179</span>
+            <span class="text-gray-400">/ month</span>
+          </div>
+          <p class="text-gray-300 mb-8 leading-relaxed">Module included. Client pays one flat monthly rate covering hardware and all cartridges.</p>
+
+          <ul class="space-y-3 mb-8">
+            {[
+              'M60 module included — no upfront cost for client',
+              '8 cartridges per month (2 growing slots)',
+              'Up to 1.6 kg fresh microgreens per month',
+              'Free cartridge replacement if batch fails',
+              'Cancel anytime — module returned',
+            ].map((f) => (
+              <li class="flex items-start gap-3 text-sm">
+                <svg class="w-5 h-5 text-brand-400 mt-0.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7" />
+                </svg>
+                <span class="text-gray-200">{f}</span>
+              </li>
+            ))}
+          </ul>
+
+          <div class="pt-6 border-t border-white/10">
+            <div class="flex justify-between items-baseline">
+              <span class="text-gray-400 text-sm">Your margin per module</span>
+              <span class="font-display text-2xl font-bold text-brand-300">€ 54 / month</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Trust strip -->
+      <div class="grid md:grid-cols-3 gap-6 mt-16 max-w-5xl mx-auto">
+        {[
+          { title: 'Fixed price everywhere', text: '€179/mo and €899 are the same price for every client, every partner, every region. Fitotech enforces this. All figures on this page exclude VAT.' },
+          { title: 'Show clients this site', text: 'fitotech.lu is your sales tool. Show it directly to your restaurant contacts — pricing, ROI calculator, and product story are all there.' },
+          { title: 'You sign the contract', text: 'You manage the client relationship. Fitotech supplies you. The client sees a local partner they trust — not a distant manufacturer.' },
+        ].map((item) => (
+          <div class="p-6 rounded-2xl bg-brand-50/50 border border-brand-100">
+            <div class="font-display font-bold text-sm text-gray-900 mb-2">{item.title}</div>
+            <p class="text-xs text-gray-600 leading-relaxed">{item.text}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Income at Scale -->
+  <section class="section-padding bg-gray-950 text-white relative overflow-hidden">
+    <div class="absolute top-0 right-0 w-[500px] h-[500px] bg-brand-500/10 rounded-full blur-3xl"></div>
+    <div class="absolute bottom-0 left-0 w-[500px] h-[500px] bg-emerald-500/10 rounded-full blur-3xl"></div>
+
+    <div class="relative max-w-7xl mx-auto px-6 lg:px-12">
+      <div class="text-center mb-16 max-w-3xl mx-auto">
+        <span class="text-brand-400 text-sm font-semibold uppercase tracking-widest">Income at scale</span>
+        <h2 class="font-display text-4xl md:text-6xl font-bold mt-3 leading-tight">
+          What 20 modules<br/>
+          <span class="gradient-text">looks like in practice.</span>
+        </h2>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-6 max-w-5xl mx-auto mb-10">
+        <div class="p-6 rounded-2xl bg-white/5 border border-white/10">
+          <div class="text-brand-400 text-xs font-bold uppercase tracking-widest mb-2">Model 01 — Purchase · recurring cartridges</div>
+          <p class="text-gray-300 text-sm">€249 per hardware sale + <strong class="text-white">€24/month per client</strong> (8 cartridges × €3). Numbers below show cartridge income only — hardware sales are a bonus on top.</p>
+        </div>
+        <div class="p-6 rounded-2xl bg-gradient-to-br from-brand-500/20 to-emerald-500/20 border border-brand-400/30">
+          <div class="text-brand-300 text-xs font-bold uppercase tracking-widest mb-2">Model 02 — Subscription</div>
+          <p class="text-gray-200 text-sm"><strong class="text-white">€54/month per module recurring</strong>. Numbers below are based on subscription model — the most predictable income stream.</p>
+        </div>
+      </div>
+
+      <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+        {[
+          { count: '10', label: 'Starting portfolio', sub: 'Subscription: €540/mo recurring. Purchase: €240/mo on cartridges + hardware sales on top.', extra: 'Achievable in your first 3 months.' },
+          { count: '20', label: 'Territory threshold', sub: 'Subscription: €1,080/mo recurring. Purchase: €480/mo on cartridges.', extra: 'Qualifies you for territorial exclusivity.' },
+          { count: '40', label: 'Regional operator', sub: 'Subscription: €2,160/mo recurring. Purchase: €960/mo on cartridges.', extra: 'One van delivery covers all clients.' },
+          { count: '100', label: 'Full territory', sub: 'Subscription: €5,400/mo — €64,800/year. Purchase: €2,400/mo on cartridges alone.', extra: 'A standalone business either way.' },
+        ].map((tier, i) => (
+          <div class:list={[
+            'p-8 rounded-3xl border transition-all',
+            i === 3 ? 'bg-gradient-to-br from-brand-500/30 to-emerald-500/30 border-brand-400/50' : 'bg-white/5 border-white/10 hover:border-white/20',
+          ]}>
+            <div class="font-display text-6xl font-bold mb-2 gradient-text">{tier.count}</div>
+            <div class="text-xs text-gray-400 uppercase tracking-widest mb-1">modules</div>
+            <div class="font-display font-bold text-lg mb-4 text-white">{tier.label}</div>
+            <p class="text-xs text-gray-300 leading-relaxed mb-3">{tier.sub}</p>
+            <p class="text-xs text-brand-300 font-medium">{tier.extra}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Partner Requirements -->
+  <section class="section-padding bg-white">
+    <div class="max-w-7xl mx-auto px-6 lg:px-12">
+      <div class="text-center mb-16 max-w-3xl mx-auto">
+        <span class="text-brand-600 text-sm font-semibold uppercase tracking-widest">Partner Requirements</span>
+        <h2 class="font-display text-4xl md:text-6xl font-bold mt-3 leading-tight">
+          What we look for <span class="gradient-text">in a partner.</span>
+        </h2>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-8">
+        {[
+          {
+            icon: '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" />',
+            title: 'HoReCa network',
+            text: 'You know restaurant owners, hotel F&B managers, or catering operators in your region. You don\'t need to be a tech person — you need to know the right people.',
+          },
+          {
+            icon: '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 17a2 2 0 11-4 0 2 2 0 014 0zM19 17a2 2 0 11-4 0 2 2 0 014 0z" /><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M13 16V6a1 1 0 00-1-1H4a1 1 0 00-1 1v10a1 1 0 001 1h1m8-1a1 1 0 01-1 1H9m4-1V8a1 1 0 011-1h2.586a1 1 0 01.707.293l3.414 3.414a1 1 0 01.293.707V16a1 1 0 01-1 1h-1m-6-1a1 1 0 001 1h1M5 17a2 2 0 104 0m-4 0a2 2 0 114 0m6 0a2 2 0 104 0m-4 0a2 2 0 114 0" />',
+            title: 'Basic logistics',
+            text: 'Ability to receive a monthly shipment of cartridges and distribute them to your clients. A car and a few hours per month is sufficient for up to 30 modules.',
+          },
+          {
+            icon: '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" />',
+            title: 'Growth commitment',
+            text: 'Minimum 10 active modules within 3 months, 20 within 6 months. Territorial exclusivity is granted — and maintained — based on these milestones.',
+          },
+        ].map((req) => (
+          <div class="group p-8 rounded-3xl bg-gradient-to-br from-brand-50 to-white border border-gray-100 hover:border-brand-200 hover:shadow-xl hover:shadow-brand-500/10 transition-all duration-500">
+            <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-brand-500 to-emerald-400 flex items-center justify-center mb-6 shadow-lg shadow-brand-500/20">
+              <svg class="w-7 h-7 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" set:html={req.icon} />
+            </div>
+            <h3 class="font-display text-xl font-bold mb-3">{req.title}</h3>
+            <p class="text-gray-600 leading-relaxed text-sm">{req.text}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- How to Start -->
+  <section class="section-padding bg-gradient-to-br from-gray-50 to-brand-50">
+    <div class="max-w-7xl mx-auto px-6 lg:px-12">
+      <div class="text-center mb-16 max-w-3xl mx-auto">
+        <span class="text-brand-600 text-sm font-semibold uppercase tracking-widest">How to start</span>
+        <h2 class="font-display text-4xl md:text-6xl font-bold mt-3 leading-tight">
+          Four steps to <span class="gradient-text">your first module.</span>
+        </h2>
+      </div>
+
+      <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6 max-w-6xl mx-auto">
+        {[
+          { num: '01', title: 'Apply', text: 'Fill in the form below. We\'ll review your region and market within 48 hours and schedule a call.' },
+          { num: '02', title: 'Agreement', text: 'We sign a simple distributor agreement. No franchise fee, no exclusivity deposit. You start with zero upfront cost.' },
+          { num: '03', title: 'First shipment', text: 'Start small — your first 2–3 modules and starter cartridge stock, enough for demos and first placements. We provide sales materials, pricing sheets, and product training.' },
+          { num: '04', title: 'Place & earn', text: 'Install modules at client sites. Deliver cartridges monthly. Receive your partner margin payment on the 1st of every month.' },
+        ].map((step) => (
+          <div class="relative p-8 rounded-3xl bg-white border border-gray-100 hover:border-brand-200 hover:shadow-xl hover:shadow-brand-500/10 transition-all duration-500">
+            <div class="text-5xl font-display font-bold gradient-text mb-4">{step.num}</div>
+            <h3 class="font-display text-lg font-bold mb-3">{step.title}</h3>
+            <p class="text-gray-500 leading-relaxed text-sm">{step.text}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Apply Now -->
+  <section id="apply" class="section-padding bg-gray-950 text-white relative overflow-hidden">
+    <div class="absolute inset-0 opacity-30">
+      <img src="/images/m60-mw.webp" alt="" class="w-full h-full object-cover" />
+    </div>
+    <div class="absolute inset-0 bg-gradient-to-b from-gray-950 via-gray-950/90 to-gray-950"></div>
+
+    <div class="relative max-w-2xl mx-auto px-6 lg:px-12">
+      <div class="text-center mb-12">
+        <span class="text-brand-400 text-sm font-semibold uppercase tracking-widest">Apply now</span>
+        <h2 class="font-display text-4xl md:text-6xl font-bold mt-3 mb-6 leading-tight">
+          Ready to build <span class="gradient-text">your territory?</span>
+        </h2>
+        <p class="text-lg text-gray-300 leading-relaxed">
+          We're currently onboarding partners in <strong class="text-white">Luxembourg, Belgium, France, and Germany</strong>. Territories are allocated on a first-come basis.
+        </p>
+      </div>
+
+      <!-- Application form -->
+      <form id="partner-form" class="space-y-4 p-8 rounded-3xl bg-white/5 backdrop-blur-md border border-white/10" novalidate>
+        <div class="grid sm:grid-cols-2 gap-4">
+          <input type="text" name="name" placeholder="Your name *" required class="w-full px-4 py-3 rounded-xl bg-white/10 border border-white/20 text-white placeholder-white/40 focus:border-brand-400 focus:ring-2 focus:ring-brand-400/30 outline-none transition-all" />
+          <input type="text" name="company" placeholder="Company (optional)" class="w-full px-4 py-3 rounded-xl bg-white/10 border border-white/20 text-white placeholder-white/40 focus:border-brand-400 focus:ring-2 focus:ring-brand-400/30 outline-none transition-all" />
+        </div>
+        <div class="grid sm:grid-cols-2 gap-4">
+          <input type="email" name="email" placeholder="Email *" required class="w-full px-4 py-3 rounded-xl bg-white/10 border border-white/20 text-white placeholder-white/40 focus:border-brand-400 focus:ring-2 focus:ring-brand-400/30 outline-none transition-all" />
+          <input type="tel" name="phone" placeholder="Phone" class="w-full px-4 py-3 rounded-xl bg-white/10 border border-white/20 text-white placeholder-white/40 focus:border-brand-400 focus:ring-2 focus:ring-brand-400/30 outline-none transition-all" />
+        </div>
+        <input type="text" name="region" placeholder="Region / Country *" required class="w-full px-4 py-3 rounded-xl bg-white/10 border border-white/20 text-white placeholder-white/40 focus:border-brand-400 focus:ring-2 focus:ring-brand-400/30 outline-none transition-all" />
+
+        <div>
+          <div class="text-xs text-white/60 mb-2 font-semibold uppercase tracking-wider">HoReCa network size</div>
+          <div class="grid grid-cols-3 gap-2">
+            {['1–5 contacts', '5–20 contacts', '20+ contacts'].map((opt) => (
+              <label class="flex items-center justify-center px-3 py-2.5 rounded-xl bg-white/5 border border-white/15 text-white text-xs text-center cursor-pointer hover:bg-white/10 has-[:checked]:bg-brand-500/30 has-[:checked]:border-brand-400 transition-all">
+                <input type="radio" name="network" value={opt} class="sr-only" />
+                {opt}
+              </label>
+            ))}
+          </div>
+        </div>
+
+        <div>
+          <div class="text-xs text-white/60 mb-2 font-semibold uppercase tracking-wider">Interested in</div>
+          <div class="grid grid-cols-3 gap-2">
+            {['Purchase model', 'Subscription model', 'Both models'].map((opt) => (
+              <label class="flex items-center justify-center px-3 py-2.5 rounded-xl bg-white/5 border border-white/15 text-white text-xs text-center cursor-pointer hover:bg-white/10 has-[:checked]:bg-brand-500/30 has-[:checked]:border-brand-400 transition-all">
+                <input type="radio" name="interest" value={opt} class="sr-only" />
+                {opt}
+              </label>
+            ))}
+          </div>
+        </div>
+
+        <textarea name="note" rows="3" placeholder="Anything else? (optional)" class="w-full px-4 py-3 rounded-xl bg-white/10 border border-white/20 text-white placeholder-white/40 focus:border-brand-400 focus:ring-2 focus:ring-brand-400/30 outline-none transition-all resize-none"></textarea>
+
+        <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" class="absolute -left-[9999px] -top-[9999px] opacity-0" aria-hidden="true" />
+
+        <button id="partner-submit" type="submit" class="w-full py-4 bg-gradient-to-r from-brand-500 to-emerald-500 text-white text-lg font-semibold rounded-2xl shadow-xl shadow-brand-500/30 hover:shadow-brand-500/50 hover:scale-[1.01] transition-all disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:scale-100 flex items-center justify-center gap-2">
+          <span id="partner-submit-label">Send Application →</span>
+          <svg id="partner-submit-spinner" class="hidden animate-spin w-5 h-5" viewBox="0 0 24 24" fill="none">
+            <circle cx="12" cy="12" r="10" stroke="white" stroke-opacity="0.3" stroke-width="3"/>
+            <path d="M12 2a10 10 0 0 1 10 10" stroke="white" stroke-width="3" stroke-linecap="round"/>
+          </svg>
+        </button>
+        <p id="partner-error" class="hidden text-center text-sm text-red-300"></p>
+        <p class="text-center text-white/50 text-xs">We respond within 48 hours. No commitment required.</p>
+      </form>
+
+      <div id="partner-success" class="hidden text-center py-12">
+        <div class="w-20 h-20 rounded-full bg-brand-500/20 flex items-center justify-center mx-auto mb-6">
+          <svg class="w-10 h-10 text-brand-400" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" /></svg>
+        </div>
+        <p class="text-2xl font-display font-bold text-white mb-3">Application received</p>
+        <p class="text-white/70 leading-relaxed">We'll review your details and get back to you at your email within 48 hours.</p>
+      </div>
+
+      <!-- Contact info -->
+      <div class="mt-16 pt-10 border-t border-white/10 grid sm:grid-cols-2 gap-4 max-w-md mx-auto text-sm">
+        <a href="tel:+352691192129" class="flex items-center justify-center gap-2 text-gray-400 hover:text-brand-400 transition-colors">
+          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" /></svg>
+          +352 691-192-129
+        </a>
+        <a href="mailto:i@fitotech.lu" class="flex items-center justify-center gap-2 text-gray-400 hover:text-brand-400 transition-colors">
+          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" /></svg>
+          i@fitotech.lu
+        </a>
+      </div>
+      <p class="text-xs text-gray-500 mt-4 text-center">L-7465 Nommern, 24 rue Principale, Luxembourg</p>
+    </div>
+  </section>
+
+  <script>
+    const form = document.getElementById('partner-form') as HTMLFormElement | null;
+    const success = document.getElementById('partner-success');
+    const submitBtn = document.getElementById('partner-submit') as HTMLButtonElement | null;
+    const label = document.getElementById('partner-submit-label');
+    const spinner = document.getElementById('partner-submit-spinner');
+    const errorEl = document.getElementById('partner-error');
+
+    if (form && success && submitBtn) {
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        if (errorEl) { errorEl.classList.add('hidden'); errorEl.textContent = ''; }
+        submitBtn.disabled = true;
+        if (label) label.style.opacity = '0.6';
+        if (spinner) spinner.classList.remove('hidden');
+
+        const data = Object.fromEntries(new FormData(form).entries());
+        try {
+          const res = await fetch('/api/partner', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(data),
+          });
+          const json = await res.json().catch(() => ({}));
+          if (!res.ok) {
+            if (errorEl) { errorEl.textContent = json.error || 'Something went wrong. Please try again.'; errorEl.classList.remove('hidden'); }
+            submitBtn.disabled = false;
+            if (label) label.style.opacity = '1';
+            if (spinner) spinner.classList.add('hidden');
+            return;
+          }
+          form.classList.add('hidden');
+          success.classList.remove('hidden');
+
+          window.fitoTrack?.('partner_application', { value: 40, currency: 'EUR', page: 'm60p' });
+        } catch {
+          if (errorEl) { errorEl.textContent = 'Network error. Please try again.'; errorEl.classList.remove('hidden'); }
+          submitBtn.disabled = false;
+          if (label) label.style.opacity = '1';
+          if (spinner) spinner.classList.add('hidden');
+        }
+      });
+    }
+  </script>
+</Layout>

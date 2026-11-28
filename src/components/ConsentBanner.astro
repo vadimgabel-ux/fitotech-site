@@ -1,0 +1,105 @@
+---
+/**
+ * Minimal GDPR / Consent Mode v2 banner.
+ * Renders only when a Google tag is configured. Choice is stored in
+ * localStorage and pushed to gtag via `consent update`.
+ */
+import type { Lang } from '../i18n/translations';
+
+interface Props { lang?: Lang }
+const { lang = 'en' } = Astro.props;
+
+const enabled = Boolean(import.meta.env.PUBLIC_GA4_ID || import.meta.env.PUBLIC_GOOGLE_ADS_ID);
+
+const copy = {
+  en: {
+    text: 'We use cookies to measure how our site is used and to make our advertising relevant. You can decline without losing any functionality.',
+    accept: 'Accept',
+    reject: 'Decline',
+    more: 'Privacy',
+  },
+  de: {
+    text: 'Wir verwenden Cookies, um die Nutzung unserer Website zu messen und unsere Werbung relevant zu gestalten. Sie können ablehnen, ohne auf Funktionen zu verzichten.',
+    accept: 'Akzeptieren',
+    reject: 'Ablehnen',
+    more: 'Datenschutz',
+  },
+  fr: {
+    text: 'Nous utilisons des cookies pour mesurer l’usage du site et rendre nos publicités pertinentes. Vous pouvez refuser sans perdre aucune fonctionnalité.',
+    accept: 'Accepter',
+    reject: 'Refuser',
+    more: 'Confidentialité',
+  },
+  nl: {
+    text: 'Wij gebruiken cookies om te meten hoe onze site wordt gebruikt en om onze advertenties relevant te maken. U kunt weigeren zonder functionaliteit te verliezen.',
+    accept: 'Accepteren',
+    reject: 'Weigeren',
+    more: 'Privacybeleid',
+  },
+} as const;
+
+const c = copy[lang] ?? copy.en;
+const prefix = lang === 'en' ? '' : `/${lang}`;
+---
+
+{enabled && (
+  <div
+    id="consent-banner"
+    hidden
+    role="dialog"
+    aria-live="polite"
+    aria-label="Cookie consent"
+    class="fixed bottom-0 inset-x-0 z-[100] p-4 sm:p-6"
+  >
+    <div class="max-w-4xl mx-auto rounded-2xl bg-gray-950/95 backdrop-blur-md border border-white/10 shadow-2xl p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center gap-4">
+      <p class="text-sm text-gray-300 leading-relaxed flex-1">
+        {c.text}{' '}
+        <a href={`${prefix}/privacy`} class="text-brand-400 underline underline-offset-2 hover:text-brand-300">{c.more}</a>
+      </p>
+      <div class="flex items-center gap-3 shrink-0">
+        <button
+          id="consent-reject"
+          type="button"
+          class="px-5 py-2.5 rounded-full text-sm font-medium text-gray-300 border border-white/15 hover:bg-white/10 transition-colors"
+        >{c.reject}</button>
+        <button
+          id="consent-accept"
+          type="button"
+          class="px-6 py-2.5 rounded-full text-sm font-semibold text-white bg-gradient-to-r from-brand-600 to-emerald-500 hover:opacity-90 transition-opacity"
+        >{c.accept}</button>
+      </div>
+    </div>
+  </div>
+
+  <script is:inline>
+    (function () {
+      var KEY = 'fito_consent_v1';
+      var banner = document.getElementById('consent-banner');
+      if (!banner) return;
+
+      var stored = null;
+      try { stored = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) {}
+      if (stored && typeof stored.granted === 'boolean') return; // already decided
+
+      banner.hidden = false;
+
+      function decide(granted) {
+        try { localStorage.setItem(KEY, JSON.stringify({ granted: granted, ts: Date.now() })); } catch (e) {}
+        var state = granted ? 'granted' : 'denied';
+        if (typeof window.gtag === 'function') {
+          window.gtag('consent', 'update', {
+            ad_storage: state,
+            ad_user_data: state,
+            ad_personalization: state,
+            analytics_storage: state,
+          });
+          if (granted) window.gtag('set', 'ads_data_redaction', false);
+        }
+        banner.hidden = true;
+      }
+
+      document.getElementById('consent-accept')?.addEventListener('click', function () { decide(true); });
+      document.getElementById('consent-reject')?.addEventListener('click', function () { decide(false); });
+    })();
+  </script>
+)}

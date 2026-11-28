@@ -1,0 +1,473 @@
+---
+import Layout from '../layouts/Layout.astro';
+import type { Lang } from '../i18n/translations';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+
+const content = {
+  en: {
+    meta: {
+      title: 'Fitotech M60 for Hotels — A living amenity your ESG report can prove',
+      description: 'On-site microgreens for hotels and hospitality groups: a verifiable sustainability story, a living guest amenity, and harvest-to-plate freshness — from €179/month per module.',
+    },
+    hero: {
+      badge: 'For Hotels & Hospitality Groups',
+      lines: ['Always-fresh microgreens, simple as a coffee capsule.', 'A living amenity your ESG report can prove.'],
+      sub: 'The Fitotech M60 grows restaurant-grade microgreens on-site — slot in a cartridge, cut what you need minutes before plating, swap it out. In breakfast service, your signature restaurant, the spa and the lobby bar. Verifiable local production your guests can watch grow.',
+      ctaPrimary: 'Request an in-property demo',
+      ctaSecondary: 'See where it fits',
+    },
+    stats: [
+      { value: '30 min', label: 'Harvest-to-plate freshness window' },
+      { value: '0 km', label: 'Food miles on every plate' },
+      { value: '€179', label: 'Per module / month — an F&B line item, not a capex case' },
+      { value: 'CSRD', label: 'On-site production data for your sustainability reporting' },
+      { value: '24/7', label: 'Multi-property platform — manage one hotel or fifty' },
+      { value: 'Cancel anytime', label: 'Zero upfront cost, scale down for the low season' },
+    ],
+    esg: {
+      tag: 'Sustainability, made visible',
+      title: 'From a sustainability claim to a sustainability fact.',
+      text: 'CSRD reporting and guest expectations have made local sourcing a hard metric, not a marketing line. The M60 produces greens on your premises — with auditable, per-cartridge production data you can put in a report and a guest can watch grow.',
+      points: [
+        'Verifiable on-site production data — traceable from seed batch to plate',
+        'Cuts cold-chain dependency and food miles on the dishes that carry them',
+        'A tangible, photographable sustainability asset, not an offset on paper',
+        'Supports Green Key and eco-certification local-sourcing criteria',
+      ],
+    },
+    guest: {
+      tag: 'A living amenity',
+      title: 'Where it earns its place in the property.',
+      text: 'One module is 60 × 40 cm and runs near-silently on under 18 W. Stack up to five into a single floor tile of space. Start in one outlet, roll out across the property.',
+      placements: [
+        { title: 'Breakfast & buffet', text: 'A living garnish station guests cut from themselves — the freshest, most photographed corner of the buffet.' },
+        { title: 'Signature restaurant', text: 'Harvest-to-plate at the pass. A provenance story for the tasting menu that no supplier can replicate.' },
+        { title: 'Spa & wellness', text: 'Microgreens carry up to 40× the nutrient density of mature leaves — clinical-grade freshness for wellness menus.' },
+        { title: 'Lobby & bar', text: 'A living centrepiece and conversation starter — sustainability you can see on arrival.' },
+        { title: 'Events & banqueting', text: 'A genuine provenance story for weddings, galas and corporate dinners — grown metres from the room.' },
+      ],
+    },
+    model: {
+      tag: 'Built for an F&B budget',
+      title: 'No capex case. A predictable monthly line.',
+      text: 'The subscription turns a purchase decision into an operating-expense line — the way hotels already lease coffee machines and dishwashers.',
+      points: [
+        'Zero capital expenditure — a predictable OpEx line, typically fully deductible',
+        '€179/month per module is a rounding error in an F&B budget',
+        'Cartridges, free batch replacement and the platform — one flat rate',
+        'Cancel anytime — scale up for the season, down when quiet',
+        'Prove it in one outlet, then roll out across the property',
+      ],
+    },
+    platform: {
+      tag: 'One platform, every property',
+      title: 'Manage one hotel or the whole group.',
+      text: 'Every M60 is a connected device. F&B directors get a single portfolio view across outlets and properties.',
+      points: [
+        'One dashboard for one hotel or an entire group',
+        'Real-time alerts — water low, harvest ready, anomaly detected',
+        'AI harvest-day prediction and yield optimisation',
+        'Cartridge auto-reorder — never run out, no spreadsheets',
+        'Per-property and portfolio reporting',
+      ],
+    },
+    cta: {
+      title: 'Request a demo for your property',
+      text: 'We will install an M60 in your breakfast service or restaurant, train your team, and provide a sustainability and freshness brief tailored to your property. No commitment.',
+      button: 'Request an in-property demo',
+      footnote: 'We respond within 24 hours. Group rollouts welcome.',
+    },
+  },
+  de: {
+    meta: {
+      title: 'Fitotech M60 für Hotels — ein lebendiges Amenity, das Ihr ESG-Bericht belegt',
+      description: 'Microgreens vor Ort für Hotels und Hotelgruppen: eine belegbare Nachhaltigkeitsgeschichte, ein lebendiges Gäste-Amenity und Frische von der Ernte bis zum Teller — ab 179 €/Monat pro Modul.',
+    },
+    hero: {
+      badge: 'Für Hotels & Hotelgruppen',
+      lines: ['Immer frische Microgreens — einfach wie eine Kaffeekapsel.', 'Ein lebendiges Amenity, das Ihr ESG-Bericht belegt.'],
+      sub: 'Das Fitotech M60 zieht Microgreens in Restaurantqualität vor Ort — Kartusche einsetzen, wenige Minuten vor dem Anrichten ernten, tauschen. Im Frühstücksservice, im Signature-Restaurant, im Spa und an der Lobby-Bar. Belegbare lokale Produktion, die Ihre Gäste wachsen sehen.',
+      ctaPrimary: 'Demo im Haus anfragen',
+      ctaSecondary: 'Einsatzbereiche ansehen',
+    },
+    stats: [
+      { value: '30 Min.', label: 'Frische von der Ernte bis zum Teller' },
+      { value: '0 km', label: 'Lebensmittelkilometer auf jedem Teller' },
+      { value: '179 €', label: 'Pro Modul / Monat — ein F&B-Posten, kein Capex-Fall' },
+      { value: 'CSRD', label: 'Produktionsdaten vor Ort für Ihr Nachhaltigkeitsreporting' },
+      { value: '24/7', label: 'Plattform für mehrere Häuser — ein Hotel oder fünfzig' },
+      { value: 'Jederzeit kündbar', label: 'Keine Anfangsinvestition, in der Nebensaison herunterskalieren' },
+    ],
+    esg: {
+      tag: 'Nachhaltigkeit, sichtbar gemacht',
+      title: 'Vom Nachhaltigkeitsversprechen zur Nachhaltigkeitstatsache.',
+      text: 'CSRD-Berichterstattung und Gästeerwartungen haben lokale Beschaffung zu einer harten Kennzahl gemacht, nicht zu einer Marketingzeile. Das M60 produziert Greens in Ihrem Haus — mit prüfbaren Produktionsdaten je Kartusche, die Sie in einen Bericht schreiben und Gäste wachsen sehen können.',
+      points: [
+        'Belegbare Produktionsdaten vor Ort — rückverfolgbar von der Samencharge bis zum Teller',
+        'Reduziert Kühlketten-Abhängigkeit und Lebensmittelkilometer bei den entscheidenden Gerichten',
+        'Ein greifbares, fotogenes Nachhaltigkeitsgut statt einer Kompensation auf dem Papier',
+        'Unterstützt Green-Key- und Öko-Zertifizierungskriterien zur lokalen Beschaffung',
+      ],
+    },
+    guest: {
+      tag: 'Ein lebendiges Amenity',
+      title: 'Wo es sich im Haus seinen Platz verdient.',
+      text: 'Ein Modul misst 60 × 40 cm und läuft nahezu lautlos mit unter 18 W. Bis zu fünf auf einer einzigen Bodenfläche stapeln. In einem Outlet starten, im ganzen Haus ausrollen.',
+      placements: [
+        { title: 'Frühstück & Buffet', text: 'Eine lebendige Garnitur-Station zum Selberschneiden — die frischeste und meistfotografierte Ecke des Buffets.' },
+        { title: 'Signature-Restaurant', text: 'Ernte bis zum Teller am Pass. Eine Herkunftsgeschichte für das Menü, die kein Lieferant nachbilden kann.' },
+        { title: 'Spa & Wellness', text: 'Microgreens haben bis zu 40× die Nährstoffdichte ausgewachsener Blätter — klinische Frische für Wellness-Menüs.' },
+        { title: 'Lobby & Bar', text: 'Ein lebendiges Herzstück und Gesprächsanlass — Nachhaltigkeit, die man bei der Ankunft sieht.' },
+        { title: 'Events & Bankett', text: 'Eine echte Herkunftsgeschichte für Hochzeiten, Galas und Firmendinner — Meter vom Saal entfernt gezogen.' },
+      ],
+    },
+    model: {
+      tag: 'Für ein F&B-Budget gemacht',
+      title: 'Kein Capex-Fall. Ein planbarer Monatsposten.',
+      text: 'Das Abonnement macht aus einer Kaufentscheidung einen Betriebskostenposten — so wie Hotels Kaffeemaschinen und Spülmaschinen ohnehin leasen.',
+      points: [
+        'Keine Anfangsinvestition — ein planbarer OpEx-Posten, in der Regel voll absetzbar',
+        '179 €/Monat pro Modul sind in einem F&B-Budget eine Rundungsgröße',
+        'Kartuschen, kostenloser Chargenersatz und die Plattform — ein fester Betrag',
+        'Jederzeit kündbar — saisonal hoch- und herunterskalieren',
+        'In einem Outlet beweisen, dann im ganzen Haus ausrollen',
+      ],
+    },
+    platform: {
+      tag: 'Eine Plattform, jedes Haus',
+      title: 'Ein Hotel oder die ganze Gruppe steuern.',
+      text: 'Jedes M60 ist ein vernetztes Gerät. F&B-Leiter erhalten eine einzige Portfolio-Ansicht über Outlets und Häuser hinweg.',
+      points: [
+        'Ein Dashboard für ein Hotel oder eine ganze Gruppe',
+        'Echtzeit-Benachrichtigungen — Wasser niedrig, Ernte bereit, Anomalie erkannt',
+        'AI-Erntetag-Vorhersage und Ertragsoptimierung',
+        'Automatische Kartuschen-Nachbestellung — kein Engpass, keine Tabellen',
+        'Reporting je Haus und über das Portfolio',
+      ],
+    },
+    cta: {
+      title: 'Demo für Ihr Haus anfragen',
+      text: 'Wir installieren ein M60 in Ihrem Frühstücksservice oder Restaurant, schulen Ihr Team und liefern ein Nachhaltigkeits- und Frische-Briefing, zugeschnitten auf Ihr Haus. Unverbindlich.',
+      button: 'Demo im Haus anfragen',
+      footnote: 'Wir antworten innerhalb von 24 Stunden. Gruppen-Rollouts willkommen.',
+    },
+  },
+  fr: {
+    meta: {
+      title: 'Fitotech M60 pour les hôtels — un équipement vivant que votre rapport ESG peut prouver',
+      description: 'Micropousses sur site pour hôtels et groupes hôteliers : une histoire de durabilité vérifiable, un équipement vivant pour les clients et une fraîcheur de la récolte à l\'assiette — à partir de 179 €/mois par module.',
+    },
+    hero: {
+      badge: 'Pour les hôtels & groupes hôteliers',
+      lines: ['Des micropousses toujours fraîches, simple comme une capsule de café.', 'Un amenity vivant que votre rapport ESG prouve.'],
+      sub: 'Le Fitotech M60 cultive des micropousses de niveau gastronomique sur site — on insère une cartouche, on coupe quelques minutes avant le dressage, on change. Au petit-déjeuner, dans votre restaurant signature, au spa et au bar du lobby. Une production locale vérifiable que vos clients voient pousser.',
+      ctaPrimary: 'Demander une démo sur site',
+      ctaSecondary: 'Voir les emplacements',
+    },
+    stats: [
+      { value: '30 min', label: 'Fraîcheur de la récolte à l\'assiette' },
+      { value: '0 km', label: 'Kilomètres alimentaires sur chaque assiette' },
+      { value: '179 €', label: 'Par module / mois — une ligne F&B, pas un dossier capex' },
+      { value: 'CSRD', label: 'Données de production sur site pour votre reporting durabilité' },
+      { value: '24/7', label: 'Plateforme multi-sites — un hôtel ou cinquante' },
+      { value: 'Résiliable à tout moment', label: 'Zéro coût initial, réduisez en basse saison' },
+    ],
+    esg: {
+      tag: 'La durabilité, rendue visible',
+      title: 'D\'une promesse de durabilité à un fait de durabilité.',
+      text: 'Le reporting CSRD et les attentes des clients ont fait de l\'approvisionnement local un indicateur concret, pas une ligne marketing. Le M60 produit des pousses dans votre établissement — avec des données de production vérifiables par cartouche, à inscrire dans un rapport et que les clients voient pousser.',
+      points: [
+        'Données de production sur site vérifiables — traçables du lot de graines à l\'assiette',
+        'Réduit la dépendance à la chaîne du froid et les kilomètres alimentaires sur les plats concernés',
+        'Un actif de durabilité tangible et photogénique, pas une compensation sur papier',
+        'Soutient les critères d\'approvisionnement local Green Key et des éco-certifications',
+      ],
+    },
+    guest: {
+      tag: 'Un équipement vivant',
+      title: 'Là où il gagne sa place dans l\'établissement.',
+      text: 'Un module mesure 60 × 40 cm et fonctionne presque sans bruit avec moins de 18 W. Empilez-en jusqu\'à cinq sur une seule emprise au sol. Démarrez dans un point de vente, déployez dans tout l\'établissement.',
+      placements: [
+        { title: 'Petit-déjeuner & buffet', text: 'Une station de garniture vivante que les clients coupent eux-mêmes — le coin le plus frais et le plus photographié du buffet.' },
+        { title: 'Restaurant signature', text: 'De la récolte à l\'assiette au passe. Une histoire de provenance pour le menu dégustation qu\'aucun fournisseur ne peut reproduire.' },
+        { title: 'Spa & bien-être', text: 'Les micropousses concentrent jusqu\'à 40× la densité nutritionnelle des feuilles matures — une fraîcheur de niveau clinique pour les menus bien-être.' },
+        { title: 'Lobby & bar', text: 'Une pièce maîtresse vivante et un sujet de conversation — une durabilité visible dès l\'arrivée.' },
+        { title: 'Événements & banquets', text: 'Une véritable histoire de provenance pour mariages, galas et dîners d\'entreprise — cultivée à quelques mètres de la salle.' },
+      ],
+    },
+    model: {
+      tag: 'Pensé pour un budget F&B',
+      title: 'Aucun dossier capex. Une ligne mensuelle prévisible.',
+      text: 'L\'abonnement transforme une décision d\'achat en ligne de charges d\'exploitation — comme les hôtels louent déjà machines à café et lave-vaisselle.',
+      points: [
+        'Zéro investissement initial — une ligne OpEx prévisible, généralement déductible',
+        '179 €/mois par module, c\'est un arrondi dans un budget F&B',
+        'Cartouches, remplacement gratuit des lots et plateforme — un forfait unique',
+        'Annulable à tout moment — montez en saison, réduisez au calme',
+        'Faites vos preuves dans un point de vente, puis déployez dans l\'établissement',
+      ],
+    },
+    platform: {
+      tag: 'Une plateforme, chaque établissement',
+      title: 'Pilotez un hôtel ou tout le groupe.',
+      text: 'Chaque M60 est un appareil connecté. Les directeurs F&B disposent d\'une vue portefeuille unique sur tous les points de vente et établissements.',
+      points: [
+        'Un tableau de bord pour un hôtel ou tout un groupe',
+        'Alertes en temps réel — eau basse, récolte prête, anomalie détectée',
+        'Prédiction AI du jour de récolte et optimisation du rendement',
+        'Réapprovisionnement automatique des cartouches — jamais de rupture, sans tableurs',
+        'Reporting par établissement et par portefeuille',
+      ],
+    },
+    cta: {
+      title: 'Demandez une démo pour votre établissement',
+      text: 'Nous installons un M60 dans votre petit-déjeuner ou votre restaurant, formons votre équipe et fournissons un brief durabilité et fraîcheur adapté à votre établissement. Sans engagement.',
+      button: 'Demander une démo sur site',
+      footnote: 'Nous répondons sous 24 heures. Déploiements de groupe bienvenus.',
+    },
+  },
+  nl: {
+    meta: {
+      title: 'Fitotech M60 voor hotels — een levende voorziening die uw ESG-rapport kan bewijzen',
+      description: 'Microgroenten op locatie voor hotels en hotelgroepen: een aantoonbaar duurzaamheidsverhaal, een levende voorziening voor gasten en versheid van oogst tot bord — vanaf €179 per module per maand.',
+    },
+    hero: {
+      badge: 'Voor hotels en hotelgroepen',
+      lines: ['Altijd verse microgroenten, zo simpel als een koffiecapsule.', 'Een levende voorziening die uw ESG-rapport kan bewijzen.'],
+      sub: 'De Fitotech M60 teelt microgroenten van restaurantniveau op locatie — cartridge erin, snijden wat u nodig heeft minuten voor het uitserveren, cartridge wisselen. Bij het ontbijt, in uw signatuurrestaurant, in de spa en aan de lobbybar. Aantoonbaar lokale productie die uw gasten zien groeien.',
+      ctaPrimary: 'Demo in uw hotel aanvragen',
+      ctaSecondary: 'Bekijk waar hij past',
+    },
+    stats: [
+      { value: '30 min', label: 'Van oogst tot bord' },
+      { value: '0 km', label: 'Voedselkilometers op elk bord' },
+      { value: '€179', label: 'Per module / maand — een F&B-post, geen investeringsdossier' },
+      { value: 'CSRD', label: 'Productiegegevens op locatie voor uw duurzaamheidsrapportage' },
+      { value: '24/7', label: 'Platform voor meerdere locaties — beheer één hotel of vijftig' },
+      { value: 'Maandelijks opzegbaar', label: 'Geen aanschafkost, afschalen in het laagseizoen' },
+    ],
+    esg: {
+      tag: 'Duurzaamheid, zichtbaar gemaakt',
+      title: 'Van een duurzaamheidsclaim naar een duurzaamheidsfeit.',
+      text: 'CSRD-rapportage en de verwachtingen van gasten hebben van lokale herkomst een harde maatstaf gemaakt, geen marketingzin. De M60 produceert groenten in uw eigen pand — met controleerbare productiegegevens per cartridge die u in een rapport zet en die een gast kan zien groeien.',
+      points: [
+        'Controleerbare productiegegevens op locatie — traceerbaar van zaadpartij tot bord',
+        'Beperkt de afhankelijkheid van de koelketen en de voedselkilometers op de gerechten die ze dragen',
+        'Een tastbaar, fotogeniek duurzaamheidsactief, geen compensatie op papier',
+        'Ondersteunt de criteria voor lokale herkomst van Green Key en andere ecocertificaten',
+      ],
+    },
+    guest: {
+      tag: 'Een levende voorziening',
+      title: 'Waar hij zijn plek verdient in het hotel.',
+      text: 'Eén module meet 60 × 40 cm en draait vrijwel geruisloos op minder dan 18 W. Stapel er tot vijf op één vloertegel oppervlakte. Begin in één outlet en rol daarna uit over het hele pand.',
+      placements: [
+        { title: 'Ontbijt en buffet', text: 'Een levend garnituurstation waar gasten zelf van snijden — de meest verse en meest gefotografeerde hoek van het buffet.' },
+        { title: 'Signatuurrestaurant', text: 'Van oogst tot bord aan het doorgeefluik. Een herkomstverhaal voor het proefmenu dat geen leverancier kan evenaren.' },
+        { title: 'Spa en wellness', text: 'Microgroenten bevatten tot 40× de voedingsdichtheid van volgroeide bladeren — versheid van klinisch niveau voor wellnessmenu\'s.' },
+        { title: 'Lobby en bar', text: 'Een levend blikvangstuk en gespreksstarter — duurzaamheid die men bij aankomst meteen ziet.' },
+        { title: 'Events en banqueting', text: 'Een echt herkomstverhaal voor huwelijken, gala\'s en bedrijfsdiners — geteeld op enkele meters van de zaal.' },
+      ],
+    },
+    model: {
+      tag: 'Gemaakt voor een F&B-budget',
+      title: 'Geen investeringsdossier. Een voorspelbare maandpost.',
+      text: 'Het abonnement maakt van een aankoopbeslissing een exploitatiepost — precies zoals hotels vandaag koffiemachines en vaatwassers leasen.',
+      points: [
+        'Geen investeringsuitgave — een voorspelbare OpEx-post, doorgaans volledig aftrekbaar',
+        '€179 per module per maand is een afrondingsverschil in een F&B-budget',
+        'Cartridges, gratis vervanging van mislukte teelten en het platform — één vast tarief',
+        'Maandelijks opzegbaar — opschalen voor het seizoen, afschalen als het rustig is',
+        'Bewijs het in één outlet en rol het daarna uit over het hele pand',
+      ],
+    },
+    platform: {
+      tag: 'Eén platform, elk pand',
+      title: 'Beheer één hotel of de hele groep.',
+      text: 'Elke M60 is een verbonden toestel. F&B-directeuren krijgen één portefeuilleoverzicht over alle outlets en panden heen.',
+      points: [
+        'Eén dashboard voor één hotel of een hele groep',
+        'Meldingen in realtime — waterpeil laag, oogst klaar, afwijking gedetecteerd',
+        'AI-voorspelling van de oogstdag en optimalisatie van de opbrengst',
+        'Automatisch bijbestellen van cartridges — nooit zonder vallen, geen spreadsheets',
+        'Rapportage per pand en over de hele portefeuille',
+      ],
+    },
+    cta: {
+      title: 'Vraag een demo aan voor uw hotel',
+      text: 'Wij installeren een M60 bij uw ontbijtservice of in uw restaurant, leiden uw team op en leveren een duurzaamheids- en versheidsbriefing op maat van uw pand. Volledig vrijblijvend.',
+      button: 'Demo in uw hotel aanvragen',
+      footnote: 'Wij antwoorden binnen 24 uur. Uitrol over meerdere panden is welkom.',
+    },
+  },
+};
+
+const c = content[lang];
+---
+
+<Layout title={c.meta.title} lang={lang} description={c.meta.description}>
+
+  <!-- Hero -->
+  <section data-header-dark class="relative min-h-screen flex items-center overflow-hidden">
+    <div class="absolute inset-0">
+      <img src="/images/m60-chef.webp" alt="Fitotech M60" class="w-full h-full object-cover" />
+      <div class="absolute inset-0 bg-gradient-to-r from-gray-950/95 via-gray-950/85 to-gray-950/55"></div>
+    </div>
+
+    <div class="relative max-w-7xl mx-auto px-6 lg:px-12 pt-32 pb-20">
+      <div class="max-w-3xl">
+        <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 border border-white/10 backdrop-blur-sm mb-8">
+          <span class="w-2 h-2 bg-brand-400 rounded-full animate-pulse"></span>
+          <span class="text-brand-300 text-sm font-medium">{c.hero.badge}</span>
+        </div>
+
+        <h1 class="font-display text-5xl md:text-7xl font-bold leading-[0.95] tracking-tight mb-8 text-white">
+          {c.hero.lines.map((line: string) => (<span class="block">{line}</span>))}
+        </h1>
+
+        <p class="text-lg md:text-xl text-gray-300 max-w-2xl mb-10 leading-relaxed">{c.hero.sub}</p>
+
+        <div class="flex flex-wrap items-center gap-4">
+          <button data-order="M60 Hotels — In-property demo request" class="px-8 py-4 bg-gradient-to-r from-brand-600 to-emerald-500 text-white font-semibold rounded-full shadow-xl shadow-brand-500/25 hover:shadow-brand-500/40 hover:scale-105 transition-all">
+            {c.hero.ctaPrimary}
+          </button>
+          <a href="#placements" class="px-8 py-4 bg-white/10 backdrop-blur-sm border border-white/20 text-white font-semibold rounded-full hover:bg-white/20 transition-all">
+            {c.hero.ctaSecondary}
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stats -->
+  <section class="py-16 bg-gray-950 text-white border-b border-white/5">
+    <div class="max-w-7xl mx-auto px-6 lg:px-12">
+      <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-6">
+        {c.stats.map((s: any) => (
+          <div class="text-center">
+            <div class="font-display text-xl md:text-2xl font-bold gradient-text mb-2">{s.value}</div>
+            <div class="text-gray-400 text-xs md:text-sm leading-tight">{s.label}</div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ESG -->
+  <section class="section-padding bg-white">
+    <div class="max-w-7xl mx-auto px-6 lg:px-12">
+      <div class="grid lg:grid-cols-2 gap-16 items-center">
+        <div>
+          <span class="text-brand-600 text-sm font-semibold uppercase tracking-wider">{c.esg.tag}</span>
+          <h2 class="font-display text-4xl md:text-5xl font-bold mt-3 mb-6 leading-tight">{c.esg.title}</h2>
+          <p class="text-lg text-gray-500 leading-relaxed mb-8">{c.esg.text}</p>
+          <ul class="space-y-4">
+            {c.esg.points.map((p: string) => (
+              <li class="flex items-start gap-3">
+                <span class="w-6 h-6 mt-0.5 shrink-0 rounded-full bg-brand-100 flex items-center justify-center">
+                  <svg class="w-3.5 h-3.5 text-brand-600" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7" /></svg>
+                </span>
+                <span class="text-gray-700">{p}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div class="relative">
+          <div class="aspect-[4/5] rounded-3xl overflow-hidden shadow-2xl shadow-brand-500/10">
+            <img src="/images/m60-1.webp" alt={c.esg.tag} class="w-full h-full object-cover" />
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Placements -->
+  <section id="placements" class="section-padding bg-gray-50">
+    <div class="max-w-7xl mx-auto px-6 lg:px-12">
+      <div class="max-w-3xl mb-16">
+        <span class="text-brand-600 text-sm font-semibold uppercase tracking-wider">{c.guest.tag}</span>
+        <h2 class="font-display text-4xl md:text-5xl font-bold mt-3 mb-6">{c.guest.title}</h2>
+        <p class="text-lg text-gray-500 leading-relaxed">{c.guest.text}</p>
+      </div>
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {c.guest.placements.map((p: any, i: number) => (
+          <div class="group p-8 rounded-3xl bg-white border border-gray-100 hover:border-brand-200 hover:shadow-xl hover:shadow-brand-500/10 transition-all duration-500">
+            <div class="text-brand-500 font-display font-bold text-sm mb-3">{String(i + 1).padStart(2, '0')}</div>
+            <h3 class="font-display text-xl font-bold mb-3">{p.title}</h3>
+            <p class="text-gray-500 text-sm leading-relaxed">{p.text}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Model -->
+  <section class="section-padding bg-gray-950 text-white relative overflow-hidden">
+    <div class="absolute inset-0 opacity-20">
+      <img src="/images/m60-2.webp" alt="" class="w-full h-full object-cover" />
+    </div>
+    <div class="absolute top-0 left-1/2 -translate-x-1/2 w-[700px] h-[700px] bg-brand-500/10 rounded-full blur-3xl pointer-events-none"></div>
+    <div class="relative max-w-5xl mx-auto px-6 lg:px-12">
+      <span class="text-brand-400 text-sm font-semibold uppercase tracking-wider">{c.model.tag}</span>
+      <h2 class="font-display text-4xl md:text-5xl font-bold mt-3 mb-6 leading-tight"><span class="gradient-text">{c.model.title}</span></h2>
+      <p class="text-lg text-gray-300 leading-relaxed mb-10 max-w-3xl">{c.model.text}</p>
+      <div class="grid md:grid-cols-2 gap-4">
+        {c.model.points.map((p: string) => (
+          <div class="flex items-start gap-3 p-5 rounded-2xl bg-white/5 border border-white/10 backdrop-blur-sm">
+            <span class="w-6 h-6 mt-0.5 shrink-0 rounded-full bg-brand-500/20 flex items-center justify-center">
+              <svg class="w-3.5 h-3.5 text-brand-300" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7" /></svg>
+            </span>
+            <span class="text-gray-200 font-medium">{p}</span>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Platform -->
+  <section class="section-padding bg-white">
+    <div class="max-w-7xl mx-auto px-6 lg:px-12">
+      <div class="grid lg:grid-cols-2 gap-16 items-center">
+        <div class="relative order-2 lg:order-1">
+          <div class="aspect-square rounded-3xl overflow-hidden shadow-2xl shadow-brand-500/10">
+            <img src="/images/m60-mw.webp" alt={c.platform.tag} class="w-full h-full object-cover" />
+          </div>
+        </div>
+        <div class="order-1 lg:order-2">
+          <span class="text-brand-600 text-sm font-semibold uppercase tracking-wider">{c.platform.tag}</span>
+          <h2 class="font-display text-4xl md:text-5xl font-bold mt-3 mb-6 leading-tight">{c.platform.title}</h2>
+          <p class="text-lg text-gray-500 leading-relaxed mb-8">{c.platform.text}</p>
+          <ul class="space-y-4">
+            {c.platform.points.map((p: string) => (
+              <li class="flex items-start gap-3">
+                <span class="w-6 h-6 mt-0.5 shrink-0 rounded-full bg-brand-100 flex items-center justify-center">
+                  <svg class="w-3.5 h-3.5 text-brand-600" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7" /></svg>
+                </span>
+                <span class="text-gray-700">{p}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Final CTA -->
+  <section class="section-padding bg-gradient-to-br from-gray-950 via-gray-900 to-brand-950 text-white relative overflow-hidden">
+    <div class="absolute top-0 right-0 w-[500px] h-[500px] bg-brand-500/10 rounded-full blur-3xl"></div>
+    <div class="relative max-w-4xl mx-auto px-6 text-center">
+      <h2 class="font-display text-4xl md:text-5xl font-bold mb-6"><span class="gradient-text">{c.cta.title}</span></h2>
+      <p class="text-lg text-gray-300 mb-10 leading-relaxed max-w-2xl mx-auto">{c.cta.text}</p>
+      <button data-order="M60 Hotels — In-property demo request" class="px-10 py-5 bg-gradient-to-r from-brand-600 to-emerald-500 text-white text-lg font-semibold rounded-full shadow-xl shadow-brand-500/25 hover:shadow-brand-500/40 hover:scale-105 transition-all">
+        {c.cta.button} →
+      </button>
+      <p class="text-gray-500 text-sm mt-6">{c.cta.footnote}</p>
+    </div>
+  </section>
+
+</Layout>

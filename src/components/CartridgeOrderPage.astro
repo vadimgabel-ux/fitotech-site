@@ -1,0 +1,149 @@
+---
+import Layout from '../layouts/Layout.astro';
+import type { Lang } from '../i18n/translations';
+import { cartridgesUI } from '../i18n/cartridges-ui';
+import { LOCALE, M30_SKU } from '../lib/cartridge-catalog';
+import { getOrder, getOrderItems, updateOrderStatus } from '../lib/db';
+import { getOrderState, isConfigured } from '../lib/revolut';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = cartridgesUI(lang);
+const prefix = lang === 'en' ? '' : `/${lang}`;
+const formatEUR = (cents: number) =>
+  new Intl.NumberFormat(LOCALE[lang], { style: 'currency', currency: 'EUR' }).format(cents / 100);
+const id = Astro.params.id ?? '';
+
+let order = id ? getOrder(id) : undefined;
+let items = order ? getOrderItems(order.id) : [];
+
+/*
+ * The webhook is the source of truth, but the customer usually lands here
+ * first. If the order is still pending, ask Revolut directly once so the page
+ * does not say "awaiting payment" to someone who has just paid.
+ */
+if (order && order.status === 'pending' && order.revolut_order_id && isConfigured()) {
+  try {
+    const state = await getOrderState(order.revolut_order_id);
+    if (state === 'completed' || state === 'authorised') {
+      updateOrderStatus(order.id, 'paid');
+      order = getOrder(order.id);
+    } else if (state === 'cancelled' || state === 'failed') {
+      updateOrderStatus(order.id, state === 'cancelled' ? 'cancelled' : 'failed');
+      order = getOrder(order.id);
+    }
+  } catch {
+    /* fall through and show the pending state */
+  }
+}
+
+const units = items.reduce((s, i) => (i.sku === M30_SKU ? s : s + i.quantity), 0);
+const paid = order?.status === 'paid' || order?.status === 'shipped' || order?.status === 'delivered';
+---
+
+<Layout
+  title={order ? `${t.orderNumber} ${order.id} — Fitotech` : `${t.notFoundTitle} — Fitotech`}
+  lang={lang}
+  noindex={true}
+  headerCta="shop"
+>
+  <section class="pt-32 pb-24 lg:pt-40 lg:pb-32 min-h-[70vh]">
+    <div class="max-w-2xl mx-auto px-6 lg:px-12">
+
+      {!order && (
+        <div>
+          <h1 class="font-display text-4xl font-bold text-gray-900 mb-4">{t.notFoundTitle}</h1>
+          <p class="text-gray-600 mb-8">
+            {t.notFoundText} <a href="mailto:i@fitotech.lu" class="text-brand-600 underline">i@fitotech.lu</a>
+          </p>
+          <a href={`${prefix}/cartridges`} class="inline-block px-6 py-3.5 rounded-2xl bg-gray-900 text-white font-semibold hover:bg-gray-800 transition-colors">{t.backToShop}</a>
+        </div>
+      )}
+
+      {order && (
+        <div>
+          {paid ? (
+            <div class="w-14 h-14 rounded-2xl bg-brand-100 flex items-center justify-center mb-7">
+              <svg class="w-7 h-7 text-brand-600" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+            </div>
+          ) : (
+            <div class="w-14 h-14 rounded-2xl bg-amber-100 flex items-center justify-center mb-7">
+              <svg class="w-7 h-7 text-amber-600" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            </div>
+          )}
+
+          <h1 class="font-display text-4xl font-bold text-gray-900 mb-3">
+            {paid ? t.okTitle : t.pendingTitle}
+          </h1>
+
+          <p class="text-gray-600 mb-10 leading-relaxed">
+            {paid ? t.okText : t.pendingText}
+          </p>
+
+          <div class="p-6 rounded-3xl bg-gray-50 border border-gray-100 mb-8">
+            <div class="flex items-baseline justify-between pb-5 mb-5 border-b border-gray-200">
+              <div>
+                <p class="text-[11px] font-semibold uppercase tracking-wider text-gray-400 mb-1">{t.orderNumber}</p>
+                <p class="font-display text-2xl font-bold text-gray-900">{order.id}</p>
+              </div>
+              <span class={`px-3 py-1.5 rounded-full text-xs font-semibold ${paid ? 'bg-brand-100 text-brand-700' : 'bg-amber-100 text-amber-700'}`}>
+                {paid ? t.statusPaid : order.status === 'pending' ? t.statusPending : order.status}
+              </span>
+            </div>
+
+            <div class="space-y-2.5 mb-5">
+              {items.map((i) => (
+                <div class="flex justify-between gap-4 text-sm">
+                  <span class="text-gray-700">{i.quantity} × {i.name}</span>
+                  <span class="text-gray-500 tabular-nums flex-shrink-0">{formatEUR(i.total_price_cents)}</span>
+                </div>
+              ))}
+            </div>
+
+            {order.shipping_cents > 0 && (
+              <div class="flex justify-between gap-4 text-sm pt-2.5 border-t border-gray-200">
+                <span class="text-gray-700">{t.postageLine}</span>
+                <span class="text-gray-500 tabular-nums flex-shrink-0">{formatEUR(order.shipping_cents)}</span>
+              </div>
+            )}
+
+            <div class="pt-5 mt-5 border-t border-gray-200 flex items-baseline justify-between">
+              <span class="text-sm text-gray-500">{t.summaryLine(units, formatEUR(order.vat_cents))}</span>
+              <span class="font-display text-xl font-bold text-gray-900">{formatEUR(order.total_cents)}</span>
+            </div>
+          </div>
+
+          <div class="text-sm text-gray-600 mb-10">
+            <p class="text-[11px] font-semibold uppercase tracking-wider text-gray-400 mb-2">{t.shipTo}</p>
+            <p class="leading-relaxed">
+              {order.name}<br />
+              {order.address_line1}<br />
+              {order.address_line2 && <Fragment>{order.address_line2}<br /></Fragment>}
+              {order.postcode} {order.city}<br />
+              {order.country_name}
+            </p>
+          </div>
+
+          <div class="flex flex-wrap gap-3">
+            <a href={`${prefix}/cartridges`} class="px-6 py-3.5 rounded-2xl bg-gray-900 text-white font-semibold hover:bg-gray-800 transition-colors">{t.orderMore}</a>
+            <a href="mailto:i@fitotech.lu" class="px-6 py-3.5 rounded-2xl border border-gray-200 text-gray-700 font-semibold hover:border-gray-900 hover:text-gray-900 transition-colors">{t.writeUs}</a>
+          </div>
+        </div>
+      )}
+    </div>
+  </section>
+
+  <script define:vars={{ paid }}>
+    /*
+     * Empty the basket only once the order is actually paid. Doing it at the
+     * moment we hand the customer to Revolut would lose their basket if they
+     * backed out of the payment page.
+     */
+    if (paid) {
+      window.fitoCart?.clear();
+      sessionStorage.removeItem('fito.pendingOrder');
+    }
+  </script>
+</Layout>

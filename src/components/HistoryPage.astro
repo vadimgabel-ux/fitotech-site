@@ -1,0 +1,65 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { t, type Lang } from '../i18n/translations';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const tr = t(lang);
+
+const historyImages: Record<string, string> = {
+  '1990': '/images/history-1990.webp',
+  '1993': '/images/history-1993.webp',
+  '1997': '/images/history-1997.webp',
+  '2005': '/images/history-2005.webp',
+  '2020': '/images/history-2020.webp',
+  '2022': '/images/history-2022.webp',
+};
+---
+
+<Layout title={`${tr.history.title} — Fitotech`} lang={lang}>
+  <section class="pt-32 pb-20 bg-gradient-to-b from-brand-50 to-white">
+    <div class="max-w-7xl mx-auto px-6 lg:px-12">
+      <div class="max-w-3xl mb-16">
+        <span class="text-brand-600 text-sm font-semibold uppercase tracking-wider">Fitotech</span>
+        <h1 class="font-display text-5xl md:text-6xl font-bold mt-3 mb-6">{tr.history.title}</h1>
+      </div>
+
+      <!-- Timeline -->
+      <div class="relative">
+        <!-- Vertical Line -->
+        <div class="absolute left-8 md:left-1/2 top-0 bottom-0 w-px bg-gradient-to-b from-brand-500 via-emerald-400 to-brand-200"></div>
+
+        <div class="space-y-16">
+          {tr.history.events.map((event, i) => (
+            <div class:list={['relative flex items-start gap-8', i % 2 === 0 ? 'md:flex-row' : 'md:flex-row-reverse']}>
+              <!-- Dot -->
+              <div class="absolute left-8 md:left-1/2 w-4 h-4 -translate-x-1/2 rounded-full bg-brand-500 border-4 border-white shadow-lg shadow-brand-500/30 z-10 mt-8"></div>
+
+              <!-- Content -->
+              <div class:list={['ml-20 md:ml-0 md:w-1/2', i % 2 === 0 ? 'md:pr-16' : 'md:pl-16']}>
+                <div class="group rounded-3xl bg-white border border-gray-100 hover:border-brand-200 hover:shadow-xl hover:shadow-brand-500/10 transition-all duration-500 overflow-hidden">
+                  {historyImages[event.year] && (
+                    <div class="aspect-video overflow-hidden">
+                      <img
+                        src={historyImages[event.year]}
+                        alt={`Fitotech ${event.year}`}
+                        class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                      />
+                    </div>
+                  )}
+                  <div class="p-6 md:p-8">
+                    <span class="inline-block font-display text-3xl font-bold gradient-text mb-3">{event.year}</span>
+                    <p class="text-gray-600 leading-relaxed">{event.text}</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+</Layout>

@@ -1,0 +1,53 @@
+services:
+  # Astro Node server — serves static files + /api/* routes
+  app:
+    build:
+      context: .
+      args:
+        # Inlined into the static HTML during `npm run build` (see Dockerfile).
+        PUBLIC_GA4_ID: ${PUBLIC_GA4_ID}
+        PUBLIC_GOOGLE_ADS_ID: ${PUBLIC_GOOGLE_ADS_ID}
+        PUBLIC_ADS_LABELS: ${PUBLIC_ADS_LABELS}
+    restart: unless-stopped
+    expose:
+      - "4321"
+    environment:
+      - NODE_ENV=production
+      - HOST=0.0.0.0
+      - PORT=4321
+      - RESEND_API_KEY=${RESEND_API_KEY}
+      # Lead mirroring into the CRM (crm.fitotech.lu) over the shared docker network.
+      - CRM_API_URL=${CRM_API_URL:-http://crm:3000}
+      - CRM_API_TOKEN=${CRM_API_TOKEN}
+    networks:
+      # default = nginx↔app; fitotech-net = reach the CRM container by hostname `crm`
+      - default
+      - fitotech-net
+
+  # Nginx — terminates 80/443, proxies fitotech.lu → app, keeps crm.fitotech.lu → crm
+  web:
+    image: nginx:alpine
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./certbot/conf:/etc/letsencrypt:ro
+      - ./certbot/www:/var/www/certbot:ro
+      - ./nginx-active.conf:/etc/nginx/conf.d/default.conf:ro
+    depends_on:
+      - app
+    networks:
+      - default
+      - fitotech-net
+
+  certbot:
+    image: certbot/certbot
+    volumes:
+      - ./certbot/conf:/etc/letsencrypt
+      - ./certbot/www:/var/www/certbot
+    entrypoint: "/bin/sh -c 'trap exit TERM; while :; do certbot renew; sleep 12h & wait $${!}; done;'"
+
+networks:
+  fitotech-net:
+    external: true

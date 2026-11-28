@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 70" fill="none">
+  <g transform="translate(6 2) scale(0.64)">
+    <path d="M22.421 1.057C22.01 0.397 21.083 0.307 20.555 0.877C20.432 1.01 20.315 1.145 20.21 1.267C8.107 14.332 -12.353 47.471 13.39 56.98C25.013 61.303 38.173 55.444 40.478 42.764C41.727 35.945 38.172 28.74 34.138 23.553C28.541 16.248 23.225 11.286 22.632 1.726C22.617 1.489 22.546 1.259 22.421 1.057Z" fill="#4fb848"/>
+  </g>
+  <text x="50" y="50" font-family="'Inter','Helvetica Neue',Arial,sans-serif" font-size="46" font-weight="600" fill="#1a1a1a" letter-spacing="-0.02em">Fitotech</text>
+</svg>

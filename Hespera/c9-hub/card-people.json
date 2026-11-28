@@ -1,0 +1,74 @@
+{
+  "_comment": "Карточка-обмен контактами (c9.hespera.art/card). Отсюда живут бренд, событие и приманки — файл перечитывается по mtime, деплой кода не нужен. ВНИМАНИЕ: блок people — только первоначальный посев. После первого запуска люди живут в таблице card_people и правятся на /card/me; правка people здесь уже ни на что не влияет.",
+
+  "event": {
+    "label_en": "Prague expo",
+    "label_cs": "Výstava Praha",
+    "tag": "praha-2026-11",
+    "followup_days": 3
+  },
+
+  "brand": {
+    "name": "Hespera",
+    "tagline_en": "The grass is greener when it's yours.",
+    "tagline_cs": "Tráva je zelenější, když je vaše.",
+    "site": "https://hespera.art",
+    "team_email": "hello@hespera.art"
+  },
+
+  "_giveaway_comment": "url — ссылка на сам материал (PDF, страница). Пока url пустой, письмо про материалы молчит и несёт только контакты: обещать и не приложить хуже, чем не обещать.",
+  "giveaway": {
+    "seeds": {
+      "en": "our growing profile and volumes",
+      "cs": "náš pěstitelský profil a objemy",
+      "url": ""
+    },
+    "parts": {
+      "en": "our component spec sheet",
+      "cs": "specifikaci komponent",
+      "url": ""
+    },
+    "grower": {
+      "en": "the price list and a demo invitation",
+      "cs": "ceník a pozvánku na demo",
+      "url": ""
+    },
+    "distributor": {
+      "en": "partner terms and the price list",
+      "cs": "partnerské podmínky a ceník",
+      "url": ""
+    },
+    "other": {
+      "en": "our materials",
+      "cs": "naše materiály",
+      "url": ""
+    }
+  },
+
+  "people": [
+    {
+      "slug": "vadim",
+      "user_id": 2,
+      "name": "Vadim Gabel",
+      "title_en": "Founder",
+      "org": "Hespera",
+      "email": "",
+      "phone": "",
+      "whatsapp": "",
+      "linkedin": "",
+      "site": "https://hespera.art"
+    },
+    {
+      "slug": "konstantin",
+      "user_id": 4,
+      "name": "Konstantin B",
+      "title_en": "Partner",
+      "org": "Hespera",
+      "email": "",
+      "phone": "",
+      "whatsapp": "",
+      "linkedin": "",
+      "site": "https://hespera.art"
+    }
+  ]
+}

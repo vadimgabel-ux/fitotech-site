@@ -1,0 +1,11 @@
+node_modules/
+dist/
+.astro/
+.shop-data/
+_export/
+images-original/
+.DS_Store
+*.bak
+.env
+.env.*
+!.env.example

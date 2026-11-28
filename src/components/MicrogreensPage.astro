@@ -1,0 +1,419 @@
+---
+import Layout from '../layouts/Layout.astro';
+import MadeInLuxBadge from './MadeInLuxBadge.astro';
+import PartnersStrip from './PartnersStrip.astro';
+import { t, type Lang } from '../i18n/translations';
+import { catalog } from '../i18n/microgreens-catalog';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const tr = t(lang);
+const p = tr.microgreensPage;
+
+// Variety names offered in the request form: packaged lines + the extra range
+const packagedNames = catalog.map((m) => m.translations[lang].name);
+const allVarietyNames = [...packagedNames, ...p.varieties.more];
+---
+
+<Layout title={`${p.title} — Fitotech`} lang={lang} description={p.meta}>
+
+  <!-- ============ 1. Hero ============ -->
+  <section data-header-dark class="relative min-h-[88vh] flex items-center overflow-hidden">
+    <div class="absolute inset-0">
+      <img src="/images/microgreens/hero.webp" alt="" class="w-full h-full object-cover" />
+      <div class="absolute inset-0 bg-gradient-to-r from-gray-950/95 via-gray-950/85 to-gray-950/45"></div>
+    </div>
+
+    <div class="relative max-w-7xl mx-auto px-6 lg:px-12 pt-32 pb-20 w-full">
+      <div class="max-w-3xl">
+        <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/5 border border-white/10 backdrop-blur-md mb-8">
+          <span class="w-1.5 h-1.5 bg-brand-400 rounded-full animate-pulse"></span>
+          <span class="text-brand-300 text-[11px] font-bold tracking-[0.2em] uppercase">{p.hero.badge}</span>
+        </div>
+
+        <h1 class="font-display font-bold leading-[0.95] tracking-tight mb-8">
+          <span class="block text-5xl md:text-6xl lg:text-7xl text-white">{p.hero.h1}</span>
+          <span class="block text-5xl md:text-6xl lg:text-7xl gradient-text mt-1">{p.hero.h1b}</span>
+        </h1>
+
+        <p class="text-lg md:text-xl text-gray-300 leading-relaxed font-light max-w-2xl mb-8">{p.hero.text}</p>
+
+        <ul class="flex flex-wrap gap-x-6 gap-y-2 mb-10">
+          {p.hero.points.map((pt: string) => (
+            <li class="flex items-center gap-2 text-sm text-gray-200">
+              <svg class="w-4 h-4 text-brand-400 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7" /></svg>
+              {pt}
+            </li>
+          ))}
+        </ul>
+
+        <div class="flex flex-wrap items-center gap-4">
+          <a href="#request" class="group px-8 py-4 bg-gradient-to-r from-brand-500 to-emerald-400 text-black text-lg font-semibold rounded-full shadow-2xl shadow-brand-500/40 hover:shadow-brand-500/60 hover:scale-105 transition-all flex items-center gap-2">
+            {p.hero.ctaPrimary}
+            <svg class="w-5 h-5 group-hover:translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M17 8l4 4m0 0l-4 4m4-4H3" /></svg>
+          </a>
+          <a href="#varieties" class="px-8 py-4 text-white/80 hover:text-white font-medium transition-colors">{p.hero.ctaSecondary} ↓</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 1b. Trusted by Cactus & Grosbusch ============ -->
+  <PartnersStrip lang={lang} tone="light" text={p.trusted.text} />
+
+  <!-- ============ 2. Why chefs work with us ============ -->
+  <section class="section-padding bg-white">
+    <div class="max-w-7xl mx-auto px-6 lg:px-12">
+      <div class="max-w-3xl mb-14">
+        <span class="text-brand-600 text-sm font-semibold uppercase tracking-widest">{p.why.label}</span>
+        <h2 class="font-display text-4xl md:text-5xl font-bold mt-3">{p.why.title}</h2>
+      </div>
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {p.why.items.map((item: any) => (
+          <div class="group p-8 rounded-3xl bg-gray-50 border border-gray-100 hover:border-brand-200 hover:bg-white hover:shadow-xl hover:shadow-brand-500/10 transition-all duration-500">
+            <h3 class="font-display text-lg font-bold mb-3">{item.title}</h3>
+            <p class="text-gray-500 text-sm leading-relaxed">{item.text}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 3. Varieties ============ -->
+  <section id="varieties" class="section-padding bg-gray-50">
+    <div class="max-w-7xl mx-auto px-6 lg:px-12">
+      <div class="max-w-3xl mb-14">
+        <span class="text-brand-600 text-sm font-semibold uppercase tracking-widest">{p.varieties.label}</span>
+        <h2 class="font-display text-4xl md:text-5xl font-bold mt-3 mb-5">{p.varieties.title}</h2>
+        <p class="text-lg text-gray-500 leading-relaxed">{p.varieties.subtitle}</p>
+      </div>
+
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 mb-14">
+        {catalog.map((m) => {
+          const c = m.translations[lang];
+          return (
+            <div class="group rounded-3xl bg-white border border-gray-100 overflow-hidden hover:shadow-xl hover:shadow-brand-500/10 hover:border-brand-200 transition-all duration-500">
+              <div class="aspect-[4/3] overflow-hidden bg-gray-100">
+                {m.image ? (
+                  <img src={m.image} alt={c.name} loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
+                ) : (
+                  <div class="w-full h-full" style={`background:${m.color}`}></div>
+                )}
+              </div>
+              <div class="p-6">
+                <h3 class="font-display text-xl font-bold">{c.name}</h3>
+                <p class="text-[11px] italic text-gray-400 mb-3">{c.scientific}</p>
+                <p class="text-brand-700 text-sm font-semibold mb-2">{c.tagline}</p>
+                <p class="text-gray-500 text-sm leading-relaxed">{c.description}</p>
+              </div>
+            </div>
+          );
+        })}
+      </div>
+
+      <div class="rounded-3xl bg-white border border-gray-100 p-8">
+        <div class="text-brand-600 text-xs font-bold uppercase tracking-widest mb-4">{p.varieties.moreLabel}</div>
+        <div class="flex flex-wrap gap-3 mb-5">
+          {p.varieties.more.map((v: string) => (
+            <span class="px-5 py-2.5 rounded-full bg-brand-50 border border-brand-100 text-brand-800 font-medium text-sm">{v}</span>
+          ))}
+        </div>
+        <p class="text-gray-500 text-sm leading-relaxed">{p.varieties.customNote}</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 4. Standing order ============ -->
+  <section class="section-padding bg-gray-950 text-white relative overflow-hidden">
+    <div class="absolute top-0 right-0 w-[500px] h-[500px] bg-brand-500/10 rounded-full blur-3xl"></div>
+    <div class="relative max-w-7xl mx-auto px-6 lg:px-12">
+      <div class="max-w-3xl mb-14">
+        <span class="text-brand-400 text-sm font-semibold uppercase tracking-widest">{p.subscription.label}</span>
+        <h2 class="font-display text-4xl md:text-5xl font-bold mt-3 mb-6"><span class="gradient-text">{p.subscription.title}</span></h2>
+        <p class="text-lg text-gray-300 leading-relaxed">{p.subscription.text}</p>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-6 mb-12">
+        {p.subscription.steps.map((st: any) => (
+          <div class="p-8 rounded-3xl bg-white/5 border border-white/10">
+            <div class="w-10 h-10 rounded-full bg-brand-500 text-black font-display font-bold flex items-center justify-center mb-5">{st.num}</div>
+            <h3 class="font-display text-lg font-bold mb-3 text-white">{st.title}</h3>
+            <p class="text-gray-300 text-sm leading-relaxed">{st.text}</p>
+          </div>
+        ))}
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-8 items-start">
+        <ul class="space-y-3">
+          {p.subscription.benefits.map((b: string) => (
+            <li class="flex items-start gap-3">
+              <svg class="w-5 h-5 text-brand-400 mt-0.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7" /></svg>
+              <span class="text-gray-200">{b}</span>
+            </li>
+          ))}
+        </ul>
+        <div class="p-6 rounded-2xl bg-white/5 border-l-4 border-brand-400">
+          <p class="text-gray-300 text-sm leading-relaxed">{p.subscription.note}</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 5. How it works ============ -->
+  <section class="section-padding bg-white">
+    <div class="max-w-7xl mx-auto px-6 lg:px-12">
+      <div class="max-w-3xl mb-14">
+        <span class="text-brand-600 text-sm font-semibold uppercase tracking-widest">{p.how.label}</span>
+        <h2 class="font-display text-4xl md:text-5xl font-bold mt-3">{p.how.title}</h2>
+      </div>
+      <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+        {p.how.steps.map((st: any) => (
+          <div class="p-8 rounded-3xl bg-gray-50 border border-gray-100">
+            <div class="w-10 h-10 rounded-full bg-gray-900 text-brand-400 font-display font-bold flex items-center justify-center mb-5">{st.num}</div>
+            <h3 class="font-display text-lg font-bold mb-3">{st.title}</h3>
+            <p class="text-gray-500 text-sm leading-relaxed">{st.text}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 6. Request form ============ -->
+  <section id="request" class="section-padding bg-gradient-to-br from-brand-50 via-white to-emerald-50">
+    <div class="max-w-4xl mx-auto px-6 lg:px-12">
+      <div class="text-center mb-10">
+        <span class="text-brand-600 text-sm font-semibold uppercase tracking-widest">{p.form.label}</span>
+        <h2 class="font-display text-4xl md:text-5xl font-bold mt-3 mb-5">{p.form.title}</h2>
+        <p class="text-lg text-gray-500 leading-relaxed max-w-2xl mx-auto">{p.form.text}</p>
+      </div>
+
+      <form id="mg-form" class="bg-white rounded-3xl border border-gray-100 shadow-xl shadow-brand-500/5 p-8 md:p-10 space-y-7" novalidate>
+        <!-- request type -->
+        <div>
+          <div class="text-xs font-bold uppercase tracking-widest text-gray-400 mb-3">{p.form.typeLabel}</div>
+          <div class="grid sm:grid-cols-3 gap-3">
+            {p.form.types.map((ty: any, i: number) => (
+              <label class="relative flex flex-col rounded-2xl border border-gray-200 px-4 py-3.5 cursor-pointer hover:border-brand-300 has-[:checked]:border-brand-500 has-[:checked]:bg-brand-50 transition-all">
+                <input type="radio" name="reqtype" value={ty.value} checked={i === 0} class="sr-only" />
+                <span class="font-semibold text-sm text-gray-900">{ty.label}</span>
+                <span class="text-[11px] text-gray-400 mt-0.5">{ty.hint}</span>
+              </label>
+            ))}
+          </div>
+        </div>
+
+        <!-- venue + city -->
+        <div class="grid sm:grid-cols-2 gap-4">
+          <input type="text" name="venue" required placeholder={p.form.venue} class="w-full px-4 py-3.5 rounded-xl bg-gray-50 border border-gray-200 focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20 outline-none transition-all text-sm" />
+          <input type="text" name="city" placeholder={p.form.city} class="w-full px-4 py-3.5 rounded-xl bg-gray-50 border border-gray-200 focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20 outline-none transition-all text-sm" />
+        </div>
+
+        <!-- name + email + phone -->
+        <div class="grid sm:grid-cols-3 gap-4">
+          <input type="text" name="name" required placeholder={p.form.name} class="w-full px-4 py-3.5 rounded-xl bg-gray-50 border border-gray-200 focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20 outline-none transition-all text-sm" />
+          <input type="email" name="email" required placeholder={p.form.email} class="w-full px-4 py-3.5 rounded-xl bg-gray-50 border border-gray-200 focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20 outline-none transition-all text-sm" />
+          <input type="tel" name="phone" placeholder={p.form.phone} class="w-full px-4 py-3.5 rounded-xl bg-gray-50 border border-gray-200 focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20 outline-none transition-all text-sm" />
+        </div>
+
+        <!-- varieties -->
+        <div>
+          <div class="text-xs font-bold uppercase tracking-widest text-gray-400 mb-3">{p.form.varietiesLabel}</div>
+          <div class="flex flex-wrap gap-2">
+            {allVarietyNames.map((v: string) => (
+              <label class="cursor-pointer">
+                <input type="checkbox" name="variety" value={v} class="sr-only peer" />
+                <span class="inline-block px-4 py-2 rounded-full border border-gray-200 text-sm text-gray-600 peer-checked:bg-brand-500 peer-checked:border-brand-500 peer-checked:text-white hover:border-brand-300 transition-all">{v}</span>
+              </label>
+            ))}
+          </div>
+        </div>
+
+        <!-- frequency -->
+        <div>
+          <div class="text-xs font-bold uppercase tracking-widest text-gray-400 mb-3">{p.form.freqLabel}</div>
+          <div class="grid sm:grid-cols-3 gap-3">
+            {p.form.freqOptions.map((f: string, i: number) => (
+              <label class="relative flex items-center justify-center rounded-2xl border border-gray-200 px-4 py-3 cursor-pointer text-sm text-gray-700 hover:border-brand-300 has-[:checked]:border-brand-500 has-[:checked]:bg-brand-50 has-[:checked]:text-brand-800 has-[:checked]:font-semibold transition-all text-center">
+                <input type="radio" name="freq" value={f} checked={i === 2} class="sr-only" />
+                {f}
+              </label>
+            ))}
+          </div>
+        </div>
+
+        <textarea name="note" rows="3" placeholder={p.form.note} class="w-full px-4 py-3.5 rounded-xl bg-gray-50 border border-gray-200 focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20 outline-none transition-all text-sm resize-none"></textarea>
+
+        <!-- honeypot -->
+        <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" class="absolute -left-[9999px] -top-[9999px] opacity-0" aria-hidden="true" />
+
+        <button id="mg-submit" type="submit" class="w-full py-4 bg-gradient-to-r from-brand-600 to-emerald-500 text-white text-lg font-semibold rounded-2xl shadow-lg shadow-brand-500/25 hover:shadow-brand-500/40 hover:scale-[1.01] transition-all disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:scale-100 flex items-center justify-center gap-2">
+          <span id="mg-submit-label">{p.form.submit}</span>
+          <svg id="mg-spinner" class="hidden animate-spin w-5 h-5" viewBox="0 0 24 24" fill="none">
+            <circle cx="12" cy="12" r="10" stroke="white" stroke-opacity="0.3" stroke-width="3"/>
+            <path d="M12 2a10 10 0 0 1 10 10" stroke="white" stroke-width="3" stroke-linecap="round"/>
+          </svg>
+        </button>
+        <p id="mg-error" class="hidden text-center text-sm text-red-600"></p>
+        <p class="text-center text-xs text-gray-400">{p.form.privacy}</p>
+      </form>
+
+      <div id="mg-success" class="hidden bg-white rounded-3xl border border-brand-100 shadow-xl shadow-brand-500/5 p-12 text-center">
+        <div class="w-16 h-16 rounded-full bg-brand-100 flex items-center justify-center mx-auto mb-5">
+          <svg class="w-8 h-8 text-brand-600" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" /></svg>
+        </div>
+        <p class="text-lg font-medium text-gray-800 max-w-md mx-auto">{p.form.success}</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 7. Made in Luxembourg ============ -->
+  <section class="section-padding bg-white">
+    <div class="max-w-7xl mx-auto px-6 lg:px-12">
+      <div class="grid lg:grid-cols-2 gap-16 items-center">
+        <div>
+          <span class="text-brand-600 text-sm font-semibold uppercase tracking-widest">{tr.madeInLux.badge}</span>
+          <h2 class="font-display text-3xl md:text-4xl font-bold mt-2 mb-5">{tr.madeInLux.title}</h2>
+          <p class="text-gray-600 leading-relaxed mb-8">{tr.madeInLux.description}</p>
+          <div class="space-y-4">
+            {tr.madeInLux.benefits.map((b: any) => (
+              <div class="flex items-start gap-3">
+                <span class="w-6 h-6 mt-0.5 shrink-0 rounded-full bg-brand-100 flex items-center justify-center">
+                  <svg class="w-3.5 h-3.5 text-brand-600" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7" /></svg>
+                </span>
+                <div>
+                  <div class="font-semibold text-gray-900 text-sm">{b.title}</div>
+                  <div class="text-gray-500 text-sm">{b.text}</div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+        <div class="flex justify-center">
+          <div class="relative w-full max-w-sm aspect-square rounded-[2.5rem] bg-gradient-to-br from-red-50 via-white to-blue-50 border border-gray-100 shadow-xl shadow-gray-900/5 flex flex-col items-center justify-center gap-7 p-10 overflow-hidden">
+            <div class="absolute -top-10 left-1/2 -translate-x-1/2 w-48 h-48 bg-red-200/40 rounded-full blur-3xl pointer-events-none"></div>
+            <div class="absolute -bottom-10 left-1/2 -translate-x-1/2 w-48 h-48 bg-blue-200/40 rounded-full blur-3xl pointer-events-none"></div>
+            <MadeInLuxBadge size="2xl" class="relative" />
+            <div class="relative text-center">
+              <div class="text-[11px] uppercase tracking-[0.2em] text-gray-400 font-bold">{tr.madeInLux.badge}</div>
+              <div class="text-sm text-gray-600 mt-2 leading-snug max-w-[17rem]">{tr.madeInLux.short}</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 8. FAQ ============ -->
+  <section class="section-padding bg-gray-50">
+    <div class="max-w-4xl mx-auto px-6 lg:px-12">
+      <div class="mb-12">
+        <span class="text-brand-600 text-sm font-semibold uppercase tracking-widest">{p.faq.label}</span>
+        <h2 class="font-display text-4xl md:text-5xl font-bold mt-3">{p.faq.title}</h2>
+      </div>
+      <div class="space-y-4">
+        {p.faq.items.map((item: any) => (
+          <details class="group bg-white rounded-2xl border border-gray-100 p-6 open:shadow-lg open:shadow-brand-500/5 transition-all">
+            <summary class="flex items-center justify-between cursor-pointer list-none font-display font-bold text-gray-900">
+              {item.q}
+              <svg class="w-5 h-5 text-brand-500 shrink-0 ml-4 group-open:rotate-180 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" /></svg>
+            </summary>
+            <p class="text-gray-500 text-sm leading-relaxed mt-4">{item.a}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 9. Final CTA ============ -->
+  <section class="section-padding bg-gradient-to-br from-gray-950 via-gray-900 to-brand-950 text-white relative overflow-hidden">
+    <div class="absolute top-0 right-0 w-[500px] h-[500px] bg-brand-500/10 rounded-full blur-3xl"></div>
+    <div class="relative max-w-4xl mx-auto px-6 text-center">
+      <h2 class="font-display text-4xl md:text-5xl font-bold mb-6"><span class="gradient-text">{p.finalCta.title}</span></h2>
+      <p class="text-lg text-gray-300 mb-10 leading-relaxed max-w-2xl mx-auto">{p.finalCta.text}</p>
+      <a href="#request" class="inline-block px-10 py-5 bg-gradient-to-r from-brand-600 to-emerald-500 text-white text-lg font-semibold rounded-full shadow-xl shadow-brand-500/25 hover:shadow-brand-500/40 hover:scale-105 transition-all">
+        {p.finalCta.button} →
+      </a>
+    </div>
+  </section>
+
+</Layout>
+
+<script define:vars={{ lang, errText: p.form.error, sendingText: p.form.sending, submitText: p.form.submit }}>
+  (function () {
+    const form = document.getElementById('mg-form');
+    const success = document.getElementById('mg-success');
+    const btn = document.getElementById('mg-submit');
+    const label = document.getElementById('mg-submit-label');
+    const spinner = document.getElementById('mg-spinner');
+    const errorEl = document.getElementById('mg-error');
+    if (!form || !success || !btn) return;
+
+    function setBusy(on) {
+      btn.disabled = on;
+      if (label) label.textContent = on ? sendingText : submitText;
+      if (spinner) spinner.classList.toggle('hidden', !on);
+    }
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (errorEl) errorEl.classList.add('hidden');
+
+      const fd = new FormData(form);
+      const venue = String(fd.get('venue') || '').trim();
+      const name = String(fd.get('name') || '').trim();
+      const email = String(fd.get('email') || '').trim();
+      if (!venue || !name || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        if (errorEl) { errorEl.textContent = errText; errorEl.classList.remove('hidden'); }
+        return;
+      }
+
+      setBusy(true);
+
+      const type = String(fd.get('reqtype') || '');
+      const freq = String(fd.get('freq') || '');
+      const city = String(fd.get('city') || '').trim();
+      const note = String(fd.get('note') || '').trim();
+      const varieties = fd.getAll('variety').join(', ');
+
+      const message = [
+        'Request: ' + type,
+        freq ? 'Frequency: ' + freq : '',
+        city ? 'City: ' + city : '',
+        varieties ? 'Varieties: ' + varieties : '',
+        note ? 'Note: ' + note : '',
+      ].filter(Boolean).join('\n');
+
+      try {
+        const res = await fetch('/api/order', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            name, email,
+            phone: String(fd.get('phone') || '').trim(),
+            venue,
+            product: 'Microgreens B2B — ' + type,
+            message,
+            lang,
+            page: window.location.pathname,
+            _gotcha: String(fd.get('_gotcha') || ''),
+          }),
+        });
+        if (!res.ok) throw new Error('failed');
+        form.classList.add('hidden');
+        success.classList.remove('hidden');
+        success.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        window.fitoTrack?.('order_request', {
+          currency: 'EUR',
+          product: 'Microgreens B2B — ' + type,
+          page: 'microgreens',
+        });
+      } catch {
+        if (errorEl) { errorEl.textContent = errText; errorEl.classList.remove('hidden'); }
+        setBusy(false);
+      }
+    });
+  })();
+</script>

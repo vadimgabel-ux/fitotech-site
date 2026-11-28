@@ -1,0 +1,121 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { type Lang } from '../i18n/translations';
+import { SHOP_STRINGS } from '../lib/shop-catalog';
+import { getOrder, getOrderItems } from '../lib/db';
+import { formatEUR } from '../lib/vat';
+
+interface Props {
+  lang: Lang;
+  orderId: string;
+}
+
+const { lang, orderId } = Astro.props;
+const s = SHOP_STRINGS[lang];
+const prefix = lang === 'en' ? '' : `/${lang}`;
+
+let order: ReturnType<typeof getOrder> = undefined;
+let items: ReturnType<typeof getOrderItems> = [];
+let notFound = false;
+
+try {
+  order = getOrder(orderId);
+  if (!order) notFound = true;
+  else items = getOrderItems(orderId);
+} catch (e) {
+  console.error('[shop/order] db error', e);
+  notFound = true;
+}
+
+const statusLabelMap: Record<string, { label: string; tone: 'ok' | 'wait' | 'bad' }> = {
+  paid: { label: s.orderPaid, tone: 'ok' },
+  shipped: { label: s.orderPaid + ' · Shipped', tone: 'ok' },
+  delivered: { label: s.orderPaid + ' · Delivered', tone: 'ok' },
+  pending: { label: s.orderPending, tone: 'wait' },
+  failed: { label: s.orderFailed, tone: 'bad' },
+  cancelled: { label: s.orderFailed, tone: 'bad' },
+};
+const statusInfo = order ? statusLabelMap[order.status] ?? { label: order.status, tone: 'wait' as const } : null;
+---
+
+<Layout title={`${s.orderPageTitle} ${orderId} — Fitotech`} lang={lang} noindex={true}>
+  <section class="pt-32 pb-16 bg-gradient-to-b from-brand-50 to-white min-h-[60vh]">
+    <div class="max-w-3xl mx-auto px-6 lg:px-12">
+      {notFound && (
+        <div class="text-center py-16">
+          <div class="font-display text-5xl font-bold text-gray-900 mb-4">Order not found</div>
+          <a href={`${prefix}/shop`} class="inline-block mt-6 px-8 py-4 bg-gradient-to-r from-brand-600 to-emerald-500 text-white font-semibold rounded-full">{s.backToShop}</a>
+        </div>
+      )}
+
+      {order && statusInfo && (
+        <>
+          <a href={`${prefix}/shop`} class="inline-flex items-center gap-2 text-sm text-brand-600 hover:text-brand-700 mb-6">
+            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" /></svg>
+            {s.backToShop}
+          </a>
+
+          <div class="rounded-3xl bg-white border border-gray-100 shadow-xl shadow-gray-200/40 p-8 md:p-10">
+            <div class="mb-6">
+              <div class="text-xs text-gray-400 uppercase tracking-wider mb-1">{s.orderNumberLabel}</div>
+              <div class="font-display text-3xl md:text-4xl font-bold">{order.id}</div>
+            </div>
+
+            <div class="mb-8">
+              <div class="text-xs text-gray-400 uppercase tracking-wider mb-2">{s.orderStatusLabel}</div>
+              <div class:list={[
+                'inline-flex items-center gap-3 px-5 py-3 rounded-2xl border font-semibold',
+                statusInfo.tone === 'ok' && 'bg-brand-50 text-brand-700 border-brand-200',
+                statusInfo.tone === 'wait' && 'bg-yellow-50 text-yellow-800 border-yellow-200',
+                statusInfo.tone === 'bad' && 'bg-red-50 text-red-700 border-red-200',
+              ]}>
+                <span class:list={[
+                  'w-2 h-2 rounded-full',
+                  statusInfo.tone === 'ok' && 'bg-brand-500 animate-pulse',
+                  statusInfo.tone === 'wait' && 'bg-yellow-500 animate-pulse',
+                  statusInfo.tone === 'bad' && 'bg-red-500',
+                ]}></span>
+                {statusInfo.label}
+              </div>
+            </div>
+
+            <div class="mb-8">
+              <div class="text-xs text-gray-400 uppercase tracking-wider mb-3">{s.orderItems}</div>
+              <div class="space-y-3">
+                {items.map((i) => (
+                  <div class="flex items-center justify-between py-3 border-b border-gray-100 last:border-0">
+                    <div>
+                      <div class="font-semibold text-gray-900">{i.name}</div>
+                      <div class="text-xs text-gray-500">{i.quantity} × {formatEUR(i.unit_price_cents)}</div>
+                    </div>
+                    <div class="font-display font-bold text-gray-900">{formatEUR(i.total_price_cents)}</div>
+                  </div>
+                ))}
+              </div>
+              <div class="flex items-center justify-between mt-6 pt-6 border-t-2 border-gray-100">
+                <span class="font-display text-lg font-semibold">{s.summaryTotal}</span>
+                <span class="font-display text-3xl font-bold gradient-text">{formatEUR(order.total_cents)}</span>
+              </div>
+              <p class="text-xs text-gray-400 mt-1 text-right">{s.vatIncluded}</p>
+            </div>
+
+            {order.status === 'paid' && (
+              <div class="mt-8 p-6 rounded-2xl bg-gradient-to-br from-brand-50 to-emerald-50 border border-brand-100">
+                <div class="font-display font-bold text-gray-900 mb-2">{s.orderNextSteps}</div>
+                <p class="text-sm text-gray-600 leading-relaxed">{s.orderContactHint}</p>
+              </div>
+            )}
+
+            {order.status === 'pending' && (
+              <div class="mt-8 p-6 rounded-2xl bg-yellow-50 border border-yellow-100">
+                <p class="text-sm text-yellow-900 leading-relaxed">
+                  {s.orderPending} If you were redirected here after paying, please refresh the page in a moment — payment confirmation can take up to a minute to arrive.
+                </p>
+              </div>
+            )}
+          </div>
+        </>
+      )}
+    </div>
+  </section>
+</Layout>

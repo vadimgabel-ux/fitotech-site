@@ -1,0 +1,112 @@
+---
+/**
+ * The shared basket. Rendered once by Layout, so every page has it.
+ *
+ * State lives in localStorage under one key, which is what lets you put an
+ * M30 in on /m30 and cartridges in on /cartridges and pay for both once.
+ *
+ * `is:inline` is deliberate and load-bearing. Astro bundles an ordinary
+ * <script> as a deferred module, while the page scripts that use define:vars
+ * are inline and run at parse position — so a bundled cart would always be
+ * defined *after* the pages that call it. Inline keeps it first. The cost is
+ * plain JS with no bundling, which for this much code is nothing.
+ *
+ * Each line carries its own name and price. That is display data only: the
+ * checkout endpoint looks every SKU up server-side and prices it there, so a
+ * tampered basket buys nothing. Keeping the name here lets the badge and the
+ * summary render without another round trip, in the language it was added in.
+ */
+---
+
+<script is:inline>
+  (function () {
+    var KEY = 'fito.cart.v1';
+
+    function read() {
+      try {
+        var raw = localStorage.getItem(KEY);
+        if (!raw) return [];
+        var parsed = JSON.parse(raw);
+        if (!Array.isArray(parsed)) return [];
+        return parsed.filter(function (l) {
+          return l && typeof l.sku === 'string' && isFinite(l.qty) && l.qty > 0;
+        });
+      } catch (e) {
+        // Private windows and blocked site data both land here.
+        return [];
+      }
+    }
+
+    function write(lines) {
+      try {
+        localStorage.setItem(
+          KEY,
+          JSON.stringify(lines.filter(function (l) { return l.qty > 0; }))
+        );
+      } catch (e) {
+        /* the page still works; the basket just will not survive a reload */
+      }
+      emit();
+    }
+
+    var listeners = [];
+    function emit() {
+      for (var i = 0; i < listeners.length; i++) listeners[i]();
+      paintBadge();
+    }
+
+    var cart = {
+      all: read,
+      qty: function (sku) {
+        var l = read().filter(function (x) { return x.sku === sku; })[0];
+        return l ? l.qty : 0;
+      },
+      set: function (sku, qty, meta) {
+        var lines = read();
+        var i = -1;
+        for (var k = 0; k < lines.length; k++) if (lines[k].sku === sku) i = k;
+        var n = Math.max(0, Math.floor(qty));
+        if (i === -1) {
+          if (n > 0 && meta) lines.push({ sku: sku, qty: n, name: meta.name, priceCents: meta.priceCents });
+        } else if (n === 0) {
+          lines.splice(i, 1);
+        } else {
+          lines[i].qty = n;
+          if (meta) { lines[i].name = meta.name; lines[i].priceCents = meta.priceCents; }
+        }
+        write(lines);
+      },
+      add: function (sku, by, meta) { cart.set(sku, cart.qty(sku) + by, meta); },
+      clear: function () { write([]); },
+      count: function () {
+        return read().reduce(function (s, l) { return s + l.qty; }, 0);
+      },
+      subtotalCents: function () {
+        return read().reduce(function (s, l) { return s + l.qty * l.priceCents; }, 0);
+      },
+      onChange: function (fn) {
+        listeners.push(fn);
+        return function () { listeners = listeners.filter(function (f) { return f !== fn; }); };
+      }
+    };
+
+    function paintBadge() {
+      var n = cart.count();
+      var els = document.querySelectorAll('[data-cart-badge]');
+      for (var i = 0; i < els.length; i++) {
+        els[i].textContent = String(n);
+        var link = els[i].closest('[data-cart-link]');
+        if (link) {
+          link.classList.toggle('hidden', n === 0);
+          link.classList.toggle('flex', n > 0);
+        }
+      }
+    }
+
+    window.fitoCart = cart;
+
+    window.addEventListener('storage', function (e) { if (e.key === KEY) emit(); });
+    document.addEventListener('DOMContentLoaded', paintBadge);
+    paintBadge();
+  })();
+</script>

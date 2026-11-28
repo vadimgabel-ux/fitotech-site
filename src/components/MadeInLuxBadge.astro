@@ -1,0 +1,28 @@
+---
+interface Props {
+  /** rendering size preset */
+  size?: 'sm' | 'md' | 'lg' | 'xl' | '2xl';
+  /** optional short text next to the mark */
+  label?: string;
+  class?: string;
+}
+
+const { size = 'md', label, class: className = '' } = Astro.props;
+
+const sizeMap = {
+  sm: 'h-8',
+  md: 'h-12',
+  lg: 'h-16',
+  xl: 'h-28 md:h-36',
+  '2xl': 'h-40 md:h-52',
+};
+---
+
+<div class:list={['inline-flex items-center gap-3', className]}>
+  <img
+    src="/images/made-in-lux.svg"
+    alt="Made in Luxembourg — certified by Luxembourg Chamber of Commerce"
+    class:list={[sizeMap[size], 'w-auto object-contain shrink-0']}
+  />
+  {label && <span class="text-xs text-gray-600 font-medium leading-tight max-w-[10rem]">{label}</span>}
+</div>

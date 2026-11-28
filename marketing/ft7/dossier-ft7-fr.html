@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>FT-7 — Dossier</title>
+<style>
+  @page { size: 210mm 297mm; margin: 0; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; color: #0b1220; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+
+  .page { width: 210mm; height: 297mm; position: relative; overflow: hidden; page-break-after: always; display: flex; flex-direction: column; background: #fff; }
+  .page:last-child { page-break-after: auto; }
+  .pad { padding: 15mm 16mm 11mm; flex: 1; display: flex; flex-direction: column; }
+
+  .dark { background: #0b1220; color: #fff; }
+  .eyebrow { font-size: 8pt; letter-spacing: 2.4px; text-transform: uppercase; font-weight: 700; color: #059669; }
+  .dark .eyebrow { color: #34d399; }
+  h1 { font-size: 34pt; line-height: 1.02; font-weight: 800; letter-spacing: -1px; }
+  h2 { font-size: 20pt; line-height: 1.12; font-weight: 800; letter-spacing: -0.5px; margin: 2mm 0 5mm; }
+  h3 { font-size: 11pt; font-weight: 800; margin-bottom: 2mm; }
+  p, li, td, th { font-size: 9pt; line-height: 1.5; color: #334155; }
+  .dark p, .dark li, .dark td { color: #cbd5e1; }
+  .lead { font-size: 10.5pt; line-height: 1.55; color: #475569; }
+
+  .runhead { display: flex; justify-content: space-between; align-items: baseline; border-bottom: 0.4mm solid #e2e8f0; padding-bottom: 3mm; margin-bottom: 6mm; }
+  .runhead .logo { font-size: 11pt; font-weight: 800; letter-spacing: 0.5px; }
+  .runhead .logo span { color: #059669; }
+  .runhead .sec { font-size: 7.5pt; text-transform: uppercase; letter-spacing: 1.6px; color: #94a3b8; }
+  .foot { margin-top: auto; padding-top: 4mm; border-top: 0.3mm solid #e2e8f0; display: flex; justify-content: space-between; font-size: 7pt; color: #94a3b8; }
+
+  /* cover */
+  .cover-photo { height: 140mm; width: 100%; overflow: hidden; position: relative; }
+  .cover-photo img { width: 100%; height: 100%; object-fit: cover; }
+  .cover-rule { height: 4mm; background: linear-gradient(90deg, #059669, #34d399); }
+  .cover-body { flex: 1; padding: 11mm 16mm 12mm; display: flex; flex-direction: column; }
+  .cover-body h1 { font-size: 38pt; }
+  .cover-body h1 .accent { color: #059669; display: block; }
+  .cover-sub { font-size: 11.5pt; color: #475569; margin-top: 5mm; max-width: 140mm; line-height: 1.5; }
+  .cover-stats { margin-top: auto; display: grid; grid-template-columns: repeat(4, 1fr); gap: 4mm; padding-top: 6mm; border-top: 0.4mm solid #e2e8f0; }
+  .cover-stats .v { font-size: 15pt; font-weight: 800; color: #047857; }
+  .cover-stats .l { font-size: 6.8pt; color: #64748b; margin-top: 1mm; line-height: 1.3; }
+  .madein { display: flex; align-items: center; gap: 3mm; font-size: 8pt; letter-spacing: 1.6px; text-transform: uppercase; color: #475569; margin-top: 5mm; }
+  .flag { width: 7mm; height: 4.6mm; border-radius: 0.6mm; overflow: hidden; flex-shrink: 0; }
+  .flag div { height: 33.34%; }
+
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 6mm; }
+  .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4mm; }
+  .card { background: #f8fafc; border: 0.3mm solid #e2e8f0; border-radius: 3mm; padding: 5mm; }
+  .card.green { background: #ecfdf5; border-color: #a7f3d0; }
+  .card.dark { background: #0b1220; border: none; color: #fff; }
+  .card.dark h3 { color: #fff; }
+
+  /* schematics */
+  .sch-row { display: grid; grid-template-columns: 1fr 1.25fr 0.85fr; gap: 4mm; }
+  .sch-cell { background: #EDEDED; border-radius: 3mm; padding: 3mm; display: flex; align-items: center; justify-content: center; height: 90mm; }
+  .sch-cell img { display: block; max-width: 100%; max-height: 100%; }
+  .sch-cap { font-size: 7pt; text-transform: uppercase; letter-spacing: 1.4px; color: #64748b; margin-top: 2mm; text-align: center; }
+
+  .photo { border-radius: 3mm; overflow: hidden; }
+  .photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
+
+  table { width: 100%; border-collapse: collapse; }
+  th { text-align: left; font-size: 7.5pt; text-transform: uppercase; letter-spacing: 1px; color: #94a3b8; font-weight: 700; padding: 0 0 2mm; border-bottom: 0.3mm solid #e2e8f0; }
+  td { padding: 2.1mm 0; border-bottom: 0.25mm solid #eef2f7; }
+  td.num { text-align: right; font-weight: 700; color: #0b1220; white-space: nowrap; }
+  tr.total td { border-top: 0.4mm solid #0b1220; border-bottom: none; font-weight: 800; color: #0b1220; padding-top: 3mm; }
+  tr.total td.num { color: #047857; font-size: 11pt; }
+  .dark table td { border-bottom-color: rgba(255,255,255,0.10); }
+  .dark td.num { color: #34d399; }
+
+  .kv { display: flex; justify-content: space-between; gap: 4mm; padding: 1.7mm 0; border-bottom: 0.25mm solid #eef2f7; font-size: 8.5pt; }
+  .kv:last-child { border-bottom: none; }
+  .kv .k { color: #64748b; }
+  .kv .v { font-weight: 700; color: #0b1220; text-align: right; white-space: nowrap; }
+
+  .chips { display: flex; flex-wrap: wrap; gap: 2mm; }
+  .chip { font-size: 7.5pt; padding: 1.5mm 3mm; border-radius: 10mm; background: #ecfdf5; border: 0.25mm solid #a7f3d0; color: #065f46; font-weight: 600; }
+
+  .steps { display: flex; flex-direction: column; gap: 2.8mm; }
+  .step { display: flex; gap: 4mm; }
+  .step .n { width: 8mm; height: 8mm; flex-shrink: 0; border-radius: 50%; background: #0b1220; color: #34d399; font-weight: 800; font-size: 9pt; display: flex; align-items: center; justify-content: center; }
+  .step .t strong { display: block; font-size: 9.5pt; color: #0b1220; margin-bottom: 0.5mm; }
+
+  .note { font-size: 7.6pt; line-height: 1.5; color: #64748b; background: #f8fafc; border-left: 0.9mm solid #059669; padding: 3mm 4mm; border-radius: 0 2mm 2mm 0; }
+  .dark .note { background: rgba(255,255,255,0.06); color: #cbd5e1; border-left-color: #34d399; }
+
+  ul.ticks { list-style: none; }
+  ul.ticks li { position: relative; padding-left: 6mm; margin-bottom: 1.7mm; font-size: 8.7pt; }
+  ul.ticks li::before { content: '✓'; position: absolute; left: 0; color: #059669; font-weight: 800; }
+
+  .bigstat { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4mm; }
+  .bigstat .b { background: #ecfdf5; border: 0.25mm solid #a7f3d0; border-radius: 3mm; padding: 4mm; text-align: center; }
+  .bigstat .b .v { font-size: 17pt; font-weight: 800; color: #047857; line-height: 1; }
+  .bigstat .b .l { font-size: 7.2pt; color: #475569; margin-top: 2mm; line-height: 1.35; }
+</style>
+</head>
+<body>
+
+<!-- ══════════ 1 · COUVERTURE ══════════ -->
+<div class="page">
+  <div class="cover-photo"><img src="ph-herbs.jpg" alt="Herbes fraîches Fitotech"></div>
+  <div class="cover-rule"></div>
+  <div class="cover-body">
+    <div style="display:flex;align-items:center;gap:3mm;margin-bottom:7mm;">
+      <div style="font-size:14pt;font-weight:800;letter-spacing:0.5px;">FITO<span style="color:#059669">TECH</span></div>
+      <div style="font-size:7.5pt;color:#94a3b8;letter-spacing:1.6px;text-transform:uppercase;">FitoSpace AHS</div>
+    </div>
+
+    <div class="eyebrow">Dossier · 2026</div>
+    <h1 style="margin-top:4mm;">FT-7<span class="accent">Une vitrine qui pousse.</span></h1>
+    <p class="cover-sub">Module hydroponique compact : <strong style="color:#0b1220;">7 kg de basilic et 4 kg de micro-pousses par mois sur 0,7 m²</strong> — sans substrat, sans pesticides, récolté le jour de la vente.</p>
+
+    <div class="madein">
+      <span class="flag"><div style="background:#ef4a4a"></div><div style="background:#fff"></div><div style="background:#00a2e1"></div></span>
+      Conçu &amp; fabriqué au Luxembourg
+    </div>
+
+    <div class="cover-stats">
+      <div><div class="v">550 barq.</div><div class="l">barquettes commercialisables par mois</div></div>
+      <div><div class="v">0,7 m²</div><div class="l">emprise au sol</div></div>
+      <div><div class="v">400 W</div><div class="l">puissance installée, 220 V</div></div>
+      <div><div class="v">9 %</div><div class="l">de la capacité — seuil de rentabilité</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ 2 · LE MODULE ══════════ -->
+<div class="page">
+  <div class="pad">
+    <div class="runhead"><div class="logo">FITO<span>TECH</span></div><div class="sec">01 · Le module</div></div>
+
+    <div class="eyebrow">Qu'est-ce que le FT-7</div>
+    <h2>Un rack qui remplace<br>votre fournisseur.</h2>
+    <p class="lead" style="margin-bottom:5mm;">Le FT-7 est un module végétatif pour la culture en intérieur du basilic et des micro-pousses. Cinq niveaux de culture, six cuves hydroponiques, 230 cassettes de plantation et 15 lampes LED plein spectre, avec sa propre cuve nutritive et son automate de pilotage. Il occupe 0,7 m² au sol et se branche sur une prise 220 V standard.</p>
+
+    <div class="sch-row">
+      <div>
+        <div class="sch-cell"><img src="sch-iso.png" alt="FT-7 — vue isométrique"></div>
+        <div class="sch-cap">Vue isométrique</div>
+      </div>
+      <div>
+        <div class="sch-cell"><img src="sch-front.png" alt="Vue de face"></div>
+        <div class="sch-cap">Vue de face · 1200 mm</div>
+      </div>
+      <div>
+        <div class="sch-cell"><img src="sch-side.png" alt="Vue de côté"></div>
+        <div class="sch-cap">Vue de côté · 600 mm</div>
+      </div>
+    </div>
+
+    <div class="grid2" style="margin-top:6mm;">
+      <div>
+        <h3>Spécifications techniques</h3>
+        <div class="kv"><span class="k">Niveaux de culture</span><span class="v">5</span></div>
+        <div class="kv"><span class="k">Cuves hydroponiques</span><span class="v">6 · 550×1200 mm</span></div>
+        <div class="kv"><span class="k">Cassettes de plantation</span><span class="v">230</span></div>
+        <div class="kv"><span class="k">Plateaux micro-pousses</span><span class="v">5</span></div>
+        <div class="kv"><span class="k">Puissance installée</span><span class="v">400 W · 220 V</span></div>
+        <div class="kv"><span class="k">Consommation</span><span class="v">≈ 170 kWh / mois</span></div>
+        <div class="kv"><span class="k">Eau</span><span class="v">≈ 50 L / mois</span></div>
+        <div class="kv"><span class="k">Dimensions (l×P×H)</span><span class="v">1200×600×2000 mm</span></div>
+      </div>
+      <div>
+        <h3>Livré avec le module</h3>
+        <div class="kv"><span class="k">Lampes LED plein spectre, 20 W</span><span class="v">15</span></div>
+        <div class="kv"><span class="k">Ventilateurs de brassage</span><span class="v">5</span></div>
+        <div class="kv"><span class="k">Pompe de circulation</span><span class="v">1</span></div>
+        <div class="kv"><span class="k">Cuve de solution nutritive</span><span class="v">1</span></div>
+        <div class="kv"><span class="k">Automate de pilotage</span><span class="v">1</span></div>
+        <div class="kv"><span class="k">Tuyaux et raccords</span><span class="v">jeu complet</span></div>
+        <div class="kv"><span class="k">Kit de démarrage</span><span class="v">semences · nutrition</span></div>
+        <div class="kv"><span class="k">Installation et formation</span><span class="v">incluses</span></div>
+      </div>
+    </div>
+
+    <div class="note" style="margin-top:5mm;">
+      Le module fonctionne sur le réseau domestique et ne demande aucun aménagement du local : une prise, un accès à l'eau et une température d'environ 20 °C. Il s'installe en réserve, en entrepôt ou directement en surface de vente.
+    </div>
+
+    <div class="foot"><span>Fitotech S.à r.l. · fitotech.lu</span><span>FT-7 · Dossier</span><span>2</span></div>
+  </div>
+</div>
+
+<!-- ══════════ 3 · PRODUCTION ══════════ -->
+<div class="page">
+  <div class="pad">
+    <div class="runhead"><div class="logo">FITO<span>TECH</span></div><div class="sec">02 · Production</div></div>
+
+    <div class="eyebrow">Deux cultures en parallèle</div>
+    <h2>Ce que vous récoltez chaque mois.</h2>
+    <p class="lead" style="margin-bottom:5mm;">Le basilic occupe les quatre niveaux inférieurs, les micro-pousses le niveau supérieur. Les deux cultures tournent en parallèle et alimentent le rayon en continu, sans creux saisonnier.</p>
+
+    <div class="grid2" style="margin-bottom:5mm;">
+      <div>
+        <div class="photo" style="height:42mm;"><img src="ph-herbs.jpg" alt="Basilic"></div>
+        <div class="card" style="margin-top:3mm;">
+          <div class="eyebrow">4 niveaux inférieurs</div>
+          <h3 style="font-size:13pt;margin:1mm 0 2mm;">Basilic</h3>
+          <div style="font-size:19pt;font-weight:800;color:#047857;">7 kg<span style="font-size:9.5pt;color:#64748b;font-weight:500;"> / mois</span></div>
+          <p style="margin:1.5mm 0 3mm;">350 barquettes de 20 g</p>
+          <div class="kv"><span class="k">Cassettes de plantation</span><span class="v">230</span></div>
+          <div class="kv"><span class="k">Cycle</span><span class="v">continu</span></div>
+          <div class="kv"><span class="k">Prix de vente</span><span class="v">1,89 €</span></div>
+        </div>
+      </div>
+
+      <div>
+        <div class="photo" style="height:42mm;"><img src="ph-microgreens.jpg" alt="Micro-pousses"></div>
+        <div class="card green" style="margin-top:3mm;">
+          <div class="eyebrow">Niveau supérieur</div>
+          <h3 style="font-size:13pt;margin:1mm 0 2mm;">Micro-pousses</h3>
+          <div style="font-size:19pt;font-weight:800;color:#047857;">4 kg<span style="font-size:9.5pt;color:#64748b;font-weight:500;"> / mois</span></div>
+          <p style="margin:1.5mm 0 3mm;">200 barquettes de 20 g</p>
+          <div class="kv"><span class="k">Plateaux sur le niveau</span><span class="v">4</span></div>
+          <div class="kv"><span class="k">Récolte du radis</span><span class="v">tous les 7 jours</span></div>
+          <div class="kv"><span class="k">Prix de vente</span><span class="v">2,99 €</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="eyebrow">Le cycle du basilic</div>
+    <div class="steps" style="margin-top:3mm;margin-bottom:5mm;">
+      <div class="step"><div class="n">1</div><div class="t"><strong>Semis en cassettes</strong><p>Les semences sont mises en cassettes, placées sur le niveau inférieur.</p></div></div>
+      <div class="step"><div class="n">2</div><div class="t"><strong>Deux semaines en serré</strong><p>Après la levée, les cassettes restent côte à côte : un maximum de plants sur une surface minimale.</p></div></div>
+      <div class="step"><div class="n">3</div><div class="t"><strong>Répartition sur trois niveaux</strong><p>Les cassettes développées sont réparties sur trois niveaux, cette fois espacées — chaque plant reçoit lumière et volume.</p></div></div>
+      <div class="step"><div class="n">4</div><div class="t"><strong>Récolte au fil des ventes</strong><p>On ne coupe que ce qui part dans la journée. Aucun invendu à jeter.</p></div></div>
+    </div>
+
+    <div class="eyebrow">Micro-pousses — ce que peut accueillir le niveau supérieur</div>
+    <div class="chips" style="margin-top:2.5mm;">
+      <span class="chip">Radis</span><span class="chip">Pois</span><span class="chip">Tournesol</span><span class="chip">Moutarde</span><span class="chip">Cresson</span><span class="chip">Betterave</span><span class="chip">Mizuna</span><span class="chip">Chou rouge</span><span class="chip">Brocoli</span><span class="chip">Amarante</span><span class="chip">Oseille</span>
+    </div>
+
+    <div class="note" style="margin-top:5mm;">
+      <strong>Pourquoi cette répartition.</strong> Au kilo, le basilic et les micro-pousses génèrent en rayon un chiffre d'affaires comparable, mais les micro-pousses demandent quatre fois moins d'heures de travail. Le niveau supérieur est l'étagère la plus rentable du module.
+    </div>
+
+    <div class="foot"><span>Fitotech S.à r.l. · fitotech.lu</span><span>FT-7 · Dossier</span><span>3</span></div>
+  </div>
+</div>
+
+<!-- ══════════ 4 · ÉCONOMIE ══════════ -->
+<div class="page">
+  <div class="pad">
+    <div class="runhead"><div class="logo">FITO<span>TECH</span></div><div class="sec">03 · Économie</div></div>
+
+    <div class="eyebrow">Vente au détail sur votre propre point de vente</div>
+    <h2>Ce que cela rapporte.</h2>
+
+    <div class="grid2" style="margin-bottom:5mm;">
+      <div>
+        <div class="eyebrow">CA à écoulement complet</div>
+        <table style="margin-top:3mm;">
+          <thead><tr><th>Poste</th><th style="text-align:right">Par mois</th></tr></thead>
+          <tbody>
+            <tr><td>Basilic — 350 barq. × 20 g × 1,89 €</td><td class="num">662 €</td></tr>
+            <tr><td>Micro-pousses — 200 barq. × 20 g × 2,99 €</td><td class="num">598 €</td></tr>
+            <tr class="total"><td>Chiffre d'affaires</td><td class="num">1 260 €</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div>
+        <div class="eyebrow">Charges</div>
+        <table style="margin-top:3mm;">
+          <tbody>
+            <tr><td>Électricité — 170 kWh × 0,22 €</td><td class="num">−37 €</td></tr>
+            <tr><td>Semences, nutrition, service et support</td><td class="num">−59 €</td></tr>
+            <tr><td>Conditionnement — 550 barq. × 0,35 €</td><td class="num">−193 €</td></tr>
+            <tr><td>Main-d'œuvre de culture — 7 h × 20 €</td><td class="num">−140 €</td></tr>
+            <tr class="total"><td>Résultat net mensuel</td><td class="num">831 €</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="eyebrow">Scénarios d'écoulement</div>
+    <table style="margin-top:3mm;margin-bottom:5mm;">
+      <thead><tr><th>Écoulé, en % de la capacité</th><th style="text-align:right">CA</th><th style="text-align:right">Net</th><th style="text-align:right">Délai de retour</th></tr></thead>
+      <tbody>
+        <tr><td>100 % — 550 barquettes</td><td class="num">1 260 €</td><td class="num">831 €</td><td class="num">3,5 mois</td></tr>
+        <tr><td>70 % — 385 barquettes</td><td class="num">882 €</td><td class="num">511 €</td><td class="num">5,7 mois</td></tr>
+        <tr><td>50 % — 275 barquettes</td><td class="num">630 €</td><td class="num">298 €</td><td class="num">9,7 mois</td></tr>
+      </tbody>
+    </table>
+
+    <div class="bigstat" style="margin-bottom:3mm;">
+      <div class="b"><div class="v">9 %</div><div class="l">de la capacité suffisent à couvrir les charges si votre personnel exploite le module</div></div>
+      <div class="b"><div class="v">22 %</div><div class="l">de la capacité — seuil de rentabilité avec main-d'œuvre entièrement rémunérée</div></div>
+      <div class="b"><div class="v">1,94 €</div><div class="l">rapportés par chaque barquette vendue, au-delà des coûts variables</div></div>
+    </div>
+
+    <div class="note">
+      <strong>Ce que nous garantissons — et ce que nous ne garantissons pas.</strong> Nous répondons de la capacité du module : 7 kg de basilic et 4 kg de micro-pousses par mois. Nous ne répondons pas du nombre de barquettes vendues : c'est votre canal et votre prix, et tout l'écart du tableau ci-dessus tient à cette seule variable.
+    </div>
+
+    <div class="card dark" style="margin-top:3mm;">
+      <div style="display:grid;grid-template-columns:1.35fr 1fr;gap:6mm;">
+        <div>
+          <div class="eyebrow">Prix</div>
+          <h3 style="font-size:14pt;margin:2mm 0 3mm;">2 900 € par module.</h3>
+          <table>
+            <tbody>
+              <tr><td>Tarif catalogue, par module</td><td class="num" style="color:#94a3b8;">5 900 €</td></tr>
+              <tr><td><strong style="color:#fff;">Prix pilote</strong> — pour deux modules</td><td class="num">2 900 €</td></tr>
+              <tr><td>Deux modules</td><td class="num">5 800 €</td></tr>
+              <tr><td>Service, semences et nutrition</td><td class="num">59 € / mois</td></tr>
+            </tbody>
+          </table>
+          <p style="margin-top:3mm;font-size:7.8pt;">Règlement : 50 % commande, 40 % livraison, 10 % mise en service.</p>
+        </div>
+        <div>
+          <div class="eyebrow">Le prix comprend</div>
+          <ul class="ticks" style="margin-top:2.5mm;">
+            <li>Le module assemblé</li>
+            <li>La livraison et l'installation</li>
+            <li>La formation du personnel sur site</li>
+            <li>Le kit de démarrage semences et nutrition</li>
+            <li>L'accompagnement des 3 premiers cycles</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <p style="font-size:7.4pt;color:#94a3b8;margin-top:4mm;line-height:1.5;"><strong style="color:#64748b;">Le prix pilote</strong> s'applique aux premières installations FT-7 et suppose le droit d'utiliser votre projet comme référence ; au-delà, le tarif catalogue s'applique. Hypothèses : électricité 0,22 €/kWh, main-d'œuvre 20 €/h, conditionnement 0,35 € la barquette, prix de vente 1,89 € et 2,99 € les 20 g, loyer non pris en compte. Résultat hors amortissements, assurances et frais généraux.</p>
+
+    <div class="foot"><span>Fitotech S.à r.l. · fitotech.lu</span><span>FT-7 · Dossier</span><span>4</span></div>
+  </div>
+</div>
+
+<!-- ══════════ 5 · LIVRAISON ══════════ -->
+<div class="page">
+  <div class="pad">
+    <div class="runhead"><div class="logo">FITO<span>TECH</span></div><div class="sec">04 · Livraison et accompagnement</div></div>
+
+    <div class="eyebrow">De la commande à la première récolte</div>
+    <h2>Deux à quatre semaines.</h2>
+
+    <div class="grid2" style="margin-bottom:5mm;">
+      <div class="steps">
+        <div class="step"><div class="n">1</div><div class="t"><strong>Visite du site</strong><p>Nous examinons le local : prise, eau, ventilation, température. Nous définissons l'emplacement du module et le chemin du produit jusqu'au point de vente.</p></div></div>
+        <div class="step"><div class="n">2</div><div class="t"><strong>Livraison et installation</strong><p>Nous livrons et assemblons le module, raccordons l'automate, mettons en service l'irrigation et l'éclairage.</p></div></div>
+        <div class="step"><div class="n">3</div><div class="t"><strong>Formation</strong><p>Nous montrons le cycle complet sur place : semis, répartition des cassettes, récolte, conditionnement, entretien de la cuve et de la solution.</p></div></div>
+        <div class="step"><div class="n">4</div><div class="t"><strong>Premier semis</strong><p>Nous réalisons le premier lot avec vous, à partir du kit de démarrage.</p></div></div>
+        <div class="step"><div class="n">5</div><div class="t"><strong>Première récolte</strong><p>Micro-pousses : 7 jours. Basilic : 3 à 4 semaines après le semis.</p></div></div>
+        <div class="step"><div class="n">6</div><div class="t"><strong>Accompagnement</strong><p>Nous vous suivons sur les trois premiers cycles : agronomie, réglage de la solution, protocole d'entretien.</p></div></div>
+      </div>
+      <div class="photo" style="height:100%;min-height:95mm;"><img src="ph-work.jpg" alt="Fitotech en production"></div>
+    </div>
+
+    <div class="grid2">
+      <div class="card green">
+        <h3>Ce que nous fournissons</h3>
+        <ul class="ticks" style="margin-top:2mm;">
+          <li>Le module assemblé, prêt à produire</li>
+          <li>La livraison et l'installation</li>
+          <li>La formation du personnel sur site</li>
+          <li>Le kit de démarrage : semences et nutrition</li>
+          <li>L'accompagnement des trois premiers cycles</li>
+          <li>Le protocole d'entretien</li>
+          <li>Le support agronomique</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Ce que vous fournissez</h3>
+        <ul class="ticks" style="margin-top:2mm;">
+          <li>0,7 m² au sol, hauteur sous plafond ≥ 2,3 m</li>
+          <li>Une prise 220 V</li>
+          <li>Un accès à l'eau</li>
+          <li>Un local à environ 20 °C</li>
+          <li>Un espace propre pour le conditionnement</li>
+          <li>Votre point de vente</li>
+        </ul>
+      </div>
+    </div>
+
+    <div style="margin-top:5mm;">
+      <div class="eyebrow">Montée en capacité</div>
+      <p style="margin-top:2mm;">Les modules s'additionnent linéairement : deux unités représentent 1,4 m² au sol et un volume doublé. Les charges augmentent proportionnellement, le temps de travail moins que le double : un seul déplacement, un seul lot de conditionnement.</p>
+      <div class="note" style="margin-top:3mm;">
+        <strong>Nous recommandons d'installer les deux, mais de les démarrer l'un après l'autre.</strong> Le second lorsque le premier atteint environ 70 % d'écoulement. La capacité double immédiatement, alors que la demande sur le point de vente se construit progressivement : vous évitez ainsi de récolter des invendus au lieu d'un second chiffre d'affaires. Le second module gagne à être configuré en micro-pousses — même chiffre d'affaires pour nettement moins d'heures.
+      </div>
+    </div>
+
+    <div class="foot"><span>Fitotech S.à r.l. · fitotech.lu</span><span>FT-7 · Dossier</span><span>5</span></div>
+  </div>
+</div>
+
+<!-- ══════════ 6 · SYNTHÈSE + CONTACT ══════════ -->
+<div class="page dark">
+  <div class="pad">
+    <div class="runhead" style="border-bottom-color:rgba(255,255,255,0.15);"><div class="logo" style="color:#fff;">FITO<span>TECH</span></div><div class="sec">05 · Prochaine étape</div></div>
+
+    <div class="eyebrow">Ce que vous achetez</div>
+    <h2 style="color:#fff;">Pas un équipement —<br>un rayon à part entière.</h2>
+
+    <div class="grid3" style="margin-bottom:6mm;">
+      <div class="card dark" style="background:rgba(255,255,255,0.06);"><h3>Une fraîcheur visible</h3><p>Coupé le jour de la vente, et non livré une semaine plus tôt. L'écart d'arôme et de tenue se remarque immédiatement.</p></div>
+      <div class="card dark" style="background:rgba(255,255,255,0.06);"><h3>Zéro invendu</h3><p>On ne récolte que ce qui part le jour même. Jusqu'à la vente, le produit reste une plante vivante.</p></div>
+      <div class="card dark" style="background:rgba(255,255,255,0.06);"><h3>Toute l'année au même niveau</h3><p>Le volume ne dépend ni de la saison ni de la météo. Le rayon ne se vide pas en janvier.</p></div>
+      <div class="card dark" style="background:rgba(255,255,255,0.06);"><h3>Un produit sans équivalent</h3><p>Micro-pousses et basilic vivant — une catégorie que la plupart des points de vente alentour n'ont tout simplement pas.</p></div>
+      <div class="card dark" style="background:rgba(255,255,255,0.06);"><h3>Un seuil clair</h3><p>9 % de la capacité suffisent à couvrir les charges courantes. Le reste est du résultat.</p></div>
+      <div class="card dark" style="background:rgba(255,255,255,0.06);"><h3>Un test sans risque</h3><p>0,7 m² et une prise standard. Si la catégorie prend, les modules s'ajoutent linéairement.</p></div>
+    </div>
+
+    <div class="photo" style="height:40mm;margin-bottom:6mm;"><img src="ph-corridor.jpg" alt="Site de production Fitotech"></div>
+
+    <div style="background:linear-gradient(135deg,rgba(5,150,105,0.25),rgba(52,211,153,0.12));border:0.3mm solid rgba(52,211,153,0.35);border-radius:4mm;padding:7mm;">
+      <h3 style="font-size:15pt;color:#fff;margin-bottom:3mm;">Reste à caler la configuration et le calendrier.</h3>
+      <p style="margin-bottom:5mm;">Nous arrêtons les cultures et le format de conditionnement, fixons la date de livraison et d'installation, et réalisons le premier semis ensemble. Deux à quatre semaines pour la livraison et la mise en service, puis sept jours jusqu'à la première récolte de micro-pousses.</p>
+      <div>
+        <div style="font-size:11pt;font-weight:800;color:#fff;">fitotech.lu</div>
+        <div style="font-size:9pt;color:#cbd5e1;margin-top:1.5mm;line-height:1.6;">
+          <strong style="color:#fff;">+352 691 192 129</strong> · i@fitotech.lu<br>
+          24, rue Principale · L-7465 Nommern · Luxembourg
+        </div>
+      </div>
+    </div>
+
+    <p style="font-size:7.4pt;color:#64748b;margin-top:5mm;line-height:1.5;">Les volumes de production indiqués sont mesurés sur nos propres installations. Les projections financières sont des estimations fondées sur les hypothèses explicitées en page 4 et ne constituent pas une garantie de résultat. Confidentiel — nous signons un NDA sur demande.</p>
+
+    <div class="foot" style="border-top-color:rgba(255,255,255,0.15);"><span style="color:#64748b;">Fitotech S.à r.l. · Luxembourg</span><span style="color:#64748b;">FT-7 · Dossier</span><span style="color:#64748b;">6</span></div>
+  </div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,384 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { t, type Lang } from '../i18n/translations';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const tr = t(lang);
+
+const UPDATED = '2026-09-21';
+
+type Block = { h: string; p?: string[]; ul?: string[] };
+type Doc = { meta: { title: string; description: string }; title: string; intro: string; updated: string; blocks: Block[] };
+
+const docs: Record<string, Doc> = {
+  en: {
+    meta: { title: 'Privacy Policy — Fitotech', description: 'How Fitotech collects, uses and protects personal data on fitotech.lu.' },
+    title: 'Privacy Policy',
+    intro: 'This policy explains what personal data we collect on fitotech.lu, why we collect it, and what you can do about it. We have kept it short and specific — it describes what this website actually does, not a generic template.',
+    updated: 'Last updated',
+    blocks: [
+      {
+        h: '1. Who is responsible',
+        p: [
+          `Fitotech, ${tr.contacts.address}, Luxembourg, is the data controller for this website.`,
+          `Questions about your data: <a href="mailto:${tr.contacts.email}">${tr.contacts.email}</a> · <a href="tel:${tr.contacts.phone.replace(/[^+\d]/g, '')}">${tr.contacts.phone}</a>`,
+        ],
+      },
+      {
+        h: '2. What we collect',
+        p: ['<strong>When you submit a form</strong> (demo request, callback, custom offer, order, contact or partner application), we receive only what you type:'],
+        ul: [
+          'Your name',
+          'Your email address',
+            'Your phone number, if you provide one',
+          'Your hotel or restaurant name, if you provide one',
+          'Any message you write',
+          'The page you submitted from and the site language, so we can reply appropriately',
+        ],
+      },
+      {
+        h: '',
+        p: ['<strong>Automatically</strong>, our server keeps standard technical logs (IP address, browser type, time of request). Your IP address is also used briefly in memory to rate-limit form submissions and block spam. <strong>If — and only if — you accept cookies</strong>, Google Analytics and Google Ads also set cookies and measure how the site is used.'],
+      },
+      {
+        h: '3. Why we use it, and on what legal basis',
+        ul: [
+          '<strong>To answer you and to run the demo, quote or order you asked for</strong> — legal basis: steps taken at your request prior to a contract, and our legitimate interest in responding to business enquiries (GDPR Art. 6(1)(b) and 6(1)(f)).',
+          '<strong>To keep the site secure and working</strong> (server logs, spam rate-limiting) — legitimate interest (Art. 6(1)(f)).',
+          '<strong>To measure site usage and advertising performance</strong> (Google Analytics, Google Ads) — <strong>only with your consent</strong> (Art. 6(1)(a)). You can decline, and everything on the site still works.',
+        ],
+      },
+      {
+        h: '4. Cookies and measurement',
+        p: [
+          'We do not set analytics or advertising cookies until you press “Accept” on the banner. Before that, Google’s tags run in a restricted mode (Google Consent Mode v2) in which no cookies are stored and no identifiers are sent.',
+          'If you accept, we use <strong>Google Analytics 4</strong> to understand which pages are read and which are not, and <strong>Google Ads</strong> conversion measurement to see which advertisements lead to enquiries. We do not sell your data and we do not build advertising profiles about you ourselves.',
+          'You can change your mind at any time by clearing this site’s data in your browser; the banner will appear again on your next visit.',
+        ],
+      },
+      {
+        h: '5. Who else sees your data',
+        p: ['We keep the number of third parties deliberately small. Your data may be processed by:'],
+        ul: [
+          '<strong>Our email delivery provider</strong>, to deliver your form submission to our inbox.',
+          '<strong>Our own CRM</strong>, hosted on our own infrastructure, where enquiries are recorded so nothing is lost.',
+          '<strong>Our hosting provider</strong>, which operates the servers this site runs on.',
+          '<strong>Google Ireland Limited</strong>, for Analytics and Ads — only if you accepted cookies.',
+        ],
+      },
+      {
+        h: '',
+        p: ['Where a provider processes data outside the EU/EEA, that transfer relies on the European Commission’s Standard Contractual Clauses or an adequacy decision. We never sell personal data, and we do not share it for anyone else’s marketing.'],
+      },
+      {
+        h: '6. How long we keep it',
+        ul: [
+          '<strong>Enquiries and customer records:</strong> for as long as we are in contact with you about the M60, and afterwards for as long as commercial and tax law requires us to keep them.',
+          '<strong>Analytics data:</strong> no longer than 14 months.',
+          '<strong>Server logs:</strong> a short technical retention period, then deleted.',
+        ],
+      },
+      {
+        h: '7. Your rights',
+        p: ['Under the GDPR you may ask us to give you a copy of your data, correct it, delete it, restrict or object to how we use it, or send it to another provider. Where we rely on your consent, you may withdraw it at any time — that does not affect what happened before.'],
+      },
+      {
+        h: '',
+        p: [`Write to <a href="mailto:${tr.contacts.email}">${tr.contacts.email}</a> and we will respond within one month. If you are not satisfied, you may complain to the Luxembourg supervisory authority, the <strong>Commission nationale pour la protection des données (CNPD)</strong>, 15 boulevard du Jazz, L-4370 Belvaux — <a href="https://cnpd.public.lu" target="_blank" rel="noopener">cnpd.public.lu</a>.`],
+      },
+      {
+        h: '8. Changes to this policy',
+        p: ['If we change how we handle data, we will update this page and the date below. Material changes affecting you will be communicated directly where we have your contact details.'],
+      },
+    ],
+  },
+
+  de: {
+    meta: { title: 'Datenschutzerklärung — Fitotech', description: 'Wie Fitotech personenbezogene Daten auf fitotech.lu erhebt, nutzt und schützt.' },
+    title: 'Datenschutzerklärung',
+    intro: 'Diese Erklärung beschreibt, welche personenbezogenen Daten wir auf fitotech.lu erheben, warum wir das tun und welche Rechte Sie haben. Sie ist bewusst kurz und konkret — sie beschreibt, was diese Website tatsächlich tut, keine Standardvorlage.',
+    updated: 'Zuletzt aktualisiert',
+    blocks: [
+      {
+        h: '1. Verantwortlicher',
+        p: [
+          `Fitotech, ${tr.contacts.address}, Luxemburg, ist verantwortlich für diese Website.`,
+          `Fragen zu Ihren Daten: <a href="mailto:${tr.contacts.email}">${tr.contacts.email}</a> · <a href="tel:${tr.contacts.phone.replace(/[^+\d]/g, '')}">${tr.contacts.phone}</a>`,
+        ],
+      },
+      {
+        h: '2. Welche Daten wir erheben',
+        p: ['<strong>Wenn Sie ein Formular absenden</strong> (Testgerät, Rückruf, Angebot, Bestellung, Kontakt oder Partneranfrage), erhalten wir nur das, was Sie eingeben:'],
+        ul: [
+          'Ihren Namen',
+          'Ihre E-Mail-Adresse',
+          'Ihre Telefonnummer, sofern angegeben',
+          'Den Namen Ihres Hotels oder Restaurants, sofern angegeben',
+          'Ihre Nachricht',
+          'Die Seite, von der Sie gesendet haben, und die Sprache der Website, damit wir passend antworten können',
+        ],
+      },
+      {
+        h: '',
+        p: ['<strong>Automatisch</strong> speichert unser Server technische Protokolle (IP-Adresse, Browsertyp, Zeitpunkt der Anfrage). Ihre IP-Adresse wird zudem kurzzeitig im Arbeitsspeicher verwendet, um Formularmissbrauch zu begrenzen. <strong>Nur wenn Sie Cookies akzeptieren</strong>, setzen Google Analytics und Google Ads zusätzlich Cookies und messen die Nutzung der Website.'],
+      },
+      {
+        h: '3. Zweck und Rechtsgrundlage',
+        ul: [
+          '<strong>Um Ihnen zu antworten und den angefragten Test, das Angebot oder die Bestellung abzuwickeln</strong> — Rechtsgrundlage: vorvertragliche Maßnahmen auf Ihre Anfrage sowie unser berechtigtes Interesse an der Beantwortung geschäftlicher Anfragen (Art. 6 Abs. 1 lit. b und f DSGVO).',
+          '<strong>Um die Website sicher und funktionsfähig zu halten</strong> (Serverprotokolle, Spam-Begrenzung) — berechtigtes Interesse (Art. 6 Abs. 1 lit. f DSGVO).',
+          '<strong>Um Nutzung und Werbewirkung zu messen</strong> (Google Analytics, Google Ads) — <strong>ausschließlich mit Ihrer Einwilligung</strong> (Art. 6 Abs. 1 lit. a DSGVO). Sie können ablehnen; die Website funktioniert vollständig weiter.',
+        ],
+      },
+      {
+        h: '4. Cookies und Messung',
+        p: [
+          'Vor Ihrer Zustimmung setzen wir keine Analyse- oder Werbe-Cookies. Bis dahin laufen die Google-Tags in einem eingeschränkten Modus (Google Consent Mode v2), in dem keine Cookies gespeichert und keine Kennungen übertragen werden.',
+          'Mit Ihrer Zustimmung nutzen wir <strong>Google Analytics 4</strong>, um zu verstehen, welche Seiten gelesen werden, und die <strong>Google-Ads</strong>-Conversion-Messung, um zu sehen, welche Anzeigen zu Anfragen führen. Wir verkaufen Ihre Daten nicht und erstellen selbst keine Werbeprofile.',
+          'Sie können Ihre Entscheidung jederzeit ändern, indem Sie die Websitedaten in Ihrem Browser löschen — beim nächsten Besuch erscheint der Banner erneut.',
+        ],
+      },
+      {
+        h: '5. Wer Ihre Daten noch sieht',
+        p: ['Wir halten die Zahl der Dritten bewusst klein. Ihre Daten können verarbeitet werden von:'],
+        ul: [
+          '<strong>Unserem E-Mail-Dienstleister</strong>, der Ihre Formularanfrage in unser Postfach zustellt.',
+          '<strong>Unserem eigenen CRM</strong> auf eigener Infrastruktur, in dem Anfragen festgehalten werden.',
+          '<strong>Unserem Hosting-Anbieter</strong>, der die Server dieser Website betreibt.',
+          '<strong>Google Ireland Limited</strong>, für Analytics und Ads — nur bei erteilter Einwilligung.',
+        ],
+      },
+      {
+        h: '',
+        p: ['Soweit ein Dienstleister Daten außerhalb der EU/des EWR verarbeitet, stützt sich die Übermittlung auf die Standardvertragsklauseln der EU-Kommission oder einen Angemessenheitsbeschluss. Wir verkaufen keine personenbezogenen Daten und geben sie nicht für fremde Werbezwecke weiter.'],
+      },
+      {
+        h: '6. Speicherdauer',
+        ul: [
+          '<strong>Anfragen und Kundendaten:</strong> solange wir mit Ihnen zum M60 in Kontakt stehen, danach solange handels- und steuerrechtliche Pflichten es verlangen.',
+          '<strong>Analysedaten:</strong> höchstens 14 Monate.',
+          '<strong>Serverprotokolle:</strong> kurze technische Aufbewahrung, danach Löschung.',
+        ],
+      },
+      {
+        h: '7. Ihre Rechte',
+        p: ['Nach der DSGVO können Sie Auskunft, Berichtigung, Löschung, Einschränkung, Widerspruch und Datenübertragbarkeit verlangen. Eine erteilte Einwilligung können Sie jederzeit mit Wirkung für die Zukunft widerrufen.'],
+      },
+      {
+        h: '',
+        p: [`Schreiben Sie an <a href="mailto:${tr.contacts.email}">${tr.contacts.email}</a>; wir antworten innerhalb eines Monats. Sind Sie nicht zufrieden, können Sie sich bei der luxemburgischen Aufsichtsbehörde beschweren: <strong>Commission nationale pour la protection des données (CNPD)</strong>, 15 boulevard du Jazz, L-4370 Belvaux — <a href="https://cnpd.public.lu" target="_blank" rel="noopener">cnpd.public.lu</a>.`],
+      },
+      {
+        h: '8. Änderungen',
+        p: ['Ändern wir den Umgang mit Daten, aktualisieren wir diese Seite und das untenstehende Datum. Wesentliche Änderungen teilen wir Ihnen direkt mit, sofern uns Ihre Kontaktdaten vorliegen.'],
+      },
+    ],
+  },
+
+  fr: {
+    meta: { title: 'Politique de confidentialité — Fitotech', description: 'Comment Fitotech collecte, utilise et protège les données personnelles sur fitotech.lu.' },
+    title: 'Politique de confidentialité',
+    intro: 'Cette politique explique quelles données personnelles nous collectons sur fitotech.lu, pourquoi, et ce que vous pouvez faire. Elle est volontairement courte et concrète : elle décrit ce que ce site fait réellement, et non un modèle générique.',
+    updated: 'Dernière mise à jour',
+    blocks: [
+      {
+        h: '1. Responsable du traitement',
+        p: [
+          `Fitotech, ${tr.contacts.address}, Luxembourg, est responsable du traitement pour ce site.`,
+          `Questions sur vos données : <a href="mailto:${tr.contacts.email}">${tr.contacts.email}</a> · <a href="tel:${tr.contacts.phone.replace(/[^+\d]/g, '')}">${tr.contacts.phone}</a>`,
+        ],
+      },
+      {
+        h: '2. Ce que nous collectons',
+        p: ['<strong>Lorsque vous envoyez un formulaire</strong> (démo, rappel, offre sur mesure, commande, contact ou candidature partenaire), nous recevons uniquement ce que vous saisissez :'],
+        ul: [
+          'Votre nom',
+          'Votre adresse e-mail',
+          'Votre numéro de téléphone, si vous le communiquez',
+          'Le nom de votre hôtel ou restaurant, si vous le communiquez',
+          'Le message que vous rédigez',
+          'La page depuis laquelle vous avez écrit et la langue du site, afin de vous répondre correctement',
+        ],
+      },
+      {
+        h: '',
+        p: ['<strong>Automatiquement</strong>, notre serveur conserve des journaux techniques (adresse IP, type de navigateur, horodatage). Votre adresse IP est aussi utilisée brièvement en mémoire pour limiter les envois abusifs de formulaires. <strong>Uniquement si vous acceptez les cookies</strong>, Google Analytics et Google Ads déposent des cookies et mesurent l’usage du site.'],
+      },
+      {
+        h: '3. Finalités et bases légales',
+        ul: [
+          '<strong>Pour vous répondre et traiter la démo, le devis ou la commande demandés</strong> — base légale : mesures précontractuelles prises à votre demande et intérêt légitime à répondre aux demandes professionnelles (art. 6(1)(b) et 6(1)(f) RGPD).',
+          '<strong>Pour assurer la sécurité et le fonctionnement du site</strong> (journaux serveur, limitation anti-spam) — intérêt légitime (art. 6(1)(f)).',
+          '<strong>Pour mesurer l’audience et la performance publicitaire</strong> (Google Analytics, Google Ads) — <strong>uniquement avec votre consentement</strong> (art. 6(1)(a)). Vous pouvez refuser : le site reste entièrement fonctionnel.',
+        ],
+      },
+      {
+        h: '4. Cookies et mesure',
+        p: [
+          'Aucun cookie de mesure ou de publicité n’est déposé avant que vous n’acceptiez via la bannière. Auparavant, les balises Google fonctionnent en mode restreint (Google Consent Mode v2) : aucun cookie stocké, aucun identifiant transmis.',
+          'Si vous acceptez, nous utilisons <strong>Google Analytics 4</strong> pour comprendre quelles pages sont lues et la mesure de conversion <strong>Google Ads</strong> pour savoir quelles annonces génèrent des demandes. Nous ne vendons pas vos données et ne constituons pas nous-mêmes de profils publicitaires.',
+          'Vous pouvez revenir sur votre choix à tout moment en effaçant les données du site dans votre navigateur : la bannière réapparaîtra à votre prochaine visite.',
+        ],
+      },
+      {
+        h: '5. Qui d’autre voit vos données',
+        p: ['Nous limitons délibérément le nombre de tiers. Vos données peuvent être traitées par :'],
+        ul: [
+          '<strong>Notre prestataire d’envoi d’e-mails</strong>, pour acheminer votre demande vers notre boîte.',
+          '<strong>Notre propre CRM</strong>, hébergé sur notre infrastructure, où les demandes sont enregistrées.',
+          '<strong>Notre hébergeur</strong>, qui exploite les serveurs de ce site.',
+          '<strong>Google Ireland Limited</strong>, pour Analytics et Ads — uniquement si vous avez accepté.',
+        ],
+      },
+      {
+        h: '',
+        p: ['Lorsqu’un prestataire traite des données hors UE/EEE, le transfert repose sur les clauses contractuelles types de la Commission européenne ou sur une décision d’adéquation. Nous ne vendons jamais de données personnelles et ne les partageons pas à des fins de marketing tiers.'],
+      },
+      {
+        h: '6. Durées de conservation',
+        ul: [
+          '<strong>Demandes et dossiers clients :</strong> tant que nous échangeons avec vous au sujet du M60, puis aussi longtemps que les obligations commerciales et fiscales l’exigent.',
+          '<strong>Données de mesure :</strong> 14 mois au maximum.',
+          '<strong>Journaux serveur :</strong> conservation technique courte, puis suppression.',
+        ],
+      },
+      {
+        h: '7. Vos droits',
+        p: ['Le RGPD vous permet de demander l’accès, la rectification, l’effacement, la limitation, l’opposition et la portabilité de vos données. Lorsque nous nous appuyons sur votre consentement, vous pouvez le retirer à tout moment, sans effet rétroactif.'],
+      },
+      {
+        h: '',
+        p: [`Écrivez à <a href="mailto:${tr.contacts.email}">${tr.contacts.email}</a> : nous répondons sous un mois. En cas de désaccord, vous pouvez saisir l’autorité de contrôle luxembourgeoise, la <strong>Commission nationale pour la protection des données (CNPD)</strong>, 15 boulevard du Jazz, L-4370 Belvaux — <a href="https://cnpd.public.lu" target="_blank" rel="noopener">cnpd.public.lu</a>.`],
+      },
+      {
+        h: '8. Modifications',
+        p: ['Si nous changeons notre manière de traiter les données, nous mettrons à jour cette page et la date ci-dessous. Les changements importants vous seront communiqués directement si nous disposons de vos coordonnées.'],
+      },
+    ],
+  },
+
+  nl: {
+    meta: { title: 'Privacybeleid — Fitotech', description: 'Hoe Fitotech persoonsgegevens verzamelt, gebruikt en beschermt op fitotech.lu.' },
+    title: 'Privacybeleid',
+    intro: 'Dit beleid legt uit welke persoonsgegevens wij op fitotech.lu verzamelen, waarom, en wat u daaraan kunt doen. Het is bewust kort en concreet — het beschrijft wat deze website werkelijk doet, geen standaardsjabloon.',
+    updated: 'Laatst bijgewerkt',
+    blocks: [
+      {
+        h: '1. Wie verantwoordelijk is',
+        p: [
+          `Fitotech, ${tr.contacts.address}, Luxemburg, is de verwerkingsverantwoordelijke voor deze website.`,
+          `Vragen over uw gegevens: <a href="mailto:${tr.contacts.email}">${tr.contacts.email}</a> · <a href="tel:${tr.contacts.phone.replace(/[^+\d]/g, '')}">${tr.contacts.phone}</a>`,
+        ],
+      },
+      {
+        h: '2. Wat wij verzamelen',
+        p: ['<strong>Wanneer u een formulier verstuurt</strong> (demo, terugbelverzoek, offerte, bestelling, contact of partneraanvraag) ontvangen wij alleen wat u zelf invult:'],
+        ul: [
+          'Uw naam',
+          'Uw e-mailadres',
+          'Uw telefoonnummer, als u dat opgeeft',
+          'De naam van uw hotel of restaurant, als u die opgeeft',
+          'Het bericht dat u schrijft',
+          'De pagina vanwaar u verstuurde en de taal van de site, zodat wij passend kunnen antwoorden',
+        ],
+      },
+      {
+        h: '',
+        p: ['<strong>Automatisch</strong> bewaart onze server technische logboeken (IP-adres, browsertype, tijdstip van het verzoek). Uw IP-adres wordt daarnaast kort in het geheugen gebruikt om misbruik van formulieren te beperken. <strong>Alleen als u cookies accepteert</strong>, plaatsen Google Analytics en Google Ads cookies en meten zij het gebruik van de site.'],
+      },
+      {
+        h: '3. Waarom wij het gebruiken en op welke grondslag',
+        ul: [
+          '<strong>Om u te antwoorden en de gevraagde demo, offerte of bestelling af te handelen</strong> — grondslag: maatregelen op uw verzoek vóór een overeenkomst en ons gerechtvaardigd belang om zakelijke vragen te beantwoorden (art. 6(1)(b) en 6(1)(f) AVG).',
+          '<strong>Om de site veilig en werkend te houden</strong> (serverlogboeken, spambeperking) — gerechtvaardigd belang (art. 6(1)(f)).',
+          '<strong>Om gebruik en advertentieprestaties te meten</strong> (Google Analytics, Google Ads) — <strong>uitsluitend met uw toestemming</strong> (art. 6(1)(a)). U mag weigeren; de site blijft volledig werken.',
+        ],
+      },
+      {
+        h: '4. Cookies en meting',
+        p: [
+          'Wij plaatsen geen analyse- of advertentiecookies voordat u op de banner op “Accepteren” klikt. Daarvóór draaien de Google-tags in een beperkte modus (Google Consent Mode v2) waarin geen cookies worden opgeslagen en geen identificatoren worden verzonden.',
+          'Als u accepteert, gebruiken wij <strong>Google Analytics 4</strong> om te begrijpen welke pagina’s gelezen worden, en conversiemeting van <strong>Google Ads</strong> om te zien welke advertenties tot aanvragen leiden. Wij verkopen uw gegevens niet en bouwen zelf geen advertentieprofielen op.',
+          'U kunt uw keuze altijd herzien door de sitegegevens in uw browser te wissen; bij uw volgende bezoek verschijnt de banner opnieuw.',
+        ],
+      },
+      {
+        h: '5. Wie uw gegevens nog meer ziet',
+        p: ['Wij houden het aantal derde partijen bewust klein. Uw gegevens kunnen worden verwerkt door:'],
+        ul: [
+          '<strong>Onze e-mailbezorgdienst</strong>, om uw aanvraag in onze mailbox af te leveren.',
+          '<strong>Ons eigen CRM</strong>, op onze eigen infrastructuur, waar aanvragen worden vastgelegd.',
+          '<strong>Onze hostingpartij</strong>, die de servers van deze site beheert.',
+          '<strong>Google Ireland Limited</strong>, voor Analytics en Ads — alleen als u heeft geaccepteerd.',
+        ],
+      },
+      {
+        h: '',
+        p: ['Waar een dienstverlener gegevens buiten de EU/EER verwerkt, berust die doorgifte op de modelcontractbepalingen van de Europese Commissie of op een adequaatheidsbesluit. Wij verkopen nooit persoonsgegevens en delen ze niet voor marketing van anderen.'],
+      },
+      {
+        h: '6. Hoe lang wij het bewaren',
+        ul: [
+          '<strong>Aanvragen en klantdossiers:</strong> zolang wij met u in contact zijn over de M60, en daarna zolang handels- en belastingwetgeving dat vereist.',
+          '<strong>Analysegegevens:</strong> maximaal 14 maanden.',
+          '<strong>Serverlogboeken:</strong> een korte technische bewaartermijn, daarna verwijderd.',
+        ],
+      },
+      {
+        h: '7. Uw rechten',
+        p: ['Op grond van de AVG kunt u ons vragen om inzage, rectificatie, verwijdering, beperking, bezwaar en overdraagbaarheid van uw gegevens. Waar wij ons op uw toestemming baseren, kunt u die op elk moment intrekken; dat heeft geen terugwerkende kracht.'],
+      },
+      {
+        h: '',
+        p: [`Schrijf naar <a href="mailto:${tr.contacts.email}">${tr.contacts.email}</a>; wij reageren binnen een maand. Bent u niet tevreden, dan kunt u een klacht indienen bij de Luxemburgse toezichthouder, de <strong>Commission nationale pour la protection des données (CNPD)</strong>, 15 boulevard du Jazz, L-4370 Belvaux — <a href="https://cnpd.public.lu" target="_blank" rel="noopener">cnpd.public.lu</a>.`],
+      },
+      {
+        h: '8. Wijzigingen',
+        p: ['Wijzigen wij onze omgang met gegevens, dan werken wij deze pagina en de datum hieronder bij. Belangrijke wijzigingen melden wij rechtstreeks, voor zover wij uw contactgegevens hebben.'],
+      },
+    ],
+  },
+};
+
+const d = docs[lang] ?? docs.en;
+---
+
+<Layout title={d.meta.title} lang={lang} description={d.meta.description}>
+  <section class="pt-36 pb-24 bg-white">
+    <div class="max-w-3xl mx-auto px-6 lg:px-12">
+      <h1 class="font-display text-4xl md:text-5xl font-bold tracking-tight mb-6">{d.title}</h1>
+      <p class="text-lg text-gray-500 leading-relaxed mb-4">{d.intro}</p>
+      <p class="text-sm text-gray-400 mb-14">{d.updated}: {UPDATED}</p>
+
+      <div class="space-y-8">
+        {d.blocks.map((b) => (
+          <div>
+            {b.h && <h2 class="font-display text-xl font-bold mb-3 mt-10">{b.h}</h2>}
+            {b.p?.map((para) => (
+              <p class="text-gray-600 leading-relaxed mb-4" set:html={para} />
+            ))}
+            {b.ul && (
+              <ul class="space-y-3 mb-4">
+                {b.ul.map((li) => (
+                  <li class="flex items-start gap-3">
+                    <span class="w-1.5 h-1.5 rounded-full bg-brand-500 mt-2.5 shrink-0"></span>
+                    <span class="text-gray-600 leading-relaxed" set:html={li} />
+                  </li>
+                ))}
+              </ul>
+            )}
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  :global(.prose-link), a[href^="mailto"], a[href^="tel"], a[href^="https://cnpd"] {
+    color: #3f9f39;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+</style>

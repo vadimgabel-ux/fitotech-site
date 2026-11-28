@@ -1,0 +1,382 @@
+---
+import { t, languages, type Lang } from '../i18n/translations';
+import { SHOP_STRINGS } from '../lib/shop-catalog';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const tr = t(lang);
+const prefix = lang === 'en' ? '' : `/${lang}`;
+
+const navItems = [
+  { label: tr.nav.products, href: '#', children: [
+    { label: tr.nav.ft100, href: `${prefix}/ft100` },
+    { label: tr.nav.ft7, href: `${prefix}/ft7` },
+    { label: tr.nav.m60, href: `${prefix}/m60` },
+    { label: tr.nav.leafyGreens, href: `${prefix}/products` },
+    { label: tr.nav.microgreens, href: `${prefix}/microgreens` },
+  ]},
+  { label: tr.nav.innovation, href: `${prefix}/innovation` },
+  { label: tr.nav.technology, href: `${prefix}/technologies` },
+  { label: tr.nav.history, href: `${prefix}/history` },
+  { label: tr.nav.contacts, href: `${prefix}/contacts` },
+  { label: SHOP_STRINGS[lang].navLabel, href: `${prefix}/shop`, highlight: true },
+];
+---
+
+<header id="header" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300">
+  <div class="max-w-7xl mx-auto px-6 lg:px-12">
+    <nav class="flex items-center justify-between h-20">
+      <!-- Logo -->
+      <a href={`${prefix}/`} class="relative z-50 flex items-center gap-3 group">
+        <img src="/images/logo.svg" alt="Fitotech" class="w-10 h-10 object-contain" />
+        <span class="font-display font-bold text-xl tracking-tight">Fitotech</span>
+      </a>
+
+      <!-- Desktop Nav -->
+      <div class="hidden lg:flex items-center gap-1">
+        {navItems.map((item) => (
+          item.children ? (
+            <div class="relative group">
+              <button class="px-4 py-2 text-sm font-medium text-gray-700 hover:text-brand-600 transition-colors rounded-lg hover:bg-brand-50/50 flex items-center gap-1">
+                {item.label}
+                <svg class="w-4 h-4 opacity-50 group-hover:opacity-100 transition-all group-hover:rotate-180" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" /></svg>
+              </button>
+              <div class="absolute top-full left-0 pt-2 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200">
+                <div class="glass rounded-2xl p-2 min-w-[200px]">
+                  {item.children.map((child) => (
+                    <a href={child.href} class="block px-4 py-2.5 text-sm text-gray-700 hover:text-brand-600 hover:bg-brand-50/50 rounded-xl transition-colors">
+                      {child.label}
+                    </a>
+                  ))}
+                </div>
+              </div>
+            </div>
+          ) : item.highlight ? (
+            <a href={item.href} class="ml-1 px-4 py-2 text-sm font-semibold rounded-full bg-brand-500/10 text-brand-700 hover:bg-brand-500/20 hover:text-brand-800 transition-colors border border-brand-500/20">
+              {item.label}
+            </a>
+          ) : (
+            <a href={item.href} class="px-4 py-2 text-sm font-medium text-gray-700 hover:text-brand-600 transition-colors rounded-lg hover:bg-brand-50/50">
+              {item.label}
+            </a>
+          )
+        ))}
+      </div>
+
+      <!-- Right Side -->
+      <div class="hidden lg:flex items-center gap-3">
+        <!-- Language Switcher -->
+        <div class="lang-pills flex items-center gap-1 bg-gray-100/80 rounded-full p-1 transition-colors">
+          {Object.entries(languages).map(([code, label]) => {
+            const currentPath = Astro.url.pathname;
+            const pathWithoutLang = currentPath.replace(/^\/(en|de|fr)/, '') || '/';
+            const newPath = code === 'en' ? pathWithoutLang : `/${code}${pathWithoutLang}`;
+            const isActive = code === lang;
+            return (
+              <a
+                href={newPath}
+                class:list={[
+                  'px-3 py-1 text-xs font-medium rounded-full transition-all',
+                  isActive ? 'active bg-white text-brand-600 shadow-sm' : 'text-gray-500 hover:text-gray-700',
+                ]}
+              >
+                {label}
+              </a>
+            );
+          })}
+        </div>
+
+        <!-- CTA -->
+        <button
+          id="order-btn"
+          class="px-5 py-2.5 bg-gradient-to-r from-brand-600 to-emerald-500 text-white text-sm font-semibold rounded-full shadow-lg shadow-brand-500/25 hover:shadow-brand-500/40 hover:scale-105 transition-all"
+        >
+          {tr.hero.cta}
+        </button>
+      </div>
+
+      <!-- Mobile Toggle -->
+      <button id="mobile-toggle" class="lg:hidden relative z-50 w-10 h-10 flex items-center justify-center" aria-label="Menu">
+        <div id="hamburger" class="space-y-1.5">
+          <span class="block w-6 h-0.5 bg-gray-700 transition-all duration-300"></span>
+          <span class="block w-6 h-0.5 bg-gray-700 transition-all duration-300"></span>
+          <span class="block w-4 h-0.5 bg-gray-700 transition-all duration-300"></span>
+        </div>
+      </button>
+    </nav>
+  </div>
+</header>
+
+<!-- Mobile Menu (separate from header, hidden by default) -->
+<div id="mobile-menu" class="fixed inset-0 bg-white/95 backdrop-blur-xl z-40 hidden">
+  <div class="flex flex-col items-center justify-center h-full gap-6 text-center">
+    {navItems.map((item) => (
+      item.children ? (
+        <div class="space-y-3">
+          <span class="text-sm font-medium text-gray-400 uppercase tracking-wider">{item.label}</span>
+          {item.children.map((child) => (
+            <a href={child.href} class="block text-2xl font-display font-semibold text-gray-800 hover:text-brand-600 transition-colors">
+              {child.label}
+            </a>
+          ))}
+        </div>
+      ) : (
+        <a href={item.href} class="text-2xl font-display font-semibold text-gray-800 hover:text-brand-600 transition-colors">
+          {item.label}
+        </a>
+      )
+    ))}
+    <div class="flex gap-3 mt-6">
+      {Object.entries(languages).map(([code, label]) => (
+        <a
+          href={code === 'en' ? '/' : `/${code}`}
+          class:list={[
+            'px-4 py-2 text-sm font-medium rounded-full transition-all',
+            code === lang ? 'bg-brand-500 text-white' : 'bg-gray-100 text-gray-600',
+          ]}
+        >
+          {label}
+        </a>
+      ))}
+    </div>
+    <button data-order class="mt-4 px-8 py-3 bg-gradient-to-r from-brand-600 to-emerald-500 text-white font-semibold rounded-full">
+      {tr.hero.cta}
+    </button>
+  </div>
+</div>
+
+<!-- Order Modal -->
+<div id="order-modal" class="fixed inset-0 z-[60] hidden">
+  <div class="absolute inset-0 bg-black/40 backdrop-blur-sm" id="modal-overlay"></div>
+  <div class="absolute inset-0 flex items-center justify-center p-6">
+    <div class="glass rounded-3xl p-8 max-w-md w-full relative">
+      <button id="modal-close" class="absolute top-4 right-4 w-8 h-8 flex items-center justify-center rounded-full hover:bg-gray-100 transition-colors">
+        <svg class="w-5 h-5 text-gray-500" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" /></svg>
+      </button>
+      <h3 class="font-display text-2xl font-bold mb-1">{tr.order.title}</h3>
+      <p class="text-gray-500 text-sm mb-2">{tr.order.subtitle}</p>
+      <p id="order-product-line" class="hidden text-brand-600 text-xs font-semibold uppercase tracking-wider mb-4"></p>
+      <form id="order-form" class="space-y-4" novalidate>
+        <input type="text" name="name" placeholder={tr.order.name} required class="w-full px-4 py-3 rounded-xl bg-gray-50 border border-gray-200 focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20 outline-none transition-all text-sm" />
+        <input type="email" name="email" placeholder={tr.order.email} required class="w-full px-4 py-3 rounded-xl bg-gray-50 border border-gray-200 focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20 outline-none transition-all text-sm" />
+        <input type="tel" name="phone" placeholder={tr.order.phone} class="w-full px-4 py-3 rounded-xl bg-gray-50 border border-gray-200 focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20 outline-none transition-all text-sm" />
+        <!-- honeypot -->
+        <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" class="absolute -left-[9999px] -top-[9999px] opacity-0" aria-hidden="true" />
+        <input type="hidden" name="product" value="" />
+        <input type="hidden" name="lang" value={lang} />
+        <button id="order-submit" type="submit" class="w-full py-3 bg-gradient-to-r from-brand-600 to-emerald-500 text-white font-semibold rounded-xl shadow-lg shadow-brand-500/25 hover:shadow-brand-500/40 hover:scale-[1.02] transition-all disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:scale-100 flex items-center justify-center gap-2">
+          <span id="order-submit-label">{tr.order.submit}</span>
+          <svg id="order-submit-spinner" class="hidden animate-spin w-4 h-4" viewBox="0 0 24 24" fill="none">
+            <circle cx="12" cy="12" r="10" stroke="white" stroke-opacity="0.3" stroke-width="3"/>
+            <path d="M12 2a10 10 0 0 1 10 10" stroke="white" stroke-width="3" stroke-linecap="round"/>
+          </svg>
+        </button>
+        <p id="order-error" class="hidden text-center text-sm text-red-600"></p>
+        <p class="text-center text-xs text-gray-400">{tr.order.note}</p>
+      </form>
+      <div id="order-success" class="hidden text-center py-8">
+        <div class="w-16 h-16 rounded-full bg-brand-100 flex items-center justify-center mx-auto mb-4">
+          <svg class="w-8 h-8 text-brand-600" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" /></svg>
+        </div>
+        <p class="text-lg font-medium text-gray-800">{tr.order.success}</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style is:global>
+  /* Auto-adaptive header: when overlapping a dark-hero section, switch to light text */
+  #header.on-dark nav > div a,
+  #header.on-dark nav > div button:not(#order-btn),
+  #header.on-dark nav > div span,
+  #header.on-dark nav > div svg {
+    color: rgba(255, 255, 255, 0.95) !important;
+  }
+  #header.on-dark #hamburger span {
+    background-color: rgba(255, 255, 255, 0.95) !important;
+  }
+  #header.on-dark > div > nav > a span {
+    /* Logo text */
+    color: white !important;
+  }
+  /* Language switcher pills on dark */
+  #header.on-dark .lang-pills {
+    background-color: rgba(255, 255, 255, 0.12);
+  }
+  #header.on-dark .lang-pills a:not(.active) {
+    color: rgba(255, 255, 255, 0.7) !important;
+  }
+  #header.on-dark .lang-pills a.active {
+    background-color: white !important;
+    color: #16a34a !important;
+  }
+</style>
+
+<script>
+  const header = document.getElementById('header');
+
+  // Scroll-past-hero: add white frosted bg once user scrolls
+  function updateScrolled() {
+    if (!header) return;
+    if (window.scrollY > 50) {
+      header.classList.add('bg-white/80', 'backdrop-blur-xl', 'shadow-sm');
+      header.classList.remove('on-dark');
+    } else {
+      header.classList.remove('bg-white/80', 'backdrop-blur-xl', 'shadow-sm');
+      // Re-evaluate dark state when back at top
+      evaluateDark();
+    }
+  }
+
+  // Auto-adaptive: observe [data-header-dark] sections — if any is currently under the header strip, use light text
+  const darkSentinels = Array.from(document.querySelectorAll('[data-header-dark]'));
+  function evaluateDark() {
+    if (!header || window.scrollY > 50) return;
+    const anyActive = darkSentinels.some((el) => {
+      const r = el.getBoundingClientRect();
+      return r.top < 40 && r.bottom > 40;
+    });
+    header.classList.toggle('on-dark', anyActive);
+  }
+
+  if (header) {
+    window.addEventListener('scroll', () => {
+      updateScrolled();
+      evaluateDark();
+    }, { passive: true });
+    window.addEventListener('resize', evaluateDark, { passive: true });
+    // Initial check after load
+    requestAnimationFrame(evaluateDark);
+  }
+
+  // Mobile menu toggle
+  const toggle = document.getElementById('mobile-toggle');
+  const menu = document.getElementById('mobile-menu');
+  let menuOpen = false;
+
+  if (toggle && menu) {
+    toggle.addEventListener('click', () => {
+      menuOpen = !menuOpen;
+      if (menuOpen) {
+        menu.classList.remove('hidden');
+        document.body.style.overflow = 'hidden';
+      } else {
+        menu.classList.add('hidden');
+        document.body.style.overflow = '';
+      }
+    });
+
+    // Close menu on link click
+    menu.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        menu.classList.add('hidden');
+        document.body.style.overflow = '';
+        menuOpen = false;
+      });
+    });
+  }
+
+  // Order modal
+  const orderBtns = document.querySelectorAll('#order-btn, [data-order]');
+  const modal = document.getElementById('order-modal');
+  const overlay = document.getElementById('modal-overlay');
+  const closeBtn = document.getElementById('modal-close');
+  const productLine = document.getElementById('order-product-line');
+  const productInput = document.querySelector<HTMLInputElement>('#order-form input[name="product"]');
+
+  function openModal(e?: Event) {
+    if (!modal) return;
+    // Read product context from button's data-order attribute (e.g. data-order="M60 — Buy")
+    const btn = e?.currentTarget as HTMLElement | undefined;
+    const product = btn?.getAttribute('data-order') || '';
+    if (productInput) productInput.value = product;
+    if (productLine) {
+      if (product && product !== 'true') {
+        productLine.textContent = product;
+        productLine.classList.remove('hidden');
+      } else {
+        productLine.classList.add('hidden');
+      }
+    }
+    modal.classList.remove('hidden');
+    document.body.style.overflow = 'hidden';
+    if (menu && menuOpen) { menu.classList.add('hidden'); menuOpen = false; }
+  }
+  function closeModal() {
+    if (modal) {
+      modal.classList.add('hidden');
+      document.body.style.overflow = '';
+      // Reset form for next open
+      const form = document.getElementById('order-form') as HTMLFormElement | null;
+      const success = document.getElementById('order-success');
+      const error = document.getElementById('order-error');
+      if (form && success) {
+        setTimeout(() => {
+          form.reset();
+          form.classList.remove('hidden');
+          success.classList.add('hidden');
+          if (error) { error.classList.add('hidden'); error.textContent = ''; }
+        }, 300);
+      }
+    }
+  }
+
+  orderBtns.forEach(btn => btn.addEventListener('click', openModal));
+  if (overlay) overlay.addEventListener('click', closeModal);
+  if (closeBtn) closeBtn.addEventListener('click', closeModal);
+
+  // Form submission
+  const form = document.getElementById('order-form') as HTMLFormElement | null;
+  const success = document.getElementById('order-success');
+  const submitBtn = document.getElementById('order-submit') as HTMLButtonElement | null;
+  const submitLabel = document.getElementById('order-submit-label');
+  const submitSpinner = document.getElementById('order-submit-spinner');
+  const errorEl = document.getElementById('order-error');
+
+  function setSubmitting(on: boolean) {
+    if (!submitBtn) return;
+    submitBtn.disabled = on;
+    if (submitLabel) submitLabel.style.opacity = on ? '0.6' : '1';
+    if (submitSpinner) submitSpinner.classList.toggle('hidden', !on);
+  }
+  function showError(msg: string) {
+    if (!errorEl) return;
+    errorEl.textContent = msg;
+    errorEl.classList.remove('hidden');
+  }
+  function clearError() {
+    if (errorEl) { errorEl.classList.add('hidden'); errorEl.textContent = ''; }
+  }
+
+  if (form && success) {
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      clearError();
+      setSubmitting(true);
+      const data = Object.fromEntries(new FormData(form).entries()) as Record<string, string>;
+      data.page = window.location.pathname;
+      try {
+        const res = await fetch('/api/order', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(data),
+        });
+        const json = await res.json().catch(() => ({}));
+        if (!res.ok) {
+          showError(json.error || 'Something went wrong. Please try again.');
+          setSubmitting(false);
+          return;
+        }
+        form.classList.add('hidden');
+        success.classList.remove('hidden');
+        setTimeout(closeModal, 4000);
+      } catch (err) {
+        showError('Network error. Please try again.');
+        setSubmitting(false);
+      }
+    });
+  }
+</script>

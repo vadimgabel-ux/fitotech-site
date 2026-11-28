@@ -1,0 +1,393 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { ft7 as getFt7, type Lang } from '../i18n/translations';
+import PartnersStrip from './PartnersStrip.astro';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const ft = getFt7(lang);
+---
+
+<Layout title={`${ft.title} — ${ft.tagline}`} lang={lang} description={ft.hero.description}>
+
+  <!-- 1. Hero -->
+  <section data-header-dark class="relative min-h-screen flex items-center overflow-hidden">
+    <div class="absolute inset-0">
+      <img src="/images/ft7-hero.webp" alt="" class="w-full h-full object-cover" />
+      <div class="absolute inset-0 bg-gradient-to-r from-gray-950/95 via-gray-950/85 to-gray-950/50"></div>
+    </div>
+
+    <div class="relative max-w-7xl mx-auto px-6 lg:px-12 pt-32 pb-20 w-full">
+      <div class="max-w-3xl">
+        <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/5 border border-white/10 backdrop-blur-md mb-10">
+          <span class="w-1.5 h-1.5 bg-brand-400 rounded-full animate-pulse"></span>
+          <span class="text-brand-300 text-[11px] font-bold tracking-[0.2em] uppercase">{ft.hero.badge}</span>
+        </div>
+
+        <h1 class="font-display font-bold leading-[0.92] tracking-tight mb-8">
+          <span class="block text-6xl md:text-7xl lg:text-8xl text-white">{ft.hero.headline}</span>
+          <span class="block text-6xl md:text-7xl lg:text-8xl gradient-text mt-1">{ft.hero.headline2}</span>
+        </h1>
+
+        <p class="text-xl md:text-2xl text-gray-300 leading-relaxed font-light max-w-2xl mb-12">{ft.hero.description}</p>
+
+        <div class="flex flex-wrap items-center gap-4">
+          <button data-order="FT-7 — Quote request" class="group px-8 py-4 bg-gradient-to-r from-brand-500 to-emerald-400 text-black text-lg font-semibold rounded-full shadow-2xl shadow-brand-500/40 hover:shadow-brand-500/60 hover:scale-105 transition-all flex items-center gap-2">
+            {ft.hero.ctaPrimary}
+            <svg class="w-5 h-5 group-hover:translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M17 8l4 4m0 0l-4 4m4-4H3" /></svg>
+          </button>
+          <a href="#economics" class="px-8 py-4 text-white/80 hover:text-white font-medium transition-colors">{ft.hero.ctaSecondary} ↓</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Stats -->
+  <section class="bg-gray-950 text-white border-y border-white/5 py-12">
+    <div class="max-w-7xl mx-auto px-6 lg:px-12">
+      <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-8">
+        {ft.stats.map((s: any) => (
+          <div class="text-center md:text-left">
+            <div class="font-display text-2xl md:text-3xl font-bold gradient-text mb-2">{s.value}</div>
+            <div class="text-gray-400 text-xs md:text-sm leading-tight">{s.label}</div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <PartnersStrip lang={lang} tone="light" />
+
+  <!-- 3. What is + schematics -->
+  <section class="section-padding bg-white">
+    <div class="max-w-7xl mx-auto px-6 lg:px-12">
+      <div class="grid lg:grid-cols-2 gap-16 items-center mb-16">
+        <div>
+          <span class="text-brand-600 text-sm font-semibold uppercase tracking-widest">{ft.whatIs.label}</span>
+          <h2 class="font-display text-4xl md:text-5xl lg:text-6xl font-bold mt-3 mb-8 leading-tight">
+            <span class="gradient-text">{ft.whatIs.title}</span>
+          </h2>
+          <p class="text-lg text-gray-600 leading-relaxed mb-6">{ft.whatIs.paragraph1}</p>
+          <p class="text-lg text-gray-600 leading-relaxed mb-8">{ft.whatIs.paragraph2}</p>
+          <div class="inline-flex items-center gap-3 px-4 py-3 rounded-2xl bg-gray-900 text-white text-xs font-mono">
+            <svg class="w-4 h-4 text-brand-400" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8V6a2 2 0 012-2h2M4 16v2a2 2 0 002 2h2m8-16h2a2 2 0 012 2v2m-4 12h2a2 2 0 002-2v-2" /></svg>
+            {ft.whatIs.dimensions}
+          </div>
+        </div>
+        <div class="rounded-3xl p-6" style="background:#EDEDED;">
+          <img src="/images/ft7-iso.webp" alt={ft.whatIs.isoCaption} class="w-full max-h-[420px] object-contain mx-auto" />
+          <div class="text-center text-[11px] uppercase tracking-widest text-gray-500 mt-3">{ft.whatIs.isoCaption}</div>
+        </div>
+      </div>
+
+      <div class="grid sm:grid-cols-2 gap-6">
+        <div>
+          <div class="rounded-3xl p-6 flex items-center justify-center" style="background:#EDEDED;">
+            <img src="/images/ft7-front.png" alt={ft.whatIs.frontCaption} class="max-h-[300px] object-contain" />
+          </div>
+          <div class="text-center text-[11px] uppercase tracking-widest text-gray-500 mt-3">{ft.whatIs.frontCaption}</div>
+        </div>
+        <div>
+          <div class="rounded-3xl p-6 flex items-center justify-center" style="background:#EDEDED;">
+            <img src="/images/ft7-side.png" alt={ft.whatIs.sideCaption} class="max-h-[300px] object-contain" />
+          </div>
+          <div class="text-center text-[11px] uppercase tracking-widest text-gray-500 mt-3">{ft.whatIs.sideCaption}</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Specs + kit -->
+  <section id="specs" class="section-padding bg-gray-50">
+    <div class="max-w-7xl mx-auto px-6 lg:px-12">
+      <div class="mb-12 max-w-3xl">
+        <span class="text-brand-600 text-sm font-semibold uppercase tracking-widest">{ft.specs.label}</span>
+        <h2 class="font-display text-4xl md:text-5xl font-bold mt-3">{ft.specs.title}</h2>
+      </div>
+      <div class="grid lg:grid-cols-2 gap-x-16 gap-y-10">
+        <div>
+          {ft.specs.items.map((item: any) => (
+            <div class="flex justify-between items-start py-3.5 border-b border-gray-200 gap-8">
+              <span class="font-semibold text-gray-800 shrink-0 text-sm">{item.label}</span>
+              <span class="text-gray-500 text-right text-sm">{item.value}</span>
+            </div>
+          ))}
+        </div>
+        <div>
+          <div class="text-brand-600 text-sm font-semibold uppercase tracking-widest mb-5">{ft.kit.label}</div>
+          {ft.kit.items.map((item: any) => (
+            <div class="flex items-center gap-4 py-3 border-b border-gray-200">
+              <span class="font-display font-bold text-brand-600 text-sm min-w-[72px]">{item.qty}</span>
+              <span class="text-gray-600 text-sm">{item.name}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Production -->
+  <section class="section-padding bg-white">
+    <div class="max-w-7xl mx-auto px-6 lg:px-12">
+      <div class="max-w-3xl mb-14">
+        <span class="text-brand-600 text-sm font-semibold uppercase tracking-widest">{ft.production.label}</span>
+        <h2 class="font-display text-4xl md:text-5xl font-bold mt-3 mb-6">{ft.production.title}</h2>
+        <p class="text-lg text-gray-500 leading-relaxed">{ft.production.subtitle}</p>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-8 mb-16">
+        {[ft.production.basil, ft.production.micro].map((c: any, i: number) => (
+          <div class:list={['rounded-3xl p-8 border', i === 1 ? 'bg-brand-50 border-brand-100' : 'bg-gray-50 border-gray-100']}>
+            <div class="text-brand-600 text-xs font-bold uppercase tracking-widest mb-2">{c.tag}</div>
+            <h3 class="font-display text-2xl font-bold mb-4">{c.name}</h3>
+            <div class="flex items-baseline gap-2 mb-2">
+              <span class="font-display text-5xl font-bold gradient-text">{c.kg}</span>
+              <span class="text-gray-500">{c.per}</span>
+            </div>
+            <p class="text-gray-500 text-sm mb-6">{c.note}</p>
+            {c.rows.map((r: any) => (
+              <div class="flex justify-between py-2.5 border-t border-gray-200/70 text-sm">
+                <span class="text-gray-500">{r.k}</span>
+                <span class="font-semibold text-gray-900">{r.v}</span>
+              </div>
+            ))}
+          </div>
+        ))}
+      </div>
+
+      <div class="mb-14">
+        <div class="text-brand-600 text-sm font-semibold uppercase tracking-widest mb-8">{ft.production.cycleTitle}</div>
+        <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+          {ft.production.cycle.map((step: any) => (
+            <div class="p-6 rounded-3xl bg-gray-50 border border-gray-100">
+              <div class="w-9 h-9 rounded-full bg-gray-900 text-brand-400 font-display font-bold flex items-center justify-center mb-4">{step.num}</div>
+              <h4 class="font-display font-bold mb-2">{step.title}</h4>
+              <p class="text-gray-500 text-sm leading-relaxed">{step.text}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <div class="mb-10">
+        <div class="text-brand-600 text-sm font-semibold uppercase tracking-widest mb-5">{ft.production.varietiesLabel}</div>
+        <div class="flex flex-wrap gap-3">
+          {ft.production.varieties.map((v: string) => (
+            <span class="px-5 py-2.5 rounded-full bg-brand-50 border border-brand-100 text-brand-800 font-medium text-sm">{v}</span>
+          ))}
+        </div>
+      </div>
+
+      <div class="p-6 rounded-2xl bg-gray-50 border-l-4 border-brand-500">
+        <p class="text-gray-600 leading-relaxed text-sm">{ft.production.note}</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. Economics -->
+  <section id="economics" class="section-padding bg-gray-950 text-white relative overflow-hidden">
+    <div class="absolute top-0 right-0 w-[500px] h-[500px] bg-brand-500/10 rounded-full blur-3xl"></div>
+    <div class="relative max-w-7xl mx-auto px-6 lg:px-12">
+      <div class="max-w-3xl mb-14">
+        <span class="text-brand-400 text-sm font-semibold uppercase tracking-widest">{ft.economics.label}</span>
+        <h2 class="font-display text-4xl md:text-5xl font-bold mt-3"><span class="gradient-text">{ft.economics.title}</span></h2>
+      </div>
+
+      <div class="grid lg:grid-cols-2 gap-8 mb-12">
+        <div class="p-8 rounded-3xl bg-white/5 border border-white/10">
+          <div class="text-brand-400 text-xs font-bold uppercase tracking-widest mb-5">{ft.economics.revenueLabel}</div>
+          {ft.economics.revenue.map((r: any) => (
+            <div class="flex justify-between gap-6 py-3 border-b border-white/10 text-sm">
+              <span class="text-gray-300">{r.k}</span>
+              <span class="font-display font-bold whitespace-nowrap">{r.v}</span>
+            </div>
+          ))}
+          <div class="flex justify-between items-baseline pt-5 mt-2">
+            <span class="font-display font-bold">{ft.economics.revenueTotal.k}</span>
+            <span class="font-display text-2xl font-bold text-brand-300">{ft.economics.revenueTotal.v}</span>
+          </div>
+        </div>
+
+        <div class="p-8 rounded-3xl bg-white/5 border border-white/10">
+          <div class="text-brand-400 text-xs font-bold uppercase tracking-widest mb-5">{ft.economics.chargesLabel}</div>
+          {ft.economics.charges.map((r: any) => (
+            <div class="flex justify-between gap-6 py-3 border-b border-white/10 text-sm">
+              <span class="text-gray-300">{r.k}</span>
+              <span class="font-display font-bold whitespace-nowrap">{r.v}</span>
+            </div>
+          ))}
+          <div class="flex justify-between items-baseline pt-5 mt-2">
+            <span class="font-display font-bold">{ft.economics.net.k}</span>
+            <span class="font-display text-2xl font-bold text-brand-300">{ft.economics.net.v}</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="mb-12">
+        <div class="text-brand-400 text-xs font-bold uppercase tracking-widest mb-5">{ft.economics.scenariosLabel}</div>
+        <div class="overflow-x-auto">
+          <table class="w-full min-w-[600px] text-sm">
+            <thead>
+              <tr class="border-b border-white/15">
+                {ft.economics.scenariosHead.map((h: string, i: number) => (
+                  <th class:list={['py-3 text-xs uppercase tracking-widest text-gray-500 font-semibold', i === 0 ? 'text-left' : 'text-right']}>{h}</th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {ft.economics.scenarios.map((row: string[]) => (
+                <tr class="border-b border-white/10">
+                  {row.map((cell: string, i: number) => (
+                    <td class:list={['py-4', i === 0 ? 'text-gray-300' : 'text-right font-display font-bold text-brand-300']}>{cell}</td>
+                  ))}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-6 mb-10">
+        {ft.economics.highlights.map((h: any) => (
+          <div class="p-8 rounded-3xl bg-gradient-to-br from-brand-500/20 to-emerald-500/10 border border-brand-400/25 text-center">
+            <div class="font-display text-4xl font-bold text-brand-300 mb-3">{h.v}</div>
+            <p class="text-gray-300 text-sm leading-relaxed">{h.t}</p>
+          </div>
+        ))}
+      </div>
+
+      <div class="p-6 rounded-2xl bg-white/5 border-l-4 border-brand-400 mb-6">
+        <p class="text-gray-300 leading-relaxed text-sm">{ft.economics.guarantee}</p>
+      </div>
+      <p class="text-gray-500 text-xs leading-relaxed">{ft.economics.disclaimer}</p>
+    </div>
+  </section>
+
+  <!-- 7. Price -->
+  <section class="section-padding bg-gradient-to-br from-gray-50 to-brand-50">
+    <div class="max-w-5xl mx-auto px-6 lg:px-12">
+      <div class="grid md:grid-cols-2 gap-10 items-start">
+        <div>
+          <span class="text-brand-600 text-sm font-semibold uppercase tracking-widest">{ft.price.label}</span>
+          <div class="flex items-baseline gap-3 mt-4 mb-6">
+            <span class="font-display text-6xl font-bold">{ft.price.value}</span>
+            <span class="text-gray-500">{ft.price.per}</span>
+          </div>
+          {ft.price.rows.map((r: any) => (
+            <div class="flex justify-between gap-6 py-3 border-b border-gray-200 text-sm">
+              <span class="text-gray-500">{r.k}</span>
+              <span class="font-semibold text-gray-900 text-right">{r.v}</span>
+            </div>
+          ))}
+          <p class="text-gray-500 text-xs leading-relaxed mt-5">{ft.price.pilotNote}</p>
+        </div>
+        <div class="p-8 rounded-3xl bg-gray-900 text-white">
+          <div class="text-brand-400 text-xs font-bold uppercase tracking-widest mb-5">{ft.price.includesLabel}</div>
+          <ul class="space-y-3">
+            {ft.price.includes.map((i: string) => (
+              <li class="flex items-start gap-3 text-sm">
+                <svg class="w-5 h-5 text-brand-400 mt-0.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7" /></svg>
+                <span class="text-gray-200">{i}</span>
+              </li>
+            ))}
+          </ul>
+          <button data-order="FT-7 — Quote request (price block)" class="w-full mt-8 py-4 bg-gradient-to-r from-brand-500 to-emerald-500 text-white font-semibold rounded-2xl hover:scale-[1.02] transition-all shadow-lg shadow-brand-500/30">
+            {ft.cta.button}
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. Process + provide -->
+  <section class="section-padding bg-white">
+    <div class="max-w-7xl mx-auto px-6 lg:px-12">
+      <div class="max-w-3xl mb-14">
+        <span class="text-brand-600 text-sm font-semibold uppercase tracking-widest">{ft.process.label}</span>
+        <h2 class="font-display text-4xl md:text-5xl font-bold mt-3">{ft.process.title}</h2>
+      </div>
+
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6 mb-16">
+        {ft.process.steps.map((step: any) => (
+          <div class="p-8 rounded-3xl bg-gray-50 border border-gray-100 hover:border-brand-200 hover:shadow-xl hover:shadow-brand-500/10 transition-all duration-500">
+            <div class="w-10 h-10 rounded-full bg-gray-900 text-brand-400 font-display font-bold flex items-center justify-center mb-5">{step.num}</div>
+            <h3 class="font-display text-lg font-bold mb-3">{step.title}</h3>
+            <p class="text-gray-500 text-sm leading-relaxed">{step.text}</p>
+          </div>
+        ))}
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-8">
+        <div class="p-8 rounded-3xl bg-brand-50 border border-brand-100">
+          <h3 class="font-display text-xl font-bold mb-5">{ft.provide.weLabel}</h3>
+          <ul class="space-y-3">
+            {ft.provide.we.map((i: string) => (
+              <li class="flex items-start gap-3 text-sm">
+                <svg class="w-5 h-5 text-brand-600 mt-0.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7" /></svg>
+                <span class="text-gray-700">{i}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div class="p-8 rounded-3xl bg-gray-50 border border-gray-100">
+          <h3 class="font-display text-xl font-bold mb-5">{ft.provide.youLabel}</h3>
+          <ul class="space-y-3">
+            {ft.provide.you.map((i: string) => (
+              <li class="flex items-start gap-3 text-sm">
+                <svg class="w-5 h-5 text-gray-400 mt-0.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7" /></svg>
+                <span class="text-gray-700">{i}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9. Scaling -->
+  <section class="section-padding bg-gray-50">
+    <div class="max-w-5xl mx-auto px-6 lg:px-12">
+      <span class="text-brand-600 text-sm font-semibold uppercase tracking-widest">{ft.scaling.label}</span>
+      <h2 class="font-display text-4xl md:text-5xl font-bold mt-3 mb-6">{ft.scaling.title}</h2>
+      <p class="text-lg text-gray-600 leading-relaxed mb-6">{ft.scaling.text}</p>
+      <div class="p-6 rounded-2xl bg-white border-l-4 border-brand-500">
+        <p class="text-gray-600 leading-relaxed text-sm">{ft.scaling.note}</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 10. Why -->
+  <section class="section-padding bg-white">
+    <div class="max-w-7xl mx-auto px-6 lg:px-12">
+      <div class="max-w-3xl mb-14">
+        <span class="text-brand-600 text-sm font-semibold uppercase tracking-widest">{ft.why.label}</span>
+        <h2 class="font-display text-4xl md:text-5xl font-bold mt-3">{ft.why.title}</h2>
+      </div>
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {ft.why.items.map((item: any) => (
+          <div class="group p-8 rounded-3xl bg-gray-50 border border-gray-100 hover:border-brand-200 hover:bg-white hover:shadow-xl hover:shadow-brand-500/10 transition-all duration-500">
+            <h3 class="font-display text-lg font-bold mb-3">{item.title}</h3>
+            <p class="text-gray-500 text-sm leading-relaxed">{item.text}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 11. CTA -->
+  <section class="section-padding bg-gradient-to-br from-gray-950 via-gray-900 to-brand-950 text-white relative overflow-hidden">
+    <div class="absolute top-0 right-0 w-[500px] h-[500px] bg-brand-500/10 rounded-full blur-3xl"></div>
+    <div class="relative max-w-4xl mx-auto px-6 text-center">
+      <span class="text-brand-400 text-sm font-semibold uppercase tracking-widest">{ft.cta.label}</span>
+      <h2 class="font-display text-4xl md:text-5xl font-bold mt-3 mb-6"><span class="gradient-text">{ft.cta.title}</span></h2>
+      <p class="text-lg text-gray-300 mb-10 leading-relaxed max-w-2xl mx-auto">{ft.cta.text}</p>
+      <button data-order="FT-7 — Quote request (final CTA)" class="px-10 py-5 bg-gradient-to-r from-brand-600 to-emerald-500 text-white text-lg font-semibold rounded-full shadow-xl shadow-brand-500/25 hover:shadow-brand-500/40 hover:scale-105 transition-all">
+        {ft.cta.button} →
+      </button>
+      <p class="text-gray-500 text-sm mt-6">{ft.cta.footnote}</p>
+    </div>
+  </section>
+
+</Layout>

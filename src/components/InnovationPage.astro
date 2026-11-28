@@ -1,0 +1,110 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { t, type Lang } from '../i18n/translations';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const tr = t(lang);
+
+const innovations = [
+  { ...tr.innovation.algorithms, image: '/images/innovation-algorithms.webp' },
+  { ...tr.innovation.germination, image: '/images/innovation-germination.webp' },
+  { ...tr.innovation.conveyor, image: '/images/innovation-conveyor.webp' },
+  { ...tr.innovation.automation, image: '/images/innovation-automation.webp' },
+];
+---
+
+<Layout title={`${tr.innovation.title} — Fitotech`} lang={lang}>
+  <!-- Hero Banner -->
+  <section data-header-dark class="relative pt-40 pb-24 text-white overflow-hidden">
+    <div class="absolute inset-0">
+      <img src="/images/innovation-algorithms.webp" alt="Innovation" class="w-full h-full object-cover" />
+      <div class="absolute inset-0 bg-gradient-to-b from-gray-950/85 via-gray-900/80 to-gray-950/90"></div>
+    </div>
+    <div class="relative max-w-7xl mx-auto px-6 lg:px-12">
+      <div class="max-w-4xl">
+        <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 border border-white/10 backdrop-blur-sm mb-8">
+          <span class="w-2 h-2 bg-brand-400 rounded-full animate-pulse"></span>
+          <span class="text-brand-300 text-sm font-medium">Fitotech</span>
+        </div>
+        <h1 class="font-display text-6xl md:text-8xl font-bold mt-3 mb-8 leading-[0.95] tracking-tight">
+          {tr.innovation.title}
+        </h1>
+        <p class="text-2xl md:text-3xl text-gray-300 leading-relaxed font-light max-w-3xl">
+          {tr.innovation.description}
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Big alternating innovation blocks -->
+  {innovations.map((item, i) => {
+    const isEven = i % 2 === 0;
+    return (
+      <section class:list={['relative overflow-hidden', isEven ? 'bg-white' : 'bg-gray-50']}>
+        <div class="max-w-7xl mx-auto px-6 lg:px-12 py-24 lg:py-32">
+          <div class:list={[
+            'grid lg:grid-cols-2 gap-12 lg:gap-20 items-center',
+            isEven ? '' : 'lg:[direction:rtl]',
+          ]}>
+            <!-- Image -->
+            <div class:list={['relative group', isEven ? '' : 'lg:[direction:ltr]']}>
+              <div class="relative aspect-[4/3] rounded-3xl overflow-hidden shadow-2xl shadow-gray-900/20">
+                <img
+                  src={item.image}
+                  alt={item.title}
+                  loading={i === 0 ? 'eager' : 'lazy'}
+                  class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-[1.2s]"
+                />
+                <div class="absolute inset-0 bg-gradient-to-tr from-gray-900/20 via-transparent to-transparent"></div>
+              </div>
+              <!-- Big number overlay -->
+              <div class:list={[
+                'absolute -bottom-6 font-display font-black text-[9rem] md:text-[12rem] leading-none tracking-tighter text-transparent bg-clip-text bg-gradient-to-br from-brand-500/80 to-emerald-400/60 pointer-events-none select-none',
+                isEven ? '-left-4 md:-left-10' : '-right-4 md:-right-10',
+              ]}>
+                0{i + 1}
+              </div>
+            </div>
+
+            <!-- Text -->
+            <div class:list={['relative z-10', isEven ? '' : 'lg:[direction:ltr]']}>
+              <div class="inline-flex items-center gap-2 mb-6">
+                <div class="h-px w-12 bg-brand-500"></div>
+                <span class="text-brand-600 text-sm font-semibold uppercase tracking-widest">
+                  {tr.innovation.title} · 0{i + 1}
+                </span>
+              </div>
+              <h2 class="font-display text-4xl md:text-5xl lg:text-6xl font-bold mb-8 leading-tight">
+                <span class="gradient-text">{item.title}</span>
+              </h2>
+              <p class="text-lg md:text-xl text-gray-600 leading-relaxed">
+                {item.text}
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+    );
+  })}
+
+  <!-- Closing statement -->
+  <section class="relative py-28 md:py-36 bg-gray-950 text-white overflow-hidden">
+    <div class="absolute inset-0 opacity-20">
+      <img src="/images/innovation-automation.webp" alt="" class="w-full h-full object-cover" />
+    </div>
+    <div class="absolute inset-0 bg-gradient-to-b from-gray-950 via-gray-950/85 to-gray-950"></div>
+
+    <div class="relative max-w-4xl mx-auto px-6 lg:px-12 text-center">
+      <svg class="w-12 h-12 text-brand-400/40 mx-auto mb-10" fill="currentColor" viewBox="0 0 32 32">
+        <path d="M10 8c-3.3 0-6 2.7-6 6v10h10V14H8c0-1.1 0.9-2 2-2V8zm12 0c-3.3 0-6 2.7-6 6v10h10V14h-6c0-1.1 0.9-2 2-2V8z"/>
+      </svg>
+      <p class="font-display text-2xl md:text-4xl leading-relaxed font-light text-gray-200">
+        {tr.innovation.description}
+      </p>
+    </div>
+  </section>
+</Layout>

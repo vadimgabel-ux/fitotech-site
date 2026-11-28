@@ -1,0 +1,29 @@
+{
+  "_comment": "Карточка-обмен контактами (c9.fitotech.lu/card). Отсюда живут бренд, событие и приманки — файл перечитывается по mtime, деплой кода не нужен. ВНИМАНИЕ: блок people — только первоначальный посев. После первого запуска люди живут в таблице card_people и правятся на /card/me; правка people здесь уже ни на что не влияет. card.js поддерживает языки en/cs — tagline_en показывается по умолчанию, tagline_cs — альтернативный.",
+
+  "event": {
+    "label_en": "",
+    "label_cs": "",
+    "tag": "",
+    "followup_days": 3
+  },
+
+  "brand": {
+    "name": "Fitotech",
+    "tagline_en": "Luxembourg-grown microgreens, delivered the day we cut.",
+    "tagline_cs": "",
+    "site": "https://fitotech.lu",
+    "team_email": "i@fitotech.lu"
+  },
+
+  "_giveaway_comment": "url — ссылка на сам материал (PDF, страница). Пока url пустой, письмо про материалы молчит и несёт только контакты: обещать и не приложить хуже, чем не обещать.",
+  "giveaway": {
+    "seeds":       { "en": "our growing profile and volumes",   "cs": "", "url": "" },
+    "parts":       { "en": "our component spec sheet",          "cs": "", "url": "" },
+    "grower":      { "en": "the price list and a demo invitation", "cs": "", "url": "" },
+    "distributor": { "en": "partner terms and the price list",  "cs": "", "url": "" },
+    "other":       { "en": "our materials",                     "cs": "", "url": "" }
+  },
+
+  "people": []
+}

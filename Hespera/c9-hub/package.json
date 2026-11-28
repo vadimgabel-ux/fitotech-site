@@ -1,0 +1,22 @@
+{
+  "name": "c9-hub",
+  "version": "1.0.0",
+  "description": "Cloud9 Hub — team workspace: calendar, tasks, cycle sync, push",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "C9_BASE= PORT=3002 DB_PATH=./c9-test.db FITO_DB=/nonexistent UPLOAD_DIR=./uploads-test node server.js"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.5.0",
+    "@simplewebauthn/server": "^10.0.1",
+    "bcryptjs": "^2.4.3",
+    "better-sqlite3": "^11.0.0",
+    "express": "^4.19.0",
+    "express-rate-limit": "^7.0.0",
+    "jsonwebtoken": "^9.0.0",
+    "nodemailer": "^9.0.3",
+    "qrcode": "^1.5.4",
+    "web-push": "^3.6.0"
+  }
+}

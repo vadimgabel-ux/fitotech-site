@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+
+# API endpoints hold no indexable content
+Disallow: /api/
+
+Sitemap: https://fitotech.lu/sitemap.xml

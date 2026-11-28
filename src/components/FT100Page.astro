@@ -1,0 +1,439 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { t, ft100 as getFt100, type Lang } from '../i18n/translations';
+import PartnersStrip from './PartnersStrip.astro';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const tr = t(lang);
+const ft = getFt100(lang);
+---
+
+<Layout title={`${ft.title} — ${ft.tagline}`} lang={lang} description={ft.hero.description}>
+
+  <!-- =============================================================
+       1. Hero — full-bleed dark with FT-100 render
+       ============================================================ -->
+  <section data-header-dark class="relative min-h-screen flex items-center overflow-hidden bg-black text-white">
+    <!-- 3D render as glowing centerpiece -->
+    <div class="absolute inset-0">
+      <img src="/images/ft100-main.webp" alt="" class="absolute right-0 top-1/2 -translate-y-1/2 w-[120%] sm:w-[90%] lg:w-[70%] h-auto opacity-50 lg:opacity-90 select-none pointer-events-none" />
+      <!-- subtle grid background -->
+      <div class="absolute inset-0 opacity-30" style="background-image: linear-gradient(to right, rgba(34,197,94,0.06) 1px, transparent 1px), linear-gradient(to bottom, rgba(34,197,94,0.06) 1px, transparent 1px); background-size: 80px 80px;"></div>
+      <!-- left fade for text legibility -->
+      <div class="absolute inset-0" style="background: linear-gradient(to right, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.85) 30%, rgba(0,0,0,0.4) 60%, rgba(0,0,0,0) 80%);"></div>
+      <!-- top-bottom mask -->
+      <div class="absolute inset-0 bg-gradient-to-b from-black/60 via-transparent to-black"></div>
+    </div>
+
+    <div class="relative max-w-7xl mx-auto px-6 lg:px-12 pt-32 pb-20 w-full">
+      <div class="max-w-3xl">
+        <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/5 border border-white/10 backdrop-blur-md mb-10">
+          <span class="w-1.5 h-1.5 bg-brand-400 rounded-full animate-pulse"></span>
+          <span class="text-brand-300 text-[11px] font-bold tracking-[0.2em] uppercase">{ft.hero.badge}</span>
+        </div>
+
+        <h1 class="font-display font-bold leading-[0.92] tracking-tight mb-8">
+          <span class="block text-6xl md:text-7xl lg:text-8xl text-white">{ft.hero.headline}</span>
+          <span class="block text-6xl md:text-7xl lg:text-8xl gradient-text mt-1">{ft.hero.headline2}</span>
+        </h1>
+
+        <p class="text-xl md:text-2xl text-gray-300 leading-relaxed font-light max-w-2xl mb-12">
+          {ft.hero.description}
+        </p>
+
+        <div class="flex flex-wrap items-center gap-4">
+          <button data-order="FT-100 — Quote request" class="group px-8 py-4 bg-gradient-to-r from-brand-500 to-emerald-400 text-black text-lg font-semibold rounded-full shadow-2xl shadow-brand-500/40 hover:shadow-brand-500/60 hover:scale-105 transition-all flex items-center gap-2">
+            {ft.hero.ctaPrimary}
+            <svg class="w-5 h-5 group-hover:translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M17 8l4 4m0 0l-4 4m4-4H3" /></svg>
+          </button>
+          <a href="#specs" class="px-8 py-4 text-white/80 hover:text-white font-medium transition-colors">
+            {ft.hero.ctaSecondary} ↓
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- scroll indicator -->
+    <div class="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 text-white/30">
+      <div class="w-6 h-10 border-2 border-white/30 rounded-full flex items-start justify-center p-1.5">
+        <div class="w-1.5 h-3 bg-white/60 rounded-full animate-bounce"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =============================================================
+       2. Stats strip — key numbers
+       ============================================================ -->
+  <section class="bg-gray-950 text-white border-y border-white/5 py-12">
+    <div class="max-w-7xl mx-auto px-6 lg:px-12">
+      <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-8">
+        {ft.stats.map((s: any) => (
+          <div class="text-center md:text-left">
+            <div class="font-display text-2xl md:text-3xl font-bold gradient-text mb-2">{s.value}</div>
+            <div class="text-gray-400 text-xs md:text-sm leading-tight">{s.label}</div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <PartnersStrip lang={lang} tone="light" />
+
+  <!-- =============================================================
+       3. What is FT-100
+       ============================================================ -->
+  <section class="section-padding bg-white">
+    <div class="max-w-7xl mx-auto px-6 lg:px-12">
+      <div class="grid lg:grid-cols-2 gap-16 items-center">
+        <div>
+          <span class="text-brand-600 text-sm font-semibold uppercase tracking-widest">{ft.whatIs.label}</span>
+          <h2 class="font-display text-4xl md:text-5xl lg:text-6xl font-bold mt-3 mb-8 leading-tight">
+            <span class="gradient-text">{ft.whatIs.title}</span>
+          </h2>
+          <p class="text-lg text-gray-600 leading-relaxed mb-6">{ft.whatIs.paragraph1}</p>
+          <p class="text-lg text-gray-600 leading-relaxed mb-8">{ft.whatIs.paragraph2}</p>
+          <div class="inline-flex items-center gap-3 px-4 py-3 rounded-2xl bg-gray-900 text-white text-xs font-mono">
+            <svg class="w-4 h-4 text-brand-400" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 17.25v1.007a3 3 0 01-.879 2.122L7.5 21h9l-.621-.621A3 3 0 0115 18.257V17.25m6-12V15a2.25 2.25 0 01-2.25 2.25H5.25A2.25 2.25 0 013 15V5.25m18 0A2.25 2.25 0 0018.75 3H5.25A2.25 2.25 0 003 5.25m18 0V12a2.25 2.25 0 01-2.25 2.25H5.25A2.25 2.25 0 013 12V5.25" /></svg>
+            {ft.whatIs.dimensions}
+          </div>
+        </div>
+        <div class="relative">
+          <!-- Front view as schematic on light background -->
+          <div class="relative aspect-[4/3] rounded-3xl bg-gradient-to-br from-gray-50 to-white border border-gray-100 overflow-hidden p-8 flex items-center justify-center">
+            <img src="/images/ft100-front.webp" alt="FT-100 — front view" class="w-full h-full object-contain" style="mix-blend-mode: multiply;" />
+          </div>
+          <!-- annotation pills -->
+          <div class="absolute -top-4 -left-4 px-3 py-2 rounded-full bg-white border border-gray-200 shadow-lg text-xs font-mono">
+            <span class="text-brand-600 font-bold">18</span> tanks
+          </div>
+          <div class="absolute -bottom-4 -right-4 px-3 py-2 rounded-full bg-gray-900 text-white shadow-lg text-xs font-mono">
+            <span class="text-brand-400 font-bold">3,200</span> cassettes
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =============================================================
+       4. Smart Innovations — alternating big blocks
+       ============================================================ -->
+  <section class="section-padding bg-gradient-to-b from-gray-50 to-white">
+    <div class="max-w-7xl mx-auto px-6 lg:px-12">
+      <div class="text-center mb-20 max-w-3xl mx-auto">
+        <span class="text-brand-600 text-sm font-semibold uppercase tracking-widest">Smart innovations</span>
+        <h2 class="font-display text-4xl md:text-6xl font-bold mt-3 mb-6 leading-tight">
+          <span class="gradient-text">{ft.innovations.title}</span>
+        </h2>
+        <p class="text-lg text-gray-500">{ft.innovations.subtitle}</p>
+      </div>
+
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {ft.innovations.items.map((item: any) => (
+          <div class="group relative p-8 rounded-3xl bg-white border border-gray-100 hover:border-brand-200 hover:shadow-xl hover:shadow-brand-500/10 transition-all duration-500">
+            <div class="text-5xl font-display font-bold text-brand-100 group-hover:text-brand-500 transition-colors mb-4">{item.num}</div>
+            <h3 class="font-display text-xl font-bold mb-3">{item.title}</h3>
+            <p class="text-gray-500 leading-relaxed text-sm">{item.text}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- =============================================================
+       5. Production capacity — what you can grow
+       ============================================================ -->
+  <section class="section-padding bg-gray-950 text-white relative overflow-hidden">
+    <div class="absolute top-0 right-0 w-[500px] h-[500px] bg-brand-500/10 rounded-full blur-3xl"></div>
+    <div class="absolute bottom-0 left-0 w-[500px] h-[500px] bg-emerald-500/10 rounded-full blur-3xl"></div>
+
+    <div class="relative max-w-7xl mx-auto px-6 lg:px-12">
+      <div class="text-center mb-16 max-w-3xl mx-auto">
+        <span class="text-brand-400 text-sm font-semibold uppercase tracking-widest">{ft.production.label}</span>
+        <h2 class="font-display text-4xl md:text-6xl font-bold mt-3 mb-6 leading-tight">
+          <span class="gradient-text">{ft.production.title}</span>
+        </h2>
+        <p class="text-lg text-gray-300">{ft.production.subtitle}</p>
+      </div>
+
+      <div class="grid lg:grid-cols-2 gap-8">
+        <!-- Leafy greens model -->
+        <div class="p-10 rounded-3xl bg-white/5 border border-white/10 backdrop-blur-sm">
+          <div class="text-brand-400 text-xs font-bold uppercase tracking-widest mb-3">{ft.production.basil.name}</div>
+          <div class="font-display text-3xl md:text-4xl font-bold mb-2">{ft.production.basil.primary}</div>
+          <div class="text-gray-400 text-sm mb-8">{ft.production.basil.primaryNote}</div>
+
+          <div class="grid grid-cols-2 gap-4 mb-8">
+            <div class="p-4 rounded-2xl bg-black/30 border border-white/5">
+              <div class="text-xs text-gray-400 uppercase tracking-wider mb-1">{ft.production.basil.operations.label}</div>
+              <div class="font-display text-xl font-bold">{ft.production.basil.operations.value}</div>
+            </div>
+            <div class="p-4 rounded-2xl bg-black/30 border border-white/5">
+              <div class="text-xs text-gray-400 uppercase tracking-wider mb-1">{ft.production.basil.packaging.label}</div>
+              <div class="font-display text-xl font-bold">{ft.production.basil.packaging.value}</div>
+            </div>
+          </div>
+
+          <div class="text-xs text-gray-400 uppercase tracking-wider mb-3">Other crops · monthly capacity</div>
+          <div class="space-y-2 mb-6">
+            {ft.production.basil.others.map((c: any) => (
+              <div class="flex justify-between items-center py-2 border-b border-white/5 last:border-0">
+                <span class="text-gray-300 text-sm">{c.name}</span>
+                <span class="font-display font-bold text-white">{c.kg} kg</span>
+              </div>
+            ))}
+          </div>
+
+          <p class="text-xs text-gray-500 leading-relaxed pt-4 border-t border-white/10">{ft.production.basil.consumables}</p>
+        </div>
+
+        <!-- Microgreens model -->
+        <div class="p-10 rounded-3xl bg-gradient-to-br from-brand-500/20 to-emerald-500/10 border border-brand-400/30 backdrop-blur-sm">
+          <div class="text-brand-300 text-xs font-bold uppercase tracking-widest mb-3">{ft.production.microgreens.name}</div>
+          <div class="font-display text-3xl md:text-4xl font-bold mb-2">{ft.production.microgreens.primary}</div>
+          <div class="text-gray-300 text-sm mb-8">{ft.production.microgreens.primaryNote}</div>
+
+          <div class="grid grid-cols-2 gap-4 mb-8">
+            <div class="p-4 rounded-2xl bg-black/30 border border-white/10">
+              <div class="text-xs text-gray-300 uppercase tracking-wider mb-1">{ft.production.microgreens.operations.label}</div>
+              <div class="font-display text-xl font-bold">{ft.production.microgreens.operations.value}</div>
+            </div>
+            <div class="p-4 rounded-2xl bg-black/30 border border-white/10">
+              <div class="text-xs text-gray-300 uppercase tracking-wider mb-1">{ft.production.microgreens.packaging.label}</div>
+              <div class="font-display text-base font-medium text-gray-300">{ft.production.microgreens.packaging.value}</div>
+            </div>
+          </div>
+
+          <div class="text-xs text-gray-300 uppercase tracking-wider mb-3">Other microgreens · monthly capacity</div>
+          <div class="grid grid-cols-2 gap-x-6 gap-y-1.5 mb-6">
+            {ft.production.microgreens.others.map((c: any) => (
+              <div class="flex justify-between items-center py-1.5 border-b border-white/5">
+                <span class="text-gray-200 text-sm">{c.name}</span>
+                <span class="font-display font-bold text-white text-sm">{c.kg} kg</span>
+              </div>
+            ))}
+          </div>
+
+          <p class="text-xs text-gray-300 leading-relaxed pt-4 border-t border-white/10">{ft.production.microgreens.consumables}</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =============================================================
+       6. Technical specs
+       ============================================================ -->
+  <section id="specs" class="section-padding bg-white">
+    <div class="max-w-7xl mx-auto px-6 lg:px-12">
+      <div class="grid lg:grid-cols-[2fr_3fr] gap-16 items-start">
+        <div class="lg:sticky lg:top-32">
+          <span class="text-brand-600 text-sm font-semibold uppercase tracking-widest">{ft.specs.label}</span>
+          <h2 class="font-display text-4xl md:text-5xl lg:text-6xl font-bold mt-3 mb-6 leading-tight">
+            <span class="gradient-text">{ft.specs.title}</span>
+          </h2>
+
+          <!-- Side render -->
+          <div class="mt-10 relative aspect-square rounded-3xl bg-black overflow-hidden">
+            <img src="/images/ft100-main.webp" alt="FT-100 module" class="w-full h-full object-contain" />
+            <div class="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent"></div>
+          </div>
+        </div>
+
+        <div class="grid sm:grid-cols-2 gap-x-8 gap-y-1">
+          {ft.specs.items.map((item: any) => (
+            <div class="flex justify-between items-baseline py-4 border-b border-gray-100 gap-4">
+              <span class="text-sm text-gray-500 shrink-0">{item.label}</span>
+              <span class="font-display font-bold text-right text-gray-900">{item.value}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =============================================================
+       7. Component kit (BoM)
+       ============================================================ -->
+  <section class="section-padding bg-gray-50">
+    <div class="max-w-6xl mx-auto px-6 lg:px-12">
+      <div class="text-center mb-16 max-w-3xl mx-auto">
+        <span class="text-brand-600 text-sm font-semibold uppercase tracking-widest">{ft.kit.label}</span>
+        <h2 class="font-display text-4xl md:text-5xl lg:text-6xl font-bold mt-3 mb-6 leading-tight">
+          <span class="gradient-text">{ft.kit.title}</span>
+        </h2>
+        <p class="text-lg text-gray-500">{ft.kit.subtitle}</p>
+      </div>
+
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
+        {ft.kit.items.map((item: any, i: number) => (
+          <div class="group flex items-center gap-4 p-4 rounded-2xl bg-white border border-gray-100 hover:border-brand-200 hover:shadow-md transition-all">
+            <div class="font-display text-2xl font-bold gradient-text shrink-0 w-16 text-right tabular-nums">{item.qty}</div>
+            <div class="flex-1 min-w-0">
+              <div class="text-xs text-gray-400 mb-0.5 font-mono">№ {String(i + 1).padStart(2, '0')}</div>
+              <div class="text-sm font-medium text-gray-800 leading-tight">{item.name}</div>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- =============================================================
+       8. Cloud platform
+       ============================================================ -->
+  <section class="section-padding bg-gradient-to-br from-gray-950 via-black to-gray-900 text-white relative overflow-hidden">
+    <!-- decorative connector lines -->
+    <svg class="absolute inset-0 w-full h-full opacity-20" viewBox="0 0 800 600" fill="none" preserveAspectRatio="xMidYMid slice">
+      <circle cx="100" cy="100" r="3" fill="#22c55e"/>
+      <circle cx="700" cy="200" r="3" fill="#22c55e"/>
+      <circle cx="200" cy="500" r="3" fill="#22c55e"/>
+      <circle cx="600" cy="450" r="3" fill="#22c55e"/>
+      <line x1="100" y1="100" x2="700" y2="200" stroke="#22c55e" stroke-width="0.5" stroke-dasharray="4 4"/>
+      <line x1="700" y1="200" x2="200" y2="500" stroke="#22c55e" stroke-width="0.5" stroke-dasharray="4 4"/>
+      <line x1="200" y1="500" x2="600" y2="450" stroke="#22c55e" stroke-width="0.5" stroke-dasharray="4 4"/>
+      <line x1="100" y1="100" x2="600" y2="450" stroke="#22c55e" stroke-width="0.5" stroke-dasharray="4 4"/>
+    </svg>
+
+    <div class="relative max-w-6xl mx-auto px-6 lg:px-12">
+      <div class="text-center mb-16 max-w-3xl mx-auto">
+        <span class="text-brand-400 text-sm font-semibold uppercase tracking-widest">{ft.cloud.label}</span>
+        <h2 class="font-display text-4xl md:text-6xl font-bold mt-3 mb-6 leading-tight">
+          <span class="gradient-text">{ft.cloud.title}</span>
+        </h2>
+        <p class="text-lg text-gray-300">{ft.cloud.subtitle}</p>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-4 max-w-4xl mx-auto">
+        {ft.cloud.features.map((f: string) => (
+          <div class="flex items-start gap-3 p-5 rounded-2xl bg-white/5 border border-white/10 backdrop-blur-sm">
+            <svg class="w-5 h-5 text-brand-400 mt-0.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/>
+            </svg>
+            <span class="text-gray-200 text-sm leading-relaxed">{f}</span>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- =============================================================
+       9. Use cases
+       ============================================================ -->
+  <section class="section-padding bg-white">
+    <div class="max-w-7xl mx-auto px-6 lg:px-12">
+      <div class="mb-16 max-w-3xl">
+        <span class="text-brand-600 text-sm font-semibold uppercase tracking-widest">{ft.useCases.label}</span>
+        <h2 class="font-display text-4xl md:text-6xl font-bold mt-3 leading-tight">
+          <span class="gradient-text">{ft.useCases.title}</span>
+        </h2>
+      </div>
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {ft.useCases.items.map((item: any) => (
+          <div class="group p-8 rounded-3xl bg-gradient-to-br from-brand-50 to-white border border-gray-100 hover:border-brand-200 hover:shadow-xl hover:shadow-brand-500/10 transition-all duration-500">
+            <div class="text-brand-600 font-display font-bold text-xs tracking-widest mb-3">{item.num}</div>
+            <h3 class="font-display text-lg font-bold mb-3">{item.title}</h3>
+            <p class="text-gray-600 leading-relaxed text-sm">{item.text}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- =============================================================
+       10. Process — how we deliver
+       ============================================================ -->
+  <section class="section-padding bg-gray-50">
+    <div class="max-w-7xl mx-auto px-6 lg:px-12">
+      <div class="text-center mb-16 max-w-3xl mx-auto">
+        <span class="text-brand-600 text-sm font-semibold uppercase tracking-widest">{ft.process.label}</span>
+        <h2 class="font-display text-4xl md:text-5xl lg:text-6xl font-bold mt-3 leading-tight">
+          <span class="gradient-text">{ft.process.title}</span>
+        </h2>
+      </div>
+
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {ft.process.steps.map((step: any) => (
+          <div class="relative p-8 rounded-3xl bg-white border border-gray-100 hover:border-brand-200 hover:shadow-xl hover:shadow-brand-500/10 transition-all duration-500">
+            <div class="text-5xl font-display font-bold gradient-text mb-4">{step.num}</div>
+            <h3 class="font-display text-lg font-bold mb-3">{step.title}</h3>
+            <p class="text-gray-500 leading-relaxed text-sm">{step.text}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- =============================================================
+       11. Why Fitotech + Made in Lux
+       ============================================================ -->
+  <section class="section-padding bg-gradient-to-br from-red-50 via-white to-blue-50 relative overflow-hidden">
+    <div class="absolute top-0 right-0 w-96 h-96 bg-red-200/20 rounded-full blur-3xl"></div>
+    <div class="absolute bottom-0 left-0 w-96 h-96 bg-blue-200/20 rounded-full blur-3xl"></div>
+
+    <div class="relative max-w-6xl mx-auto px-6 lg:px-12">
+      <div class="grid lg:grid-cols-[auto_1fr] gap-12 items-center mb-16">
+        <div class="flex justify-center">
+          <img src="/images/made-in-lux.svg" alt="Made in Luxembourg" class="h-32 md:h-40 w-auto drop-shadow-xl" />
+        </div>
+        <div>
+          <span class="text-brand-600 text-sm font-semibold uppercase tracking-widest">{ft.whyUs.label}</span>
+          <h2 class="font-display text-4xl md:text-5xl font-bold mt-3 mb-6 leading-tight">
+            <span class="gradient-text">{ft.whyUs.title}</span>
+          </h2>
+          <p class="text-gray-600 leading-relaxed">
+            Every FT-100 carries the official <strong>Made in Luxembourg®</strong> mark — certified origin from the Luxembourg Chamber of Commerce. Designed, engineered and manufactured locally with European quality standards.
+          </p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 md:grid-cols-5 gap-3">
+        {ft.whyUs.items.map((item: string, i: number) => (
+          <div class="flex items-center gap-3 p-4 rounded-2xl bg-white border border-gray-100">
+            <span class="font-mono text-xs text-brand-600 font-bold tabular-nums">{String(i + 1).padStart(2, '0')}</span>
+            <span class="text-sm font-medium text-gray-800 leading-tight">{item}</span>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- =============================================================
+       12. Final CTA — quote request
+       ============================================================ -->
+  <section class="section-padding bg-black text-white relative overflow-hidden">
+    <div class="absolute inset-0 opacity-30">
+      <img src="/images/ft100-main.webp" alt="" class="w-full h-full object-cover blur-2xl scale-110" />
+    </div>
+    <div class="absolute inset-0 bg-gradient-to-b from-black/80 via-black/95 to-black"></div>
+
+    <div class="relative max-w-3xl mx-auto px-6 lg:px-12 text-center">
+      <span class="text-brand-400 text-sm font-semibold uppercase tracking-widest">{ft.cta.label}</span>
+      <h2 class="font-display text-4xl md:text-6xl font-bold mt-3 mb-6 leading-tight">
+        <span class="gradient-text">{ft.cta.title}</span>
+      </h2>
+      <p class="text-lg text-gray-300 mb-10 leading-relaxed max-w-2xl mx-auto">
+        {ft.cta.text}
+      </p>
+      <button data-order="FT-100 — Quote request" class="px-12 py-6 bg-gradient-to-r from-brand-500 to-emerald-400 text-black text-lg font-bold rounded-full shadow-2xl shadow-brand-500/40 hover:shadow-brand-500/60 hover:scale-105 transition-all">
+        {ft.cta.button} →
+      </button>
+      <p class="text-gray-500 text-sm mt-6">{ft.cta.footnote}</p>
+
+      <!-- Direct contact -->
+      <div class="mt-16 pt-10 border-t border-white/10 grid sm:grid-cols-2 gap-4 max-w-md mx-auto text-sm">
+        <a href="tel:+352691192129" class="flex items-center justify-center gap-2 text-gray-400 hover:text-brand-400 transition-colors">
+          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" /></svg>
+          +352 691-192-129
+        </a>
+        <a href="mailto:i@fitotech.lu" class="flex items-center justify-center gap-2 text-gray-400 hover:text-brand-400 transition-colors">
+          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" /></svg>
+          i@fitotech.lu
+        </a>
+      </div>
+    </div>
+  </section>
+
+</Layout>
