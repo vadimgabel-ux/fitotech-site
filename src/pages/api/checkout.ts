@@ -23,7 +23,15 @@ import {
 } from '../../lib/cartridge-catalog';
 import { EU_COUNTRIES, isEUCountry, splitGrossForLU } from '../../lib/vat';
 import { shippingQuote, isBlocked } from '../../lib/shipping';
-import { insertOrder, insertItems, newOrderId, updateOrderStatus } from '../../lib/db';
+import { pushOrder } from '../../lib/crm';
+import {
+  insertOrder,
+  insertItems,
+  newOrderId,
+  updateOrderStatus,
+  getOrder,
+  getOrderItems,
+} from '../../lib/db';
 import { createOrder as createRevolutOrder, isConfigured as revolutConfigured } from '../../lib/revolut';
 
 export const prerender = false;
@@ -212,6 +220,16 @@ export const POST: APIRoute = async ({ request, clientAddress }) => {
       revolut_order_id: revolut.id,
       revolut_checkout: revolut.checkoutUrl,
     });
+
+    // Mirror the order into the CRM straight away, while it is still unpaid,
+    // so an abandoned checkout is visible rather than invisible. The CRM keys
+    // on the order reference and only moves the status forward, so the paid
+    // push from the webhook later updates this same row.
+    // Deliberately not awaited: the customer is waiting on the redirect, and
+    // pushOrder never throws — a failure here is logged and the paid push
+    // still carries the full order.
+    const placed = getOrder(orderId);
+    if (placed) void pushOrder(placed, getOrderItems(orderId));
 
     return json({ ok: true, orderId, redirectUrl: revolut.checkoutUrl });
   } catch (e: any) {

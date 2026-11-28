@@ -11,6 +11,8 @@
  * logged only.
  */
 
+import type { OrderRow, OrderItemRow } from './db';
+
 const CRM_URL = import.meta.env.CRM_API_URL ?? process.env.CRM_API_URL;
 const CRM_TOKEN = import.meta.env.CRM_API_TOKEN ?? process.env.CRM_API_TOKEN;
 
@@ -48,59 +50,68 @@ export async function pushLead(lead: LeadPayload): Promise<void> {
   }
 }
 
-export interface OrderMirrorInput {
-  orderId: string;
-  name: string;
-  email: string;
-  phone?: string;
-  addressLine1: string;
-  addressLine2?: string | null;
-  city: string;
-  postcode: string;
-  countryCode: string;
-  countryName: string;
-  language?: string;
-  totalCents: number;
-  currency: string;
-  items: { sku: string; name: string; quantity: number }[];
-  status: 'pending' | 'paid';
-  note?: string | null;
-}
-
 /**
- * Mirror an order into the CRM as a lead so Vadim sees it in one place.
- * Uses segment=RETAIL and product="Order #<id>". Never throws.
+ * Push a shop order into the CRM's own Orders section.
+ *
+ * Before 2026-11-28 an order was mirrored as a *lead*, and the CRM's lead
+ * endpoint merges by e-mail into any still-open lead — so a paid order was
+ * appended as a paragraph of notes inside an unrelated enquiry and was, in
+ * practice, impossible to find. Orders now have their own table there.
+ *
+ * The CRM keys on `id` (our `F-XXXXXX` reference) and only ever moves the
+ * status forward, so calling this twice for the same order — once when it is
+ * placed, once when Revolut confirms payment — updates one row instead of
+ * creating two. A webhook retry is therefore harmless.
+ *
+ * Never throws: the website and the confirmation e-mails must not depend on
+ * the CRM being reachable. Failures are logged and left to the next push.
  */
-export async function pushOrder(input: OrderMirrorInput): Promise<void> {
-  const itemsSummary = input.items
-    .map((i) => `${i.quantity} × ${i.name} [${i.sku}]`)
-    .join('\n');
-  const notes = [
-    `Order ${input.orderId} — ${input.status.toUpperCase()}`,
-    `Total: ${(input.totalCents / 100).toFixed(2)} ${input.currency} (incl. VAT)`,
-    '',
-    'Items:',
-    itemsSummary,
-    '',
-    'Shipping address:',
-    input.addressLine1,
-    input.addressLine2 ?? '',
-    `${input.postcode} ${input.city}, ${input.countryName}`,
-    input.note ? `\nNote: ${input.note}` : '',
-  ]
-    .filter(Boolean)
-    .join('\n');
-
-  await pushLead({
-    name: input.name,
-    email: input.email,
-    phone: input.phone,
-    segment: 'RETAIL',
-    city: input.city,
-    country: input.countryName,
-    language: input.language,
-    source: 'Shop checkout',
-    product: `Order ${input.orderId}`,
-    notes,
-  });
+export async function pushOrder(order: OrderRow, items: OrderItemRow[]): Promise<void> {
+  if (!CRM_URL || !CRM_TOKEN) return; // not configured — skip silently
+  try {
+    const res = await fetch(`${CRM_URL.replace(/\/$/, '')}/api/external/orders`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `Bearer ${CRM_TOKEN}`,
+      },
+      body: JSON.stringify({
+        id: order.id,
+        status: order.status,
+        name: order.name,
+        email: order.email,
+        phone: order.phone,
+        address_line1: order.address_line1,
+        address_line2: order.address_line2,
+        city: order.city,
+        postcode: order.postcode,
+        country_code: order.country_code,
+        country_name: order.country_name,
+        note: order.note,
+        subtotal_cents: order.subtotal_cents,
+        shipping_cents: order.shipping_cents,
+        vat_cents: order.vat_cents,
+        total_cents: order.total_cents,
+        currency: order.currency,
+        language: order.language,
+        client_ip: order.client_ip,
+        revolut_order_id: order.revolut_order_id,
+        revolut_checkout: order.revolut_checkout,
+        created_at: order.created_at,
+        order_items: items.map((i) => ({
+          sku: i.sku,
+          name: i.name,
+          quantity: i.quantity,
+          unit_price_cents: i.unit_price_cents,
+          total_price_cents: i.total_price_cents,
+        })),
+      }),
+      signal: AbortSignal.timeout(4000),
+    });
+    if (!res.ok) {
+      console.error('[crm] order push failed', res.status, await res.text().catch(() => ''));
+    }
+  } catch (e) {
+    console.error('[crm] order push error', e);
+  }
 }

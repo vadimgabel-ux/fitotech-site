@@ -90,24 +90,7 @@ export const POST: APIRoute = async ({ request }) => {
       // Mirror into the CRM over HTTP — never touches the CRM database directly.
       // pushOrder swallows its own errors, so this cannot throw.
       if (!order.crm_pushed_at) {
-        await pushOrder({
-          orderId: order.id,
-          name: order.name,
-          email: order.email,
-          phone: order.phone ?? undefined,
-          addressLine1: order.address_line1,
-          addressLine2: order.address_line2,
-          city: order.city,
-          postcode: order.postcode,
-          countryCode: order.country_code,
-          countryName: order.country_name,
-          language: order.language,
-          totalCents: order.total_cents,
-          currency: order.currency,
-          items: items.map((i) => ({ sku: i.sku, name: i.name, quantity: i.quantity })),
-          status: 'paid',
-          note: order.note,
-        });
+        await pushOrder({ ...order, status: 'paid' }, items);
         markDone(order.id, 'crm_pushed_at');
       }
 
