@@ -96,7 +96,7 @@ const en = {
     label: "Specification",
     title: "The short version.",
     items: [
-      { label: "Price", value: "€300 — one-cartridge model, incl. VAT" },
+      { label: "Price", value: "€300, incl. VAT" },
       { label: "Cartridges", value: "€3.82 each incl. VAT, posted to your door" },
       { label: "Counter footprint", value: "40 × 30 cm" },
       { label: "Cartridge slots", value: "4" },
@@ -254,7 +254,7 @@ const de = {
     label: "Technische Daten",
     title: "Die Kurzfassung.",
     items: [
-      { label: "Preis", value: "300 € — Modell mit einer Kartusche, inkl. MwSt." },
+      { label: "Preis", value: "300 €, inkl. MwSt." },
       { label: "Kartuschen", value: "je 3,82 € inkl. MwSt., per Post zu Ihnen" },
       { label: "Stellfläche", value: "40 × 30 cm" },
       { label: "Kartuschenplätze", value: "4" },
@@ -412,7 +412,7 @@ const fr = {
     label: "Caractéristiques",
     title: "La version courte.",
     items: [
-      { label: "Prix", value: "300 € — modèle à une cartouche, TTC" },
+      { label: "Prix", value: "300 €, TTC" },
       { label: "Cartouches", value: "3,82 € pièce TTC, livrées par la poste" },
       { label: "Emprise au sol", value: "40 × 30 cm" },
       { label: "Emplacements", value: "4" },
@@ -570,7 +570,7 @@ const nl = {
     label: "Specificaties",
     title: "De korte versie.",
     items: [
-      { label: "Prijs", value: "€300 — model met één cartridge, incl. btw" },
+      { label: "Prijs", value: "€300, incl. btw" },
       { label: "Cartridges", value: "€3,82 per stuk incl. btw, thuisbezorgd per post" },
       { label: "Grondvlak", value: "40 × 30 cm" },
       { label: "Cartridgeplaatsen", value: "4" },
