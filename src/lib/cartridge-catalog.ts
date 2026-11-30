@@ -210,25 +210,25 @@ export const M30_WEIGHT_GRAMS = 4500;
 
 export const M30_T: Record<Lang, { name: string; tagline: string; desc: string; includes: string[] }> = {
   en: {
-    name: 'Fitotech M30',
+    name: 'Fitotech M30 Home',
     tagline: 'The module itself — 40 × 30 cm of living garden.',
     desc: 'Four slots, full-spectrum LED, pump irrigation. Plug it in, drop in a cartridge, and the seeds wake up on their own.',
     includes: ['Four cartridge slots', '40 × 30 cm on the counter', 'Full-spectrum LED', '24-month warranty'],
   },
   de: {
-    name: 'Fitotech M30',
+    name: 'Fitotech M30 Home',
     tagline: 'Das Modul selbst — 40 × 30 cm lebendiger Garten.',
     desc: 'Vier Plätze, Vollspektrum-LED, Pumpenbewässerung. Einstecken, Kartusche einsetzen — die Samen erwachen von selbst.',
     includes: ['Vier Kartuschenplätze', '40 × 30 cm auf der Arbeitsplatte', 'Vollspektrum-LED', '24 Monate Garantie'],
   },
   fr: {
-    name: 'Fitotech M30',
+    name: 'Fitotech M30 Home',
     tagline: 'Le module lui-même — 40 × 30 cm de jardin vivant.',
     desc: 'Quatre emplacements, LED plein spectre, irrigation par pompe. Branchez, glissez une cartouche, et les graines se réveillent seules.',
     includes: ['Quatre emplacements', '40 × 30 cm sur le plan de travail', 'LED plein spectre', 'Garantie 24 mois'],
   },
   nl: {
-    name: 'Fitotech M30',
+    name: 'Fitotech M30 Home',
     tagline: 'De module zelf — 40 × 30 cm levende tuin.',
     desc: 'Vier plaatsen, volspectrum-led, pompirrigatie. Insteken, cartridge erin, en de zaden ontwaken vanzelf.',
     includes: ['Vier cartridgeplaatsen', '40 × 30 cm op het aanrecht', 'Volspectrum-led', '24 maanden garantie'],

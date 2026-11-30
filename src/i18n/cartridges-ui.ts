@@ -182,7 +182,7 @@ const en: CartridgesUI = {
   basketEmptyCta: 'Browse the cartridges',
   remove: 'Remove',
   keepShopping: 'Keep shopping',
-  moduleBuyTitle: 'Buy the M30',
+  moduleBuyTitle: 'Buy the M30 Home',
   moduleBuyText: 'The module, posted to your door. Add cartridges to the same order and they travel together.',
 };
 
@@ -274,7 +274,7 @@ const de: CartridgesUI = {
   basketEmptyCta: 'Zu den Kartuschen',
   remove: 'Entfernen',
   keepShopping: 'Weiter einkaufen',
-  moduleBuyTitle: 'M30 kaufen',
+  moduleBuyTitle: 'M30 Home kaufen',
   moduleBuyText: 'Das Modul, per Post zu Ihnen. Legen Sie Kartuschen in dieselbe Bestellung, dann reisen sie zusammen.',
 };
 
@@ -366,7 +366,7 @@ const fr: CartridgesUI = {
   basketEmptyCta: 'Voir les cartouches',
   remove: 'Retirer',
   keepShopping: 'Continuer mes achats',
-  moduleBuyTitle: 'Acheter le M30',
+  moduleBuyTitle: 'Acheter le M30 Home',
   moduleBuyText: 'Le module, livré chez vous. Ajoutez des cartouches à la même commande et tout voyage ensemble.',
 };
 
@@ -458,7 +458,7 @@ const nl: CartridgesUI = {
   basketEmptyCta: 'Bekijk de cartridges',
   remove: 'Verwijderen',
   keepShopping: 'Verder winkelen',
-  moduleBuyTitle: 'M30 kopen',
+  moduleBuyTitle: 'M30 Home kopen',
   moduleBuyText: 'De module, thuisbezorgd. Voeg cartridges toe aan dezelfde bestelling, dan reizen ze samen.',
 };
 
