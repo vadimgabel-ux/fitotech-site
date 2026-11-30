@@ -208,7 +208,7 @@ export const translations = {
         items: [
           { title: 'Harvested for your order', text: 'We cut on the day we bring it to you. Nothing sits in a warehouse or crosses a border first — and the difference in hold and aroma shows by the second day in your fridge.' },
           { title: 'Grown here, not imported', text: 'Produced in Luxembourg under the official Made in Luxembourg® mark of the Chamber of Commerce. A short chain, no air freight, and a provenance line you can put on the menu.' },
-          { title: 'Six varieties, all year', text: 'Daikon radish, red radish, pea shoots, garden cress, broccoli, kohlrabi. Indoor production means no seasonal gap and no winter price spike.' },
+          { title: 'All year, no seasonal gap', text: 'Six varieties go out packed under our label — daikon radish, red radish, pea shoots, garden cress, broccoli, kohlrabi. For kitchens we grow more than that, and special varieties to order. Indoor production means no seasonal gap and no winter price spike.' },
           { title: 'Less waste in your kitchen', text: 'Because the greens have not spent days in transport, they hold longer on the pass. You throw away less of what you buy.' },
           { title: 'One call, no intermediary', text: 'You talk to the grower. Change the order, add a variety, move a delivery — same day, same person.' },
           { title: 'A fixed price on a standing order', text: 'Set a weekly order and the price is fixed for its duration. No seasonal swings, no surprise invoices.' },
@@ -1102,7 +1102,7 @@ export const translations = {
         items: [
           { title: 'Für Ihre Bestellung geerntet', text: 'Wir schneiden an dem Tag, an dem wir liefern. Nichts liegt vorher im Lager oder überquert eine Grenze — und der Unterschied in Haltbarkeit und Aroma zeigt sich spätestens am zweiten Tag im Kühlschrank.' },
           { title: 'Hier gezogen, nicht importiert', text: 'Produziert in Luxemburg unter dem offiziellen Zeichen Made in Luxembourg® der Handelskammer. Kurze Kette, keine Luftfracht, und eine Herkunftszeile für Ihre Karte.' },
-          { title: 'Sechs Sorten, das ganze Jahr', text: 'Daikon-Rettich, roter Rettich, Erbsensprossen, Gartenkresse, Brokkoli, Kohlrabi. Indoor-Produktion heißt: keine Saisonlücke und keine Winterpreise.' },
+          { title: 'Das ganze Jahr, ohne Saisonlücke', text: 'Sechs Sorten gehen verpackt unter unserem Label heraus — Daikon-Rettich, roter Rettich, Erbsensprossen, Gartenkresse, Brokkoli, Kohlrabi. Für Küchen bauen wir mehr an, auf Wunsch auch spezielle Sorten. Indoor-Produktion heißt: keine Saisonlücke und keine Winterpreise.' },
           { title: 'Weniger Abfall in Ihrer Küche', text: 'Weil das Grün keine Tage im Transport verbracht hat, hält es länger am Pass. Sie werfen weniger von dem weg, was Sie einkaufen.' },
           { title: 'Ein Anruf, kein Zwischenhändler', text: 'Sie sprechen mit dem Erzeuger. Bestellung ändern, Sorte ergänzen, Liefertag verschieben — am selben Tag, bei derselben Person.' },
           { title: 'Fester Preis bei Daueraufträgen', text: 'Legen Sie eine wöchentliche Bestellung fest, und der Preis steht für deren Laufzeit. Keine saisonalen Ausschläge, keine überraschenden Rechnungen.' },
@@ -1996,7 +1996,7 @@ export const translations = {
         items: [
           { title: 'Coupées pour votre commande', text: 'Nous coupons le jour où nous livrons. Rien ne dort en entrepôt ni ne traverse une frontière avant — et l\'écart de tenue et d\'arôme se voit dès le deuxième jour dans votre chambre froide.' },
           { title: 'Cultivées ici, pas importées', text: 'Produites au Luxembourg sous la marque officielle Made in Luxembourg® de la Chambre de Commerce. Chaîne courte, aucun fret aérien, et une ligne de provenance à mettre sur la carte.' },
-          { title: 'Six variétés, toute l\'année', text: 'Radis daikon, radis rouge, pousses de pois, cresson, brocoli, chou-rave. La culture en intérieur signifie aucun creux saisonnier et aucune flambée des prix en hiver.' },
+          { title: 'Toute l\'année, sans creux saisonnier', text: 'Six variétés partent conditionnées sous notre marque — radis daikon, radis rouge, pousses de pois, cresson, brocoli, chou-rave. Pour les cuisines nous en cultivons davantage, et des variétés spéciales sur demande. La culture en intérieur signifie aucun creux saisonnier et aucune flambée des prix en hiver.' },
           { title: 'Moins de perte en cuisine', text: 'Comme les pousses n\'ont pas passé des jours en transport, elles tiennent plus longtemps au passe. Vous jetez moins de ce que vous achetez.' },
           { title: 'Un appel, aucun intermédiaire', text: 'Vous parlez au producteur. Modifier la commande, ajouter une variété, décaler une livraison — le jour même, avec la même personne.' },
           { title: 'Un prix fixe en commande régulière', text: 'Vous fixez une commande hebdomadaire et le prix est arrêté pour sa durée. Pas de variations saisonnières, pas de facture surprise.' },
@@ -2890,7 +2890,7 @@ export const translations = {
         items: [
           { title: 'Geoogst voor uw bestelling', text: 'Wij snijden op de dag dat we leveren. Niets ligt eerst in een magazijn of steekt een grens over — het verschil in houdbaarheid en aroma ziet u op de tweede dag in uw koeling.' },
           { title: 'Hier geteeld, niet geïmporteerd', text: 'Geproduceerd in Luxemburg onder het officiële merk Made in Luxembourg® van de Kamer van Koophandel. Korte keten, geen luchtvracht, en een herkomstregel voor op de kaart.' },
-          { title: 'Zes soorten, het hele jaar', text: 'Daikonradijs, rode radijs, erwtenscheuten, tuinkers, broccoli, koolrabi. Binnenteelt betekent geen seizoensgat en geen winterprijzen.' },
+          { title: 'Het hele jaar, geen seizoensgat', text: 'Zes soorten gaan verpakt onder ons label de deur uit — daikonradijs, rode radijs, erwtenscheuten, tuinkers, broccoli, koolrabi. Voor keukens telen we meer, en op aanvraag speciale soorten. Binnenteelt betekent geen seizoensgat en geen winterprijzen.' },
           { title: 'Minder verlies in uw keuken', text: 'Omdat de groenten geen dagen onderweg zijn geweest, houden ze het langer op de pass. U gooit minder weg van wat u inkoopt.' },
           { title: 'Eén telefoontje, geen tussenhandel', text: 'U spreekt met de teler. Bestelling wijzigen, soort toevoegen, levering verschuiven — dezelfde dag, dezelfde persoon.' },
           { title: 'Vaste prijs bij een vaste order', text: 'U legt een wekelijkse bestelling vast en de prijs staat voor de looptijd. Geen seizoensschommelingen, geen verrassingsfacturen.' },
