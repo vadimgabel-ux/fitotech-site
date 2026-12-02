@@ -5,6 +5,7 @@ import { cartridgesUI } from '../i18n/cartridges-ui';
 import { LOCALE, MIN_UNITS, M30_SKU } from '../lib/cartridge-catalog';
 import { EU_COUNTRIES } from '../lib/vat';
 import { rateCard } from '../lib/shipping';
+import DeviceBanner from './DeviceBanner.astro';
 
 interface Props {
   lang: Lang;
@@ -35,6 +36,8 @@ const rates = rateCard();
         <div>
           <h2 class="font-display text-2xl font-bold text-gray-900 mb-2">{c.detailsTitle}</h2>
           <p class="text-gray-500 mb-8">{c.detailsSubtitle}</p>
+
+          <DeviceBanner lang={lang} class="mb-8" />
 
           <form id="checkout-form" class="space-y-5">
             <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" class="hidden" />
@@ -305,6 +308,7 @@ const rates = rateCard();
           body: JSON.stringify({
             ...data,
             lang,
+            device_ref: window.fitoDevice ? window.fitoDevice.ref() : null,
             cart: lines.map((l) => ({ sku: l.sku, quantity: l.qty })),
           }),
         });
@@ -320,6 +324,16 @@ const rates = rateCard();
         payBtn.disabled = false;
         payBtn.textContent = T.payBtn;
       }
+    });
+
+    // Arrived from a module's QR page: we know whose module it is, so the
+    // name and e-mail need not be typed again. Only ever fills an empty field.
+    document.addEventListener('fito:device', (e) => {
+      const cl = e.detail && e.detail.client;
+      if (!cl) return;
+      const form = document.getElementById('checkout-form');
+      if (cl.contact && !form.elements.name.value) form.elements.name.value = cl.contact;
+      if (cl.email && !form.elements.email.value) form.elements.email.value = cl.email;
     });
 
     paint();

@@ -98,6 +98,10 @@ export async function pushOrder(order: OrderRow, items: OrderItemRow[]): Promise
         revolut_order_id: order.revolut_order_id,
         revolut_checkout: order.revolut_checkout,
         created_at: order.created_at,
+        // Set when the buyer came in through a module's QR page.
+        device_id: order.device_id,
+        device_name: order.device_name,
+        device_client: order.device_client,
         order_items: items.map((i) => ({
           sku: i.sku,
           name: i.name,

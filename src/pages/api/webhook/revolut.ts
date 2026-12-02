@@ -22,6 +22,7 @@ import {
 } from '../../../lib/db';
 import { sendSubmission } from '../../../lib/email';
 import { pushOrder } from '../../../lib/crm';
+import { pushDeviceOrder } from '../../../lib/fitoapp';
 import { formatEUR } from '../../../lib/vat';
 
 export const prerender = false;
@@ -67,7 +68,10 @@ export const POST: APIRoute = async ({ request }) => {
      */
     if (order.status !== nextStatus) {
       updateOrderStatus(order.id, nextStatus);
-    } else if (nextStatus !== 'paid' || (order.crm_pushed_at && order.notified_at)) {
+    } else if (
+      nextStatus !== 'paid' ||
+      (order.crm_pushed_at && order.notified_at && (!order.device_ref || order.device_pushed_at))
+    ) {
       return new Response('already', { status: 200 });
     }
 
@@ -94,6 +98,18 @@ export const POST: APIRoute = async ({ request }) => {
         markDone(order.id, 'crm_pushed_at');
       }
 
+      // Report the paid order to the equipment app, under the module it was
+      // placed from. Tracked on its own so a failure here is retried without
+      // re-sending the e-mails.
+      let deviceReported = true;
+      if (order.device_ref && !order.device_pushed_at) {
+        deviceReported = await pushDeviceOrder({ ...order, status: 'paid' }, items);
+        if (deviceReported) markDone(order.id, 'device_pushed_at');
+      }
+      const moduleLine = order.device_name
+        ? `${order.device_name}${order.device_client ? ` — ${order.device_client}` : ''}`
+        : '';
+
       if (!order.notified_at) {
         try {
           // Internal notification
@@ -103,6 +119,7 @@ export const POST: APIRoute = async ({ request }) => {
             fields: {
               Order: order.id,
               Customer: order.name,
+              ...(moduleLine ? { 'Bought from module': `${moduleLine} (QR page of the module)` } : {}),
               Email: order.email,
               Phone: order.phone || '',
               Cartridges: `${units} × 15 × 10 cm`,
@@ -124,6 +141,7 @@ export const POST: APIRoute = async ({ request }) => {
             replyTo: 'i@fitotech.lu',
             fields: {
               'Order number': order.id,
+              ...(order.device_name ? { 'For your module': order.device_name } : {}),
               Cartridges: itemsList,
               Postage: order.shipping_cents > 0 ? formatEUR(order.shipping_cents) : 'Free',
               Total: `${formatEUR(order.total_cents)} (incl. VAT)`,
@@ -146,6 +164,13 @@ export const POST: APIRoute = async ({ request }) => {
           console.error('[revolut webhook] order paid but notification failed', order.id, mailErr);
           return new Response('notification failed', { status: 500 });
         }
+      }
+
+      // Everything the customer needs is done. A 500 here only asks Revolut to
+      // call again, and the retry does nothing but the report that failed.
+      if (!deviceReported) {
+        console.error('[revolut webhook] order paid but not reported to the equipment app', order.id);
+        return new Response('device report failed', { status: 500 });
       }
     }
 

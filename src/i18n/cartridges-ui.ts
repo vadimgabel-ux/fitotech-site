@@ -86,6 +86,12 @@ export interface CartridgesUI {
   subtotal: string;
   postageAtCheckout: string;
   basketTitle: string;
+
+  // arriving from a module's QR page
+  deviceFor: string;
+  deviceNote: string;
+  deviceRemove: string;
+  deviceOrdered: string;
   basketEmpty: string;
   basketEmptyCta: string;
   remove: string;
@@ -178,6 +184,10 @@ const en: CartridgesUI = {
   subtotal: 'Subtotal',
   postageAtCheckout: 'Postage worked out at checkout, once we know where it is going.',
   basketTitle: 'Your basket',
+  deviceFor: "Ordering for your module",
+  deviceNote: "This order will be recorded against this module, so you can see it on the module's own page.",
+  deviceRemove: "Not this module",
+  deviceOrdered: "Ordered for module",
   basketEmpty: 'Your basket is empty.',
   basketEmptyCta: 'Browse the cartridges',
   remove: 'Remove',
@@ -270,6 +280,10 @@ const de: CartridgesUI = {
   subtotal: 'Zwischensumme',
   postageAtCheckout: 'Der Versand wird an der Kasse berechnet, sobald das Ziel feststeht.',
   basketTitle: 'Ihr Warenkorb',
+  deviceFor: "Bestellung für Ihr Modul",
+  deviceNote: "Diese Bestellung wird diesem Modul zugeordnet — Sie sehen sie auf der Seite des Moduls.",
+  deviceRemove: "Nicht dieses Modul",
+  deviceOrdered: "Bestellt für Modul",
   basketEmpty: 'Ihr Warenkorb ist leer.',
   basketEmptyCta: 'Zu den Kartuschen',
   remove: 'Entfernen',
@@ -362,6 +376,10 @@ const fr: CartridgesUI = {
   subtotal: 'Sous-total',
   postageAtCheckout: 'L’envoi est calculé à la commande, une fois la destination connue.',
   basketTitle: 'Votre panier',
+  deviceFor: "Commande pour votre module",
+  deviceNote: "Cette commande sera rattachée à ce module — vous la retrouverez sur la page du module.",
+  deviceRemove: "Pas ce module",
+  deviceOrdered: "Commandé pour le module",
   basketEmpty: 'Votre panier est vide.',
   basketEmptyCta: 'Voir les cartouches',
   remove: 'Retirer',
@@ -454,6 +472,10 @@ const nl: CartridgesUI = {
   subtotal: 'Subtotaal',
   postageAtCheckout: 'De verzending wordt bij de kassa berekend, zodra de bestemming bekend is.',
   basketTitle: 'Uw winkelwagen',
+  deviceFor: "Bestelling voor uw module",
+  deviceNote: "Deze bestelling wordt aan deze module gekoppeld — u vindt ze terug op de pagina van de module.",
+  deviceRemove: "Niet deze module",
+  deviceOrdered: "Besteld voor module",
   basketEmpty: 'Uw winkelwagen is leeg.',
   basketEmptyCta: 'Bekijk de cartridges',
   remove: 'Verwijderen',

@@ -94,6 +94,18 @@ function migrate(d: Database.Database) {
    */
   addColumn(d, 'orders', 'crm_pushed_at', 'TEXT');
   addColumn(d, 'orders', 'notified_at', 'TEXT');
+
+  /*
+   * The module an order was placed from, when the buyer came in through an
+   * M30's QR page (see lib/fitoapp.ts). A snapshot, like the address: the
+   * module may be renamed or change hands later, and the order should still
+   * say what it said on the day.
+   */
+  addColumn(d, 'orders', 'device_ref', 'TEXT');
+  addColumn(d, 'orders', 'device_id', 'INTEGER');
+  addColumn(d, 'orders', 'device_name', 'TEXT');
+  addColumn(d, 'orders', 'device_client', 'TEXT');
+  addColumn(d, 'orders', 'device_pushed_at', 'TEXT');
 }
 
 /** ALTER TABLE … ADD COLUMN, but only when the column is missing. */
@@ -133,6 +145,14 @@ export interface OrderRow {
   crm_pushed_at: string | null;
   /** Set once both confirmation emails have gone out. */
   notified_at: string | null;
+  /** The pass the buyer arrived with from a module's QR page, if any. */
+  device_ref: string | null;
+  device_id: number | null;
+  device_name: string | null;
+  /** Who the module belongs to, as the equipment app names them. */
+  device_client: string | null;
+  /** Set once the paid order has been reported back to the equipment app. */
+  device_pushed_at: string | null;
 }
 
 export interface OrderItemRow {
@@ -154,7 +174,7 @@ export function newOrderId(): string {
 }
 
 export function insertOrder(
-  order: Omit<OrderRow, 'created_at' | 'updated_at' | 'crm_pushed_at' | 'notified_at'>,
+  order: Omit<OrderRow, 'created_at' | 'updated_at' | 'crm_pushed_at' | 'notified_at' | 'device_pushed_at'>,
 ): void {
   db()
     .prepare(
@@ -162,12 +182,14 @@ export function insertOrder(
         id, status, email, name, phone, address_line1, address_line2,
         city, postcode, country_code, country_name, note,
         subtotal_cents, shipping_cents, vat_cents, total_cents, currency,
-        revolut_order_id, revolut_checkout, language, client_ip
+        revolut_order_id, revolut_checkout, language, client_ip,
+        device_ref, device_id, device_name, device_client
       ) VALUES (
         @id, @status, @email, @name, @phone, @address_line1, @address_line2,
         @city, @postcode, @country_code, @country_name, @note,
         @subtotal_cents, @shipping_cents, @vat_cents, @total_cents, @currency,
-        @revolut_order_id, @revolut_checkout, @language, @client_ip
+        @revolut_order_id, @revolut_checkout, @language, @client_ip,
+        @device_ref, @device_id, @device_name, @device_client
       )`,
     )
     .run(order);
@@ -201,7 +223,7 @@ export function getOrderItems(orderId: string): OrderItemRow[] {
 }
 
 /** Record that a follow-up step finished, so a retry does not repeat it. */
-export function markDone(id: string, field: 'crm_pushed_at' | 'notified_at'): void {
+export function markDone(id: string, field: 'crm_pushed_at' | 'notified_at' | 'device_pushed_at'): void {
   db()
     .prepare(`UPDATE orders SET ${field} = datetime('now'), updated_at = datetime('now') WHERE id = ?`)
     .run(id);

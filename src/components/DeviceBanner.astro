@@ -1,0 +1,58 @@
+---
+/**
+ * "Ordering for M30-1" — shown on the shop and the checkout when the visitor
+ * came from a module's QR page. Hidden until the module is confirmed by the
+ * server, so an ordinary shopper never sees an empty box.
+ */
+import type { Lang } from '../i18n/translations';
+import { cartridgesUI } from '../i18n/cartridges-ui';
+
+interface Props {
+  lang: Lang;
+  class?: string;
+}
+const { lang, class: cls = '' } = Astro.props;
+const c = cartridgesUI(lang);
+---
+
+<div data-device-banner class={`hidden items-start gap-3.5 p-4 rounded-2xl bg-brand-50 border border-brand-100 ${cls}`}>
+  <span class="mt-0.5 w-9 h-9 rounded-xl bg-white border border-brand-100 flex items-center justify-center flex-shrink-0">
+    <svg class="w-5 h-5 text-brand-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 7V5a1 1 0 011-1h2M17 4h2a1 1 0 011 1v2M20 17v2a1 1 0 01-1 1h-2M7 20H5a1 1 0 01-1-1v-2M8 12h8"/></svg>
+  </span>
+  <div class="min-w-0 flex-1">
+    <p class="text-[11px] font-semibold uppercase tracking-wider text-brand-700">{c.deviceFor}</p>
+    <p class="font-semibold text-gray-900 mt-0.5"><span data-device-name></span><span data-device-client class="font-normal text-gray-600"></span></p>
+    <p class="text-sm text-gray-600 mt-1 leading-snug">{c.deviceNote}</p>
+    <button type="button" data-device-remove class="mt-2 text-xs text-gray-400 hover:text-gray-900 underline decoration-gray-300 underline-offset-4 transition-colors">{c.deviceRemove}</button>
+  </div>
+</div>
+
+<script is:inline>
+  (function () {
+    function paint() {
+      var boxes = document.querySelectorAll('[data-device-banner]');
+      if (!boxes.length || !window.fitoDevice) return;
+      window.fitoDevice.info().then(function (d) {
+        for (var i = 0; i < boxes.length; i++) {
+          var b = boxes[i];
+          var on = !!(d && d.device && d.device.name);
+          b.classList.toggle('hidden', !on);
+          b.classList.toggle('flex', on);
+          if (!on) continue;
+          b.querySelector('[data-device-name]').textContent = d.device.name;
+          b.querySelector('[data-device-client]').textContent =
+            d.client && d.client.name ? ' · ' + d.client.name : '';
+        }
+        document.dispatchEvent(new CustomEvent('fito:device', { detail: d }));
+      });
+    }
+    document.addEventListener('click', function (e) {
+      var t = e.target && e.target.closest && e.target.closest('[data-device-remove]');
+      if (!t) return;
+      window.fitoDevice.clear();
+      paint();
+    });
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', paint);
+    else paint();
+  })();
+</script>

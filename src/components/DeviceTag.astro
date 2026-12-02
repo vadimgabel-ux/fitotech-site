@@ -1,0 +1,79 @@
+---
+/**
+ * Remembers which M30 the visitor came from.
+ *
+ * The QR page of a module opens the shop as /cartridges?from=<pass>. This
+ * script keeps the pass for a day and takes it out of the address bar at once.
+ * It is rendered in <head> BEFORE Analytics on purpose: the pass must be gone
+ * from the URL by the time anything reads the page location.
+ *
+ * A day, not forever: someone who bought from the kitchen today and comes back
+ * next month on a laptop is an ordinary shopper again, and should not have
+ * their order filed under a module they may no longer own.
+ *
+ * `is:inline` for the same reason as CartRuntime — it has to exist before the
+ * page scripts that call it.
+ */
+---
+
+<script is:inline>
+  (function () {
+    var KEY = 'fito.device.v1';
+    var TTL = 24 * 60 * 60 * 1000;
+
+    try {
+      var u = new URL(location.href);
+      if (u.searchParams.has('from')) {
+        var ref = u.searchParams.get('from') || '';
+        if (/^[a-f0-9]{24}$/.test(ref)) {
+          localStorage.setItem(KEY, JSON.stringify({ ref: ref, ts: Date.now() }));
+        }
+        u.searchParams.delete('from');
+        history.replaceState(history.state, '', u.pathname + u.search + u.hash);
+      }
+    } catch (e) {
+      /* private window: the shop still works, the order is just not tagged */
+    }
+
+    function read() {
+      try {
+        var v = JSON.parse(localStorage.getItem(KEY) || 'null');
+        if (!v || typeof v.ref !== 'string' || Date.now() - v.ts > TTL) {
+          localStorage.removeItem(KEY);
+          return null;
+        }
+        return v;
+      } catch (e) {
+        return null;
+      }
+    }
+
+    var pending = null;
+    var device = {
+      ref: function () {
+        var v = read();
+        return v ? v.ref : null;
+      },
+      clear: function () {
+        pending = null;
+        try { localStorage.removeItem(KEY); } catch (e) {}
+      },
+      /** Resolves to { device: {name}, client: {name, contact, email} } or null. */
+      info: function () {
+        var ref = device.ref();
+        if (!ref) return Promise.resolve(null);
+        if (!pending) {
+          pending = fetch('/api/device?ref=' + ref)
+            .then(function (r) {
+              // The app no longer knows this pass — stop carrying it around.
+              if (r.status === 404) device.clear();
+              return r.ok ? r.json() : null;
+            })
+            .catch(function () { return null; });
+        }
+        return pending;
+      }
+    };
+    window.fitoDevice = device;
+  })();
+</script>

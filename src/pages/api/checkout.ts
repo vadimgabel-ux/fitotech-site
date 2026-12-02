@@ -24,6 +24,7 @@ import {
 import { EU_COUNTRIES, isEUCountry, splitGrossForLU } from '../../lib/vat';
 import { shippingQuote, isBlocked } from '../../lib/shipping';
 import { pushOrder } from '../../lib/crm';
+import { resolveDevice, pushDeviceOrder, isDeviceRef } from '../../lib/fitoapp';
 import {
   insertOrder,
   insertItems,
@@ -169,6 +170,12 @@ export const POST: APIRoute = async ({ request, clientAddress }) => {
     const { netCents, vatCents } = splitGrossForLU(totalCents);
     const currency = 'EUR';
 
+    // Came in from an M30's QR page? Resolve the pass here, on the server —
+    // the name of the module is never taken from the browser. An unknown or
+    // unreachable pass is not an error: the order goes through untagged.
+    const deviceRef = isDeviceRef(body.device_ref) ? body.device_ref : null;
+    const device = deviceRef ? await resolveDevice(deviceRef) : null;
+
     // 1. Local order first, so a Revolut failure still leaves a trace
     const orderId = newOrderId();
     insertOrder({
@@ -193,6 +200,10 @@ export const POST: APIRoute = async ({ request, clientAddress }) => {
       revolut_checkout: null,
       language: lang,
       client_ip: clientAddress ?? null,
+      device_ref: device ? deviceRef : null,
+      device_id: device ? device.device.id : null,
+      device_name: device ? device.device.name : null,
+      device_client: device ? device.client.name : null,
     });
     insertItems(
       items.map((i) => ({
@@ -229,7 +240,13 @@ export const POST: APIRoute = async ({ request, clientAddress }) => {
     // pushOrder never throws — a failure here is logged and the paid push
     // still carries the full order.
     const placed = getOrder(orderId);
-    if (placed) void pushOrder(placed, getOrderItems(orderId));
+    if (placed) {
+      const placedItems = getOrderItems(orderId);
+      void pushOrder(placed, placedItems);
+      // And to the equipment app, so the module's own history has the order
+      // the moment it is paid. Same fire-and-forget contract.
+      if (placed.device_ref) void pushDeviceOrder(placed, placedItems);
+    }
 
     return json({ ok: true, orderId, redirectUrl: revolut.checkoutUrl });
   } catch (e: any) {

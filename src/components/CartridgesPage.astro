@@ -4,6 +4,7 @@ import type { Lang } from '../i18n/translations';
 import { cartridgesUI } from '../i18n/cartridges-ui';
 import { CARTRIDGES, PRICE_CENTS, MIN_UNITS, MAX_PER_VARIETY, LOCALE } from '../lib/cartridge-catalog';
 import { FREE_FROM_UNITS } from '../lib/shipping';
+import DeviceBanner from './DeviceBanner.astro';
 
 interface Props {
   lang: Lang;
@@ -53,6 +54,7 @@ const rows = CARTRIDGES.map((x) => ({ ...x, ...(x.t[lang] ?? x.t.en) }));
   <!-- Catalogue -->
   <section class="pb-20 lg:pb-28">
     <div class="max-w-5xl mx-auto px-6 lg:px-12">
+      <DeviceBanner lang={lang} class="mb-8" />
       <div class="lg:grid lg:grid-cols-[1fr_300px] lg:gap-10 lg:items-start">
 
         <div>
