@@ -912,19 +912,14 @@ function mountCard(router, ctx) {
   const PHOTO_MIME = ['image/jpeg', 'image/png', 'image/webp'];
 
   // Фото кладём сразу, чтобы не гонять его второй раз при сохранении.
-  // Брошенные (человек снял и ушёл) подметаем здесь же — это редкий вызов.
-  function sweepPhotos() {
-    try {
-      const cut = Date.now() - 24 * 3600 * 1000;
-      for (const f of fs.readdirSync(UPLOAD_DIR)) {
-        if (!f.startsWith('card-')) continue;
-        const p = path.join(UPLOAD_DIR, f);
-        if (fs.statSync(p).mtimeMs > cut) continue;
-        if (db.prepare('SELECT id FROM attachments WHERE stored = ?').get(f)) continue;
-        fs.unlinkSync(p);
-      }
-    } catch (e) { console.error('[CARD] уборка фото:', e.message); }
-  }
+  //
+  // Уборки здесь больше нет. Она удаляла card-файлы старше суток, если на них
+  // не ссылалась таблица attachments — и не смотрела в contacts.photo. То есть
+  // каждое фото визитки, сохранённое в контакт, исчезало через сутки. 3 декабря
+  // 2026 обнаружилось, что из девяти сохранённых фотографий осталось две.
+  // Снять визитку заново нельзя, а файл в 80 КБ ничего не стоит. Ничего по
+  // расписанию здесь удалять не должно.
+  function sweepPhotos() {}
 
   router.post('/api/card/scan', auth, scanLimiter, photoBody, async (req, res) => {
     const mime = String(req.headers['content-type'] || '').split(';')[0];
